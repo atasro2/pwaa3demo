@@ -354,7 +354,7 @@ bool32 Command01(struct ScriptContext * scriptCtx)
     return 0;
 }
 
-void sub_801A148(u32 arg0) { // ! Unused
+void unused_sub_801A148(u32 arg0) { // ! Unused
     u32 evidenceId = arg0 & 0x3FFF;
     u32 isProfile = arg0 & 0x8000;
     s32 evidenceSlot = FindEvidenceInCourtRecord(isProfile, evidenceId);

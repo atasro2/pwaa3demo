@@ -66,7 +66,7 @@ void nullsub_1(void) {
 
 }
 
-void sub_80001F0(void) {
+void unused_sub_80001F0(void) {
     DmaCopy16(3, VRAM + 0xE2A0, OBJ_VRAM0 + 0x1FC0, 0x40);
     gOamObjects[0].attr0 = 0;
     gOamObjects[0].attr1 = 0;
@@ -194,7 +194,7 @@ void AgbMain(void)
         waitForVblank:
         if(gMain.vblankWaitCounter != gMain.vblankWaitAmount) goto waitForVblank;
 
-        if(main->unk2C7 == 0) {
+        if(main->unused_unk2C7 == 0) {
             if (gMain.currentBgStripe == 0)
             {
                 gMain.frameCounter++;
@@ -211,9 +211,9 @@ void AgbMain(void)
                 UpdateHardwareBlend();
                 UpdateSpecialEffects();
             } else {
-                sub_80139F4();
+                MoveAnimationTilesToRam_Butterflies();
                 nullsub_7();
-                sub_8013B84(gMain.previousBG);
+                UpdateAnimations_Butterflies(gMain.previousBG);
                 if (gMain.currentBgStripe > 10)
                 {
                     gMain.currentBgStripe = 0;
@@ -369,7 +369,7 @@ void ResetGameState(void)
     m4aMPlayAllStop();
 }
 
-void sub_8000844(void) // partial ResetGameState
+void ResetGameState_fast(void) // partial ResetGameState
 {
     struct IORegisters *ioRegsp = &gIORegisters;
     struct Main *main = &gMain;

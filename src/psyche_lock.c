@@ -1058,13 +1058,13 @@ void sub_8015E20(u8 arg0, u8 matrixNum, u16 arg2) {
     gOamObjects[arg0].attr1 += x & 0x1FF;
 }
 
-void sub_8015F60(void) {
+void unused_sub_8015F60(void) {
     u16 i;
     for(i = 0; i < 0x12; i++)
         gOamObjects[0x60 + i].attr0 = SPRITE_ATTR0_CLEAR;
 }
 
-void sub_8015F84(u16 arg1, u16 arg2) {
+void unused_sub_8015F84(u16 arg1, u16 arg2) {
     u16 i;
     arg1 -= 8;
     arg2 -= 0x20;

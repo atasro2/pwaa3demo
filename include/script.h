@@ -171,7 +171,7 @@ struct MapMarkerSprite
 extern const struct MapMarkerSprite sMapMarkerSprites[];
 
 struct Struct30070B0 {
-    u16 unk00[16];
+    u16 unk00[16]; // text characters? top 4 bits is color
     u8 unk20;
 };
 

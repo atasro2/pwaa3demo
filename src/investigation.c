@@ -496,7 +496,7 @@ void InvestigationRoomInit(struct Main * main, struct InvestigationStruct * inve
     SetInactiveActionButtons(&gInvestigation, 0xF);
     gInvestigationRoomSetupFunctions[main->scenarioIdx](main);
     ControlDahliaCharacterButterflyAnimation(DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_03_RESTORE_INVESTIGATION_ELEMENTS);
-    sub_800BC08(0xA);
+    sub_800BC08(10);
     UpdateScrollPromptSprite(main, 0);
     StartHardwareBlend(1, 1, 1, 0x1F);
     SET_PROCESS_PTR(INVESTIGATION_PROCESS, INVESTIGATION_MAIN, 0, 0, main);

@@ -538,7 +538,9 @@ bool32 GetFlag(u32 flagType, u32 id)
     return (*flagPtr & flag) ? TRUE : FALSE;
 }
 
-void sub_8006610(s16 scale)
+// unreferenced // bm_rotate ?
+
+void unused_rotate(s16 scale)
 {
     struct IORegisters * ioRegsp = &gIORegisters;
     ioRegsp->lcd_bg2pa = fix_mul(_Cos(0), scale);

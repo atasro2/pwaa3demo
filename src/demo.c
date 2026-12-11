@@ -24,13 +24,13 @@ void MoveNextScript_Unity(struct ScriptContext * scriptCtx) {
     gScriptContext.scriptPtr += 4;
 }
 
-void sub_801D784(u16 arg0) {
+void PlayAnimationIfNotRunning(u16 arg0) {
     if(FindAnimationFromAnimId(arg0) == NULL) {
         PlayAnimation(arg0);
     }
 }
 
-void sub_801D7A0(u16 arg0) {
+void DestroyAnimationIfRunning(u16 arg0) {
     struct AnimationListEntry * anim = FindAnimationFromAnimId(arg0);
     if(anim) {
         DestroyAnimation(anim);
@@ -65,7 +65,7 @@ void FadeInObj_Unity(struct ScriptContext * scriptCtx, u16 arg1) {
         anim = FindAnimationFromAnimId(arg1);
         anim->flags &= ~0x80;
         DestroyAnimation(anim);
-        sub_801D784(arg1);
+        PlayAnimationIfNotRunning(arg1);
         ioRegs->lcd_bldcnt &= ~(BLDCNT_TGT1_BG1 | BLDCNT_TGT2_BG1);
         ioRegs->lcd_bldcnt |= BLDCNT_TGT1_BG1;
         ioRegs->lcd_bldalpha = BLDALPHA_BLEND(0x1F, 7);

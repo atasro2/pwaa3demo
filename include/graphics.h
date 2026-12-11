@@ -132,7 +132,7 @@
 #define gMap_BustupMia ((void*)(GFX_BASE_ADDR + 0x86C10))
 
 #define gGfxSeqAnimation35 ((void*)(0x0826e5b0))
-#define gUnknown_08252494 ((void*)(0x08252494))
+#define gAnimGeneralTileset01 ((void*)(0x08252494))
 #define gUnknown_08200308 ((void*)(GFX_BASE_ADDR + 0x80308))
 #define gUnknown_08208AA0 ((void*)(GFX_BASE_ADDR + 0x88AA0))
 #define gUnknown_08208AC0 ((void*)(GFX_BASE_ADDR + 0x88AC0))

@@ -419,27 +419,27 @@ void sub_801D548(struct ScriptContext *scriptCtx)
 
     switch (scriptCtx->unk2F) {
     case 0:
-        sub_801D784(110);
+        PlayAnimationIfNotRunning(110);
         op_proc_exit_iOS(scriptCtx);
         break;
     case 1:
-        sub_801D7A0(110);
+        DestroyAnimationIfRunning(110);
         op_proc_exit_iOS(scriptCtx);
         break;
     case 2:
-        sub_801D784(111);
+        PlayAnimationIfNotRunning(111);
         op_proc_exit_iOS(scriptCtx);
         break;
     case 3:
-        sub_801D7A0(111);
+        DestroyAnimationIfRunning(111);
         op_proc_exit_iOS(scriptCtx);
         break;
     case 4:
-        sub_801D784(112);
+        PlayAnimationIfNotRunning(112);
         op_proc_exit_iOS(scriptCtx);
         break;
     case 5:
-        sub_801D7A0(112);
+        DestroyAnimationIfRunning(112);
         op_proc_exit_iOS(scriptCtx);
         break;
     case 6:
@@ -459,7 +459,7 @@ void sub_801D548(struct ScriptContext *scriptCtx)
     case 7:
         switch (scriptCtx2->unk30[0]) {
         case 0:
-            sub_801D784(0x70);
+            PlayAnimationIfNotRunning(0x70);
             anim = FindAnimationFromAnimId(0x70);
             anim->flags |= 0x80;
             ioRegs->lcd_bldalpha = 0xF00;
@@ -502,7 +502,7 @@ void sub_801D548(struct ScriptContext *scriptCtx)
     case 10:
         switch (scriptCtx2->unk30[0]) {
         case 0:
-            sub_801D784(0x71);
+            PlayAnimationIfNotRunning(0x71);
             anim = FindAnimationFromAnimId(0x71);
             anim->flags |= 0x80;
             ioRegs->lcd_bldalpha = 0xF00;
@@ -515,13 +515,13 @@ void sub_801D548(struct ScriptContext *scriptCtx)
         }
         break;
     case 11:
-        sub_801D784(114);
+        PlayAnimationIfNotRunning(114);
         op_proc_exit_iOS(scriptCtx);
         break;
     case 12:
         switch (scriptCtx2->unk30[0]) {
         case 0:
-            sub_801D784(114);
+            PlayAnimationIfNotRunning(114);
             anim = FindAnimationFromAnimId(114);
             anim->flags |= 0x80;
             ioRegs->lcd_bldalpha = 0xF00;

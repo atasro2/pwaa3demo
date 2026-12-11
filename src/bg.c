@@ -806,7 +806,7 @@ u32 sub_800228C(u16 arg0)
 }
 
 // unused
-void sub_80022A0()
+void unused_sub_80022A0()
 {
     u32 i;
     u16 *dest = gBG1MapBuffer;
@@ -1973,7 +1973,7 @@ void sub_8004218(s32 arg0)
     }
 }
 
-void sub_8004318() {
+void unused_sub_8004318() {
     struct Main * main = &gMain;
     u16 * src;
     u16 * dst;

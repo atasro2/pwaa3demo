@@ -643,8 +643,8 @@ gUnknown_0825153C:
 	.incbin "graphics/animations/characters/animation07.seq"
 
 
-	.global gUnknown_08252494
-gUnknown_08252494:
+	.global gAnimGeneralTileset01
+gAnimGeneralTileset01:
 	.incbin "graphics/animations/tileset01.pix"
 
 

@@ -2632,8 +2632,8 @@ void SetAnimationFrameOffset(struct AnimationListEntry *animation, u32 animOffse
         {
             if (animation->animationInfo.animId <= 0x1D)
             {
-                animation->animationInfo.animFrameDataStartPtr = (uintptr_t)gUnknown_08252494 + animOffset; // ! These globals are defines *sob*
-                animation->animationInfo.animGfxDataStartPtr = (uintptr_t)gUnknown_08252494;
+                animation->animationInfo.animFrameDataStartPtr = (uintptr_t)gAnimGeneralTileset01 + animOffset; // ! These globals are defines *sob*
+                animation->animationInfo.animGfxDataStartPtr = (uintptr_t)gAnimGeneralTileset01;
             }
             else
             {
@@ -2643,13 +2643,13 @@ void SetAnimationFrameOffset(struct AnimationListEntry *animation, u32 animOffse
                     return;
                 }
                 animation->animationInfo.animFrameDataStartPtr = (uintptr_t)gGfxSeqAnimation35 + animOffset;
-                animation->animationInfo.animGfxDataStartPtr = (uintptr_t)gUnknown_08252494;
+                animation->animationInfo.animGfxDataStartPtr = (uintptr_t)gAnimGeneralTileset01;
             }
         }
         else
         {
             animation->animationInfo.animFrameDataStartPtr = (uintptr_t)gGfxSeqAnimation35 + animOffset;
-            animation->animationInfo.animGfxDataStartPtr = (uintptr_t)gUnknown_08252494;
+            animation->animationInfo.animGfxDataStartPtr = (uintptr_t)gAnimGeneralTileset01;
         }
     }
     animation->flags |= (ANIM_PLAYING | ANIM_QUEUED_TILE_UPLOAD);
@@ -3708,7 +3708,7 @@ void nullsub_7() { // null subbed butterfly copy of UpdateAllAnimationSprites?
     
 }
 
-void sub_80139F4(void) // copy of MoveAnimationTilesToRam for butterflies
+void MoveAnimationTilesToRam_Butterflies(void) // copy of MoveAnimationTilesToRam for butterflies
 {
     struct AnimationListEntry *animation;
     for (animation = gAnimation[0].next; animation != NULL; animation = animation->next)
@@ -3806,7 +3806,7 @@ void sub_80139F4(void) // copy of MoveAnimationTilesToRam for butterflies
     }
 }
 
-void sub_8013B84(u32 arg0) // copy of UpdateAnimations
+void UpdateAnimations_Butterflies(u32 arg0) // copy of UpdateAnimations
 {
     struct Main * main = &gMain;
     struct AnimationListEntry *animation;

@@ -152,7 +152,7 @@ struct Main
     /* +0x2C4 */ u8 currentSpeaker;
     /* +0x2C5 */ u8 currentNametagRightSide;
     /* +0x2C6 */ u8 currentCourtroomScene;
-    /* +0x2C7 */ u8 unk2C7;
+    /* +0x2C7 */ u8 unused_unk2C7;
     /* +0x2C8 */ u8 fill2C8[0x8];
     /* +0x2D0 */ u32 unk2D0;
 }; /* size 0x2D4 */
