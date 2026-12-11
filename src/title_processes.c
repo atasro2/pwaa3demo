@@ -11,7 +11,7 @@
 #include "constants/process.h"
 #include "constants/oam_allocations.h"
 
-void sub_80067A8(struct Main * main) {
+void DrawNewGameContinueButtonSelectedPointer(struct Main * main) {
     struct OamAttrs * oam;
     if(main->selectedButton == 0)
     {
@@ -45,7 +45,7 @@ void sub_80067A8(struct Main * main) {
     }
 }
 
-void sub_8006830(struct Main * main) {
+void DrawNewGameContinueButtons(struct Main * main) {
     struct OamAttrs * oam;
     struct IORegisters *ioRegsp = &gIORegisters;
     
@@ -78,7 +78,7 @@ void sub_8006830(struct Main * main) {
         main->selectedButton = 1;
     main->unk260 |= 4;
     main->tilemapUpdateBits = 9;
-    sub_80067A8(main);
+    DrawNewGameContinueButtonSelectedPointer(main);
 }
 
 void CapcomLogoProcess(struct Main *main)
@@ -158,7 +158,7 @@ void TitleScreenProcess(struct Main *main)
     case 1:
         DecompressBackgroundIntoBuffer(0x14);
         CopyBGDataToVram(0x14);
-        sub_8006830(main);
+        DrawNewGameContinueButtons(main);
         StartHardwareBlend(1, 1, 1, 0x1F);
         SET_PROCESS_PTR(TITLE_SCREEN_PROCESS, 2, 0, 0, main);
         break;
@@ -191,7 +191,7 @@ void TitleScreenProcess(struct Main *main)
         }
         if(gInvestigation.pointerFrame > 6)
             gInvestigation.pointerFrame = 2;
-        sub_80067A8(main);
+        DrawNewGameContinueButtonSelectedPointer(main);
         break;
     case 3:
         main->process[GAME_PROCESS_VAR2]++;

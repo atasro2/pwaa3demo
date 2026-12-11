@@ -85,6 +85,6 @@ u16 ColorFadeSepia(u16 color, u16 y, u16 mode);
 
 void EnableDetentionCenterMask(bool16);
 void SetTextboxSize(u32);
-void sub_80060E8(void);
-void sub_800610C(void);
+void LoadSpeedlinesTilemap(void);
+void LoadUnknown08024E78Tilemap(void);
 #endif//GUARD_BACKGROUND_H

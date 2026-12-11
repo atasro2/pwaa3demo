@@ -49,14 +49,14 @@ void sub_800BC08(u32 arg0) {
         return;
     switch(arg0) {
         case 0:
-            dst = gUnknown_0826F888;
-            src = gUnknown_08252498 + dst[1];
+            dst = gAnimGeneralGfx_DahliaShawls;
+            src = (gAnimGeneralTileset01+4) + dst[1];
             dst = (u32*)(OBJ_PLTT+0x1A0);
             DmaCopy16(3, src, dst, 0x20);
             break;
         case 1:
-            dst = gUnknown_0826FE38;
-            src = gUnknown_08252498 + dst[1];
+            dst = gAnimGeneralGfx_DahliaButterflies;
+            src = (gAnimGeneralTileset01+4) + dst[1];
             dst = (u32*)(OBJ_PLTT+0x1A0);
             DmaCopy16(3, src, dst, 0x20);
             break;
@@ -266,7 +266,7 @@ void InvestigationMain(struct Main * main, struct InvestigationStruct * investig
         {
             if(gScriptContext.flags & (SCRIPT_FULLSCREEN | 1) && gMain.currentDisplayBG != 0x80)
             {
-                sub_800A3A0(0);
+                EnterSaveGameProcess(0);
                 return;
             }
         }
@@ -291,7 +291,7 @@ void InvestigationMain(struct Main * main, struct InvestigationStruct * investig
     {
         if(!(main->gameStateFlags & 0x10) && gMain.currentDisplayBG != 0x80)
         {
-            sub_800A3A0(0);
+            EnterSaveGameProcess(0);
             return;
         }
     }
@@ -384,7 +384,7 @@ void InvestigationMain(struct Main * main, struct InvestigationStruct * investig
 void InvestigationExit(struct Main * main, struct InvestigationStruct * investigation) // tantei_exit
 {
     ClearSectionReadFlags(main);
-    sub_8007238(main);
+    CalculateCaseEnabledFlags(main);
     DmaCopy16(3, &gMain, &gSaveDataBuffer.main, sizeof(gMain));
     SET_PROCESS_PTR(SAVE_GAME_PROCESS, 0, 0, 1, main);
     if(main->scenarioIdx == 2)
@@ -516,7 +516,7 @@ void InvestigationInspect(struct Main * main, struct InvestigationStruct * inves
     if(gJoypad.pressedKeys & START_BUTTON) {
         if(!(main->gameStateFlags & 0x10)) {
             if(gScriptContext.flags & (SCRIPT_FULLSCREEN | 1) && gMain.currentDisplayBG != 0x80) {   
-                sub_800A3A0(0);
+                EnterSaveGameProcess(0);
                 return;
             }
         }
@@ -551,7 +551,7 @@ void InvestigationInspect(struct Main * main, struct InvestigationStruct * inves
             {
                 if(!(main->gameStateFlags & 0x10)) {
                     if(gMain.currentDisplayBG != 0x80) {   
-                        sub_800A3A0(0);
+                        EnterSaveGameProcess(0);
                         return;
                     }
                 }
@@ -811,7 +811,7 @@ void InvestigationMove(struct Main * main, struct InvestigationStruct * investig
             {
                 if(!(main->gameStateFlags & 0x10) && gMain.currentDisplayBG != 0x80)
                 {
-                    sub_800A3A0(0);
+                    EnterSaveGameProcess(0);
                 }
                 break;
             }
@@ -1125,7 +1125,7 @@ void InvestigationTalk(struct Main * main, struct InvestigationStruct * investig
                 {
                     if(!(main->gameStateFlags & 0x10) && gMain.currentDisplayBG != 0x80)
                     {
-                        sub_800A3A0(0);
+                        EnterSaveGameProcess(0);
                     }
                 }
                 else if(gJoypad.pressedKeys & R_BUTTON)
@@ -1312,7 +1312,7 @@ void InvestigationTalk(struct Main * main, struct InvestigationStruct * investig
                 {
                     if((gScriptContext.flags & (SCRIPT_FULLSCREEN | 1)) && gMain.currentDisplayBG != 0x80)
                     {
-                        sub_800A3A0(0);
+                        EnterSaveGameProcess(0);
                         return;
                     }
                 }

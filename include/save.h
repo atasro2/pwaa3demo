@@ -41,7 +41,7 @@ u32 SaveGameData();
 u32 LoadSaveData();
 void CalculateSaveChecksum();
 bool32 CheckSaveChecksum();
-void sub_8007238(struct Main *);
+void CalculateCaseEnabledFlags(struct Main *);
 void SetClearedCasesAndReadFlagsByScenario(u8);
 void nullsub_11(u32);
 

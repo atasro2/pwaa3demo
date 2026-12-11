@@ -255,7 +255,7 @@ bool32 Command2E(struct ScriptContext *scriptCtx) {
     scriptCtx->current_pos_in_line = 0;
     scriptCtx->current_line = 0;
     if(scriptCtx->unk22 & 0xF) {
-        sub_8017BA8();
+        ClearCurrentTextboxLines();
         sub_8017BC0();
     }
     return 0;
@@ -514,7 +514,7 @@ bool32 Command3E(struct ScriptContext *unused_scriptCtx)
     return 0;
 }
 
-void sub_801B47C(u8 oamIdx, u8 matrixNum, u32 arg2) {
+void RotateObjectUsingMatrixByUnits(u8 oamIdx, u8 matrixNum, u32 arg2) {
     u16 matrixIdx = matrixNum * 4;
     arg2 *= 0x1000;
     arg2 += 0x10000;
@@ -566,20 +566,20 @@ bool32 Command3F(struct ScriptContext *_unused)
             gIORegisters.lcd_bldcnt = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BG3;
         }
         if((scriptCtx->unk12 & 0xF0) == 0x00) {
-            sub_801B47C(88, 4, 0x10);
+            RotateObjectUsingMatrixByUnits(88, 4, 0x10);
             gOamObjects[88].attr0 |= ST_OAM_OBJ_BLEND << 10;
             gIORegisters.lcd_bldalpha = BLDALPHA_BLEND((scriptCtx->unk12 & 0xF), 0x10 - (scriptCtx->unk12 & 0xF));
         }
         if((scriptCtx->unk12 & 0xF0) == 0x10) {
             // applying this on a normal sprite just makes it a double size affine sprite ????
             gOamObjects[87].attr0 |= ST_OAM_AFFINE_ERASE << 8;
-            sub_801B47C(88, 4, 0x10 - (scriptCtx->unk12 & 0xF));
+            RotateObjectUsingMatrixByUnits(88, 4, 0x10 - (scriptCtx->unk12 & 0xF));
         }
         if((scriptCtx->unk12 & 0xF0) == 0x20) {
             gOamObjects[88].attr2 &= 0xFB00;
             gOamObjects[88].attr2 |= 0x400;
             gOamObjects[87].attr0 &= ~(ST_OAM_AFFINE_ERASE << 8);
-            sub_801B47C(88, 4, 0x10 - (scriptCtx->unk12 & 0xF));
+            RotateObjectUsingMatrixByUnits(88, 4, 0x10 - (scriptCtx->unk12 & 0xF));
             gIORegisters.lcd_bldalpha = BLDALPHA_BLEND(12, 4);
         }
         if((scriptCtx->unk12 & 0xF0) == 0x30) {
@@ -1031,7 +1031,7 @@ bool32 Command5D(struct ScriptContext *_unused) {
     }
     scriptCtx->scriptPtr++;
     if(scriptCtx->unk22 & 0xF) {
-        sub_8017BA8();
+        ClearCurrentTextboxLines();
         sub_8017BC0();
     }
     return 0;

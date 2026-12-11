@@ -652,7 +652,7 @@ void ClearHPBarOAM(void)
 
 void CheckAndDrawHPBar(void)
 {
-    if (sub_8016ED8() != 0) {
+    if (IsHPBarAnimating2() != 0) {
         ClearHPBarOAM();
         if (gMain.itemPlateState == 4) {
             UpdateItemPlate(&gMain);
@@ -741,7 +741,7 @@ bool32 IsHPBarAnimating(void)
     return TRUE; 
 }
 
-bool32 sub_8016ED8(void) {
+bool32 IsHPBarAnimating2(void) {
     struct Main * main = &gMain;
     if(main->hpBarX == 284 && main->hpBarY == 20)
         return FALSE;

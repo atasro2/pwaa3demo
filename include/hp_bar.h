@@ -5,7 +5,7 @@ void SetOrQueueHPBarState(u32);
 void ResetHPBar(void);
 void ResetHPBarHealthToMax(void);
 bool32 IsHPBarAnimating(void);
-bool32 sub_8016ED8(void);
+bool32 IsHPBarAnimating2(void);
 void CheckAndDrawHPBar(void);
 int FindPlayingHPBarSmokeAnimations(void);
 

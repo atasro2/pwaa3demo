@@ -550,8 +550,8 @@ void UpdateHardwareBlend(void)
                     anim = FindDahliaShawlAnimation();
                     anim->flags |= 0x80;
                     anim->flags |= 0x22000000;
-                    dst = gUnknown_0826F888;
-                    src = gUnknown_08252498 + dst[1];
+                    dst = gAnimGeneralGfx_DahliaShawls;
+                    src = (gAnimGeneralTileset01+4) + dst[1];
                     dst = (u32*)(OBJ_PLTT+0x1A0);
                     DmaCopy16(3, src, dst, 0x20);
                     REG_BLDALPHA = ioRegs->lcd_bldalpha;

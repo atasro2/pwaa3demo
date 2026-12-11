@@ -109,7 +109,7 @@ bool32 CheckSaveChecksum()
     return FALSE;
 }
 
-void sub_8007238(struct Main *main) {
+void CalculateCaseEnabledFlags(struct Main *main) {
     u8 scriptsInCaseCleared = 1;
     u8 casesCleared;
     u8 newFlags;
@@ -343,8 +343,8 @@ void SaveGameInit1(struct Main *main)
     if(anim->animationInfo.personId == 11 || anim->animationInfo.personId == 33) {
         u32 * src;
         u32 * dst;
-        dst = gUnknown_0826FE38;
-        src = ((u32*)dst)[1] + gUnknown_08252498;
+        dst = gAnimGeneralGfx_DahliaButterflies;
+        src = ((u32*)dst)[1] + (gAnimGeneralTileset01+4);
         dst = (u32*)(OBJ_PLTT+0x1A0);
         DmaCopy16(3, src, dst, 0x20);
         anim = FindDahliaShawlAnimation();
@@ -683,8 +683,8 @@ void SaveGameExitSaveScreen(struct Main * main) {
     if(anim->animationInfo.personId == 11 || anim->animationInfo.personId == 33) {
         u32 * src;
         u32 * dst;
-        dst = gUnknown_0826FE38;
-        src = ((u32*)dst)[1] + gUnknown_08252498;
+        dst = gAnimGeneralGfx_DahliaButterflies;
+        src = ((u32*)dst)[1] + (gAnimGeneralTileset01+4);
         dst = (u32*)(OBJ_PLTT+0x1A0);
         DmaCopy16(3, src, dst, 0x20);
         anim = FindDahliaShawlAnimation();

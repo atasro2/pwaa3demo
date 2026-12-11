@@ -1080,7 +1080,7 @@ void unused_sub_8015F84(u16 arg1, u16 arg2) {
     }
 }
 
-u32 sub_8016008(void) {
+u32 unused_sub_8016008(void) {
     sub_8015C48();
     return 0;
 }

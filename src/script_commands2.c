@@ -464,7 +464,7 @@ bool32 Command02(struct ScriptContext * unused_scriptCtx) {
         scriptCtx->current_pos_in_line = 0;
         scriptCtx->current_line = 0;
         if(scriptCtx->unk22 & 0xF) {
-            sub_8017BA8();
+            ClearCurrentTextboxLines();
             sub_8017BC0();
         }
         scriptCtx->scriptPtr++;
@@ -500,7 +500,7 @@ bool32 Command08(struct ScriptContext * unused_scriptCtx)
         return 1;
     if ((scriptCtx->unk12 & 0xFF) == 0) {
         scriptCtx->unk12 |= 1;
-        if(sub_8016ED8()) {
+        if(IsHPBarAnimating2()) {
             SetOrQueueHPBarState(7);
         }
         return 1;
@@ -571,7 +571,7 @@ bool32 Command08(struct ScriptContext * unused_scriptCtx)
         scriptCtx->current_pos_in_line = 0;
         scriptCtx->current_line = 0;
         if(scriptCtx->unk22 & 0xF) {
-            sub_8017BA8();
+            ClearCurrentTextboxLines();
             sub_8017BC0();
         }
         SetTextboxSize(0);
@@ -586,7 +586,7 @@ bool32 Command08(struct ScriptContext * unused_scriptCtx)
             }
             scriptCtx->scriptPtr++;
         }
-        if(sub_8016ED8())
+        if(IsHPBarAnimating2())
             SetOrQueueHPBarState(8);
         scriptCtx->scriptPtr++;
         return 1;

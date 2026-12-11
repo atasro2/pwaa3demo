@@ -1015,8 +1015,8 @@ bool8 sub_800EC48(void)
             UpdateRecordPresentActionSprites(0);
             anim = &gAnimation[1];
             if ((anim->animationInfo.personId == 0xB) || (anim->animationInfo.personId == 0x21)) {
-                dst = gUnknown_0826FE38;
-                src = ((u32*)dst)[1] + gUnknown_08252498;
+                dst = gAnimGeneralGfx_DahliaButterflies;
+                src = ((u32*)dst)[1] + (gAnimGeneralTileset01+4);
                 dst = (void*)(OBJ_PLTT+0x1A0);
                 DmaCopy16(3, src, dst, 0x20);
                 anim = FindDahliaShawlAnimation();
@@ -1216,7 +1216,7 @@ bool8 sub_800F120(void)
     oam++;
     oam->attr0 = SPRITE_ATTR0_CLEAR;
     section = GetQuestioningPresentedSection(gScriptContext.currentSection, gCourtRecord.displayItemList[gCourtRecord.selectedItem]);
-    if (sub_8016ED8() != 0) {
+    if (IsHPBarAnimating2() != 0) {
         if (section) {
             SetOrQueueHPBarState(3);
             gMain.hpBarDamageAmount = 0;
@@ -1257,7 +1257,7 @@ bool8 sub_800F120(void)
         gMain.gameStateFlags |= 1;
         section = GetQuestioningPresentedSection(gScriptContext.currentSection, gCourtRecord.displayItemList[gCourtRecord.selectedItem]);
         if (section != 0) {
-            if (sub_8016ED8()) {
+            if (IsHPBarAnimating2()) {
                 SetOrQueueHPBarState(3);
                 gMain.hpBarDamageAmount = 0;
             }
@@ -1265,7 +1265,7 @@ bool8 sub_800F120(void)
             ChangeScriptSection(section);
             SET_PROCESS_BACKUP(COURT_PROCESS, COURT_MAIN, 0, 0);
         } else {
-            if (sub_8016ED8()) {
+            if (IsHPBarAnimating2()) {
                 SetOrQueueHPBarState(8);
             }
             if (gScriptContext.flags & 0x10) {
@@ -1339,7 +1339,7 @@ void CourtRecordMain(struct Main * main, struct CourtRecord * courtRecord)
             if (main->process[GAME_PROCESS_VAR2] == 3) {
                 SET_PROCESS_BACKUP_PTR(INVESTIGATION_PROCESS, INVESTIGATION_10, 6, 0, main);
             }
-            if (sub_8016ED8() != 0) {
+            if (IsHPBarAnimating2() != 0) {
                 SetOrQueueHPBarState(8);
             }
             main->process[GAME_PROCESS_STATE] = RECORD_EXIT;
@@ -1688,8 +1688,8 @@ void CourtRecordDetailSubMenu(struct Main * main, struct CourtRecord * courtReco
             main->animationFlags |= (2 | 1);
             anim = &gAnimation[1];
             if ((anim->animationInfo.personId == 0xB) || (anim->animationInfo.personId == 0x21)) {
-                dst = gUnknown_0826FE38;
-                src = ((u32*)dst)[1] + gUnknown_08252498;
+                dst = gAnimGeneralGfx_DahliaButterflies;
+                src = ((u32*)dst)[1] + (gAnimGeneralTileset01+4);
                 dst = (u32*)(OBJ_PLTT+0x1A0);
                 DmaCopy16(3, src, dst, 0x20);
                 anim = FindDahliaShawlAnimation();
@@ -1898,7 +1898,7 @@ void CourtRecordTakeThatSpecial(struct Main * main, struct CourtRecord * courtRe
     }
     if(main->affineScale <= 4) {
         oam->attr0 = SPRITE_ATTR0_CLEAR;
-        if (sub_8016ED8() != 0) {
+        if (IsHPBarAnimating2() != 0) {
             SetOrQueueHPBarState(8);
         }
     } else {
@@ -2366,7 +2366,7 @@ u32 GetEvidenceCommentSection(struct Main * main, u32 evidenceId, bool8 isProfil
 void UpdateItemPlate(struct Main * main)
 {
     struct OamAttrs * oam = &gOamObjects[OAM_IDX_ITEMPLATE_ITEM];
-    if(sub_8016ED8() == 1) {
+    if(IsHPBarAnimating2() == 1) {
         oam = &gOamObjects[OAM_IDX_ITEMPLATE_ITEM+7];
     }
     switch(main->itemPlateState)
@@ -2376,7 +2376,7 @@ void UpdateItemPlate(struct Main * main)
             break;
         case 1:
             oam->attr0 = SPRITE_ATTR0_CLEAR;
-            if(sub_8016ED8() == 0) {
+            if(IsHPBarAnimating2() == 0) {
                 DmaCopy16(3, &gOamObjects[OAM_IDX_ITEMPLATE_ITEM], OAM+OAM_IDX_ITEMPLATE_ITEM*8, 0x8);
             }
             else {
@@ -2432,7 +2432,7 @@ void UpdateItemPlate(struct Main * main)
                 int i;
                 u16 * map;
                 oam->attr0 = SPRITE_ATTR0_CLEAR;
-                if(sub_8016ED8() == 0) {
+                if(IsHPBarAnimating2() == 0) {
                     DmaCopy16(3, &gOamObjects[OAM_IDX_ITEMPLATE_ITEM], OAM+OAM_IDX_ITEMPLATE_ITEM*8, 0x8);
                 }
                 else {

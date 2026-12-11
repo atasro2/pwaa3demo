@@ -253,7 +253,7 @@ void loadSectionReadFlagsFromSaveDataBuffer(struct Main *);
 void ClearSingleSectionReadFlag(struct Main * main, u32 arg1);
 
 void ControlDahliaCharacterButterflyAnimation(u8);
-void sub_8017BA8(void);
+void ClearCurrentTextboxLines(void);
 void sub_8017BC0(void);
 
 void sub_801873C(u32);

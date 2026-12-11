@@ -648,33 +648,33 @@ gAnimGeneralTileset01:
 	.incbin "graphics/animations/tileset01.pix"
 
 
-	.global gUnknown_0826E5B0
-gUnknown_0826E5B0:
+	.global gAnimGeneralGfx01_WitnessTestimonyOpening
+gAnimGeneralGfx01_WitnessTestimonyOpening:
 	.incbin "graphics/animations/animation01.seq"
 
 
-	.global gUnknown_0826E6A8
-gUnknown_0826E6A8:
+	.global gAnimGeneralGfx02_CrossExaminationOpening
+gAnimGeneralGfx02_CrossExaminationOpening:
 	.incbin "graphics/animations/animation02.seq"
 
 
-	.global gUnknown_0826E7D0
-gUnknown_0826E7D0:
+	.global gAnimGeneralGfx03_WitnessTestimonyLeft
+gAnimGeneralGfx03_WitnessTestimonyLeft:
 	.incbin "graphics/animations/animation03.seq"
 
 
-	.global gUnknown_0826E7F0
-gUnknown_0826E7F0:
+	.global gAnimGeneralGfx04_WitnessTestimonyRight
+gAnimGeneralGfx04_WitnessTestimonyRight:
 	.incbin "graphics/animations/animation04.seq"
 
 
-	.global gUnknown_0826E810
-gUnknown_0826E810:
+	.global gAnimGeneralGfx05_CrossExaminationLeft
+gAnimGeneralGfx05_CrossExaminationLeft:
 	.incbin "graphics/animations/animation05.seq"
 
 
-	.global gUnknown_0826E830
-gUnknown_0826E830:
+	.global gAnimGeneralGfx06_CrossExaminationRight
+gAnimGeneralGfx06_CrossExaminationRight:
 	.incbin "graphics/animations/animation06.seq"
 
 
@@ -693,23 +693,23 @@ gUnknown_0826E8C0:
 	.incbin "graphics/animations/animation09.seq"
 
 
-	.global gUnknown_0826E8F8
-gUnknown_0826E8F8:
+	.global gAnimGeneralGfx10_PsycheLockStatic
+gAnimGeneralGfx10_PsycheLockStatic:
 	.incbin "graphics/animations/animation10.seq"
 
 
-	.global gUnknown_0826E918
-gUnknown_0826E918:
+	.global gAnimGeneralGfx11_PsycheLockShake
+gAnimGeneralGfx11_PsycheLockShake:
 	.incbin "graphics/animations/animation11.seq"
 
 
-	.global gUnknown_0826E988
-gUnknown_0826E988:
+	.global gAnimGeneralGfx12_PsycheLockBreak
+gAnimGeneralGfx12_PsycheLockBreak:
 	.incbin "graphics/animations/animation12.seq"
 
 
-	.global gUnknown_0826EB78
-gUnknown_0826EB78:
+	.global gAnimGeneralGfx13_HPBarSmoke
+gAnimGeneralGfx13_HPBarSmoke:
 	.incbin "graphics/animations/animation13.seq"
 
 
@@ -828,143 +828,79 @@ gUnknown_0826F65C:
 	.incbin "graphics/animations/animation36.seq"
 
 
-	.global gUnknown_0826F888
-gUnknown_0826F888:
+	.global gAnimGeneralGfx_DahliaShawls
+gAnimGeneralGfx_DahliaShawls:
 	.incbin "graphics/animations/animation37.seq"
-
-
-	.global gUnknown_0826F8C0
-gUnknown_0826F8C0:
 	.incbin "graphics/animations/animation38.seq"
-
-
-	.global gUnknown_0826F8F8
-gUnknown_0826F8F8:
 	.incbin "graphics/animations/animation39.seq"
-
-
-	.global gUnknown_0826F930
-gUnknown_0826F930:
 	.incbin "graphics/animations/animation40.seq"
-
-
-	.global gUnknown_0826F968
-gUnknown_0826F968:
 	.incbin "graphics/animations/animation41.seq"
-
-
-	.global gUnknown_0826F9AC
-gUnknown_0826F9AC:
 	.incbin "graphics/animations/animation42.seq"
-
-
-	.global gUnknown_0826F9F0
-gUnknown_0826F9F0:
 	.incbin "graphics/animations/animation43.seq"
-
-
-	.global gUnknown_0826FA2C
-gUnknown_0826FA2C:
 	.incbin "graphics/animations/animation44.seq"
-
-
-	.global gUnknown_0826FA68
-gUnknown_0826FA68:
 	.incbin "graphics/animations/animation45.seq"
-
-
-	.global gUnknown_0826FAA0
-gUnknown_0826FAA0:
 	.incbin "graphics/animations/animation46.seq"
-
-
-	.global gUnknown_0826FAD8
-gUnknown_0826FAD8:
 	.incbin "graphics/animations/animation47.seq"
-
-
-	.global gUnknown_0826FB18
-gUnknown_0826FB18:
 	.incbin "graphics/animations/animation48.seq"
-
-
-	.global gUnknown_0826FB58
-gUnknown_0826FB58:
 	.incbin "graphics/animations/animation49.seq"
-
-
-	.global gUnknown_0826FC70
-gUnknown_0826FC70:
 	.incbin "graphics/animations/animation50.seq"
-
-
-	.global gUnknown_0826FDD4
-gUnknown_0826FDD4:
 	.incbin "graphics/animations/animation51.seq"
 
 
-	.global gUnknown_0826FE38
-gUnknown_0826FE38:
+	.global gAnimGeneralGfx_DahliaButterflies
+gAnimGeneralGfx_DahliaButterflies:
 	.incbin "graphics/animations/animation52.seq"
-
-
-	.global gUnknown_0826FE78
-gUnknown_0826FE78:
 	.incbin "graphics/animations/animation53.seq"
-
-
-	.global gUnknown_0826FEB8
-gUnknown_0826FEB8:
 	.incbin "graphics/animations/animation54.seq"
 
 
-	.global gUnknown_0826FEF8
-gUnknown_0826FEF8:
+	.global gAnimGeneralGfx55_Rain
+gAnimGeneralGfx55_Rain:
 	.incbin "graphics/animations/animation55.seq"
 
 
-	.global gUnknown_0827001C
-gUnknown_0827001C:
+	.global gAnimGeneralGfx56_Opening1_PhoenixAndDoug
+gAnimGeneralGfx56_Opening1_PhoenixAndDoug:
 	.incbin "graphics/animations/animation56.seq"
 
 
-	.global gUnknown_08270070
-gUnknown_08270070:
+	.global gAnimGeneralGfx57_Opening1_Phoenix
+gAnimGeneralGfx57_Opening1_Phoenix:
 	.incbin "graphics/animations/animation57.seq"
 
 
-	.global gUnknown_082700AC
-gUnknown_082700AC:
+	.global gAnimGeneralGfx58_Opening1_Doug
+gAnimGeneralGfx58_Opening1_Doug:
 	.incbin "graphics/animations/animation58.seq"
 
 
-	.global gUnknown_082700E8
-gUnknown_082700E8:
+	.global gAnimGeneralGfx59_Opening1_DougFallen
+gAnimGeneralGfx59_Opening1_DougFallen:
 	.incbin "graphics/animations/animation59.seq"
 
 
-	.global gUnknown_08270120
-gUnknown_08270120:
+	.global gAnimGeneralGfx60_Opening1_DougOnFloor
+gAnimGeneralGfx60_Opening1_DougOnFloor:
 	.incbin "graphics/animations/animation60.seq"
 
 
-	.global gUnknown_0827015C
-gUnknown_0827015C:
+	.global gAnimGeneralGfx61_Opening1_Dahlia
+gAnimGeneralGfx61_Opening1_Dahlia:
 	.incbin "graphics/animations/animation61.seq"
 
 
-	.global gUnknown_08270198
-gUnknown_08270198:
+	.global gAnimGeneralGfx62_Opening1_PhoenixAndDougPush
+gAnimGeneralGfx62_Opening1_PhoenixAndDougPush:
 	.incbin "graphics/animations/animation62.seq"
 
 
-	.global gUnknown_082703D4
-gUnknown_082703D4:
+	.global gAnimGeneralGfx63_Opening1_Spark
+gAnimGeneralGfx63_Opening1_Spark:
 	.incbin "graphics/animations/animation63.seq"
 
 
-	.global gUnknown_08270620
-gUnknown_08270620:
+	.global gAnimGeneralGfx64_Opening1_PhoenixScaredFace
+gAnimGeneralGfx64_Opening1_PhoenixScaredFace:
 	.incbin "graphics/animations/animation64.seq"
 
 
@@ -973,48 +909,48 @@ gUnknown_0827064C:
 	.incbin "graphics/animations/animation65.seq"
 
 
-	.global gUnknown_082706FC
-gUnknown_082706FC:
+	.global gAnimGeneralGfx66_Opening1_PhoenixScaredPants
+gAnimGeneralGfx66_Opening1_PhoenixScaredPants:
 	.incbin "graphics/animations/animation66.seq"
 
 
-	.global gUnknown_08270748
-gUnknown_08270748:
+	.global gAnimGeneralGfx67_CourtTotalJudge
+gAnimGeneralGfx67_CourtTotalJudge:
 	.incbin "graphics/animations/animation67.seq"
 
 
-	.global gUnknown_08270768
-gUnknown_08270768:
+	.global gAnimGeneralGfx68_CourtTotalWitnessPhoenix
+gAnimGeneralGfx68_CourtTotalWitnessPhoenix:
 	.incbin "graphics/animations/animation68.seq"
 
 
-	.global gUnknown_082707A0
-gUnknown_082707A0:
+	.global gAnimGeneralGfx69_CourtTotalDefenseMia
+gAnimGeneralGfx69_CourtTotalDefenseMia:
 	.incbin "graphics/animations/animation69.seq"
 
 
-	.global gUnknown_082707C8
-gUnknown_082707C8:
+	.global gAnimGeneralGfx70_CourtTotalDefenseGrossberg
+gAnimGeneralGfx70_CourtTotalDefenseGrossberg:
 	.incbin "graphics/animations/animation70.seq"
 
 
-	.global gUnknown_082707EC
-gUnknown_082707EC:
+	.global gAnimGeneralGfx71_CourtTotalProsecutionPayne
+gAnimGeneralGfx71_CourtTotalProsecutionPayne:
 	.incbin "graphics/animations/animation71.seq"
 
 
-	.global gUnknown_08270824
-gUnknown_08270824:
+	.global gAnimGeneralGfx72_CourtTotalProsecutionPayneNoToupet
+gAnimGeneralGfx72_CourtTotalProsecutionPayneNoToupet:
 	.incbin "graphics/animations/animation72.seq"
 
 
-	.global gUnknown_0827085C
-gUnknown_0827085C:
+	.global gAnimGeneralGfx73_CourtTotalGalleryRight
+gAnimGeneralGfx73_CourtTotalGalleryRight:
 	.incbin "graphics/animations/animation73.seq"
 
 
-	.global gUnknown_082708C8
-gUnknown_082708C8:
+	.global gAnimGeneralGfx73_CourtTotalGalleryRight2
+gAnimGeneralGfx73_CourtTotalGalleryRight2:
 	.incbin "graphics/animations/animation74.seq"
 
     .global std_scripts

@@ -739,7 +739,7 @@ void sub_80175D8(u8 * dest, u32 charCode, u16 color, struct OamAttrs * oam, u16 
     }
 }
 
-u32 sub_8017980(u32 section, u8 * dest, u32 x, u32 y, u32 color, struct OamAttrs * oamStart, u16 * metadata) {
+u32 unused_sub_8017980(u32 section, u8 * dest, u32 x, u32 y, u32 color, struct OamAttrs * oamStart, u16 * metadata) {
     u8 charCount;
     u16 metadataCount;
     u32 textSpeed;
@@ -827,7 +827,7 @@ void PerformScriptSwitch(u32 arg0) {
     ChangeScriptSection(0x80);
 }
 
-void sub_8017BA8(void) {
+void ClearCurrentTextboxLines(void) {
     u32 i;
     for(i = 0; i < 2; i++) {
         gScriptContext.current_textbox_lines[i] = 0;
@@ -1323,7 +1323,7 @@ void sub_8018638(u32 section) // init new section??
     scriptCtx->flags &= ~SCRIPT_FULLSCREEN;
     scriptCtx->flags &= ~SCRIPT_x1;
     if(scriptCtx->unk22 & 0xF) {
-        sub_8017BA8();
+        ClearCurrentTextboxLines();
         sub_8017BC0();
     }
     if(HasSectionBeenRead(&gMain, scriptCtx->currentSection)) {
@@ -1365,7 +1365,7 @@ void ChangeScriptSection(u32 section) {
     if(gMain.process[GAME_PROCESS] == INVESTIGATION_PROCESS ||
        gMain.processCopy[GAME_PROCESS] == INVESTIGATION_PROCESS) {
         if(gMain.process[GAME_PROCESS_STATE] != INVESTIGATION_10) { // psychelock?
-            if(sub_8016ED8() == FALSE) {
+            if(IsHPBarAnimating2() == FALSE) {
                 ControlDahliaCharacterButterflyAnimation(DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_02);
             } else {
                 ControlDahliaCharacterButterflyAnimation(DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_04);

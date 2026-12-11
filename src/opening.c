@@ -117,7 +117,7 @@ void sub_801C8BC(struct ScriptContext* scriptCtx) {
         break;
     case 7:
         if (scriptCtx->unk2F == 0) {
-            sub_80060E8();
+            LoadSpeedlinesTilemap();
             DmaFill16(3, 0xFFFF, PLTT+0x40, 0x1C0);
             DmaFill16(3, 0x2222, BG_CHAR_ADDR(1), 0x9600);
             op_proc_exit_iOS(scriptCtx);

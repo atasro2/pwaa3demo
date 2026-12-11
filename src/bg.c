@@ -14,39 +14,39 @@ u16 gCourtScrollGfxFrameIndices[2][0x10] = {
 };
 const struct Background gBackgroundTable[105] = {
     {
-        .bgData = (void*)0x081cb6b4,
+        .bgData = gUnknown_081CB6B4,
         .controlBits = 0x00000000,
     },
     {
-        .bgData = (void*)0x081d0458,
+        .bgData = gUnknown_081D0458,
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x081d2000,
+        .bgData = gUnknown_081D2000,
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x081d3a04,
+        .bgData = gUnknown_081D3A04,
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x081d569c,
+        .bgData = gUnknown_081D569C,
         .controlBits = 0x00000000,
     },
     {
-        .bgData = (void*)0x081dbb9c,
+        .bgData = gUnknown_081DBB9C,
         .controlBits = 0x00000000,
     },
     {
-        .bgData = (void*)0x081e1a08,
+        .bgData = gUnknown_081E1A08,
         .controlBits = 0x00000000,
     },
     {
-        .bgData = (void*)0x081ecbb4,
+        .bgData = gUnknown_081ECBB4,
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x081ecbb4,
+        .bgData = gUnknown_081ECBB4,
         .controlBits = 0x80000000,
     },
     {
@@ -54,7 +54,7 @@ const struct Background gBackgroundTable[105] = {
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x08206bf0,
+        .bgData = gUnknown_08206BF0,
         .controlBits = 0x80000000,
     },
     {
@@ -70,15 +70,15 @@ const struct Background gBackgroundTable[105] = {
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x0820ccf0,
+        .bgData = gUnknown_0820CCF0,
         .controlBits = 0x81000000,
     },
     {
-        .bgData = (void*)0x081eeb48,
+        .bgData = gUnknown_081EEB48,
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x081cb6b4,
+        .bgData = gUnknown_081CB6B4,
         .controlBits = 0x00000000,
     },
     {
@@ -94,7 +94,7 @@ const struct Background gBackgroundTable[105] = {
         .controlBits = 0x00000000,
     },
     {
-        .bgData = (void*)0x081ef7d0,
+        .bgData = gUnknown_081EF7D0,
         .controlBits = 0x00000000,
     },
     {
@@ -142,63 +142,63 @@ const struct Background gBackgroundTable[105] = {
         .controlBits = 0x00000000,
     },
     {
-        .bgData = (void*)0x081eeb48,
+        .bgData = gUnknown_081EEB48,
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x081eeb48,
+        .bgData = gUnknown_081EEB48,
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x081eeb48,
+        .bgData = gUnknown_081EEB48,
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x081eeb48,
+        .bgData = gUnknown_081EEB48,
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x081eeb48,
+        .bgData = gUnknown_081EEB48,
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x081eeb48,
+        .bgData = gUnknown_081EEB48,
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x081eeb48,
+        .bgData = gUnknown_081EEB48,
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x081eeb48,
+        .bgData = gUnknown_081EEB48,
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x081eeb48,
+        .bgData = gUnknown_081EEB48,
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x081eeb48,
+        .bgData = gUnknown_081EEB48,
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x081f2d90,
+        .bgData = gUnknown_081F2D90,
         .controlBits = 0x00000000,
     },
     {
-        .bgData = (void*)0x081f7d50,
+        .bgData = gUnknown_081F7D50,
         .controlBits = 0x00000000,
     },
     {
-        .bgData = (void*)0x081fc188,
+        .bgData = gUnknown_081FC188,
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x082012f8,
+        .bgData = gUnknown_082012F8,
         .controlBits = 0x80000000,
     },
     {
-        .bgData = (void*)0x08204424,
+        .bgData = gUnknown_08204424,
         .controlBits = 0x80000000,
     },
     {
@@ -800,7 +800,7 @@ u8 *sub_8002278(u16 arg0)
     return &gBackgroundTable[arg0].bgData[40];
 }
 
-u32 sub_800228C(u16 arg0)
+u32 GetBackgroundControlBits(u16 arg0)
 {
     return gBackgroundTable[arg0].controlBits;
 }
@@ -1914,26 +1914,26 @@ s32 sub_800407C(s32 bgId)
     return 0;
 }
 
-void sub_8004218(s32 arg0)
+void LoadCourtGraphicsForBackgroundId(s32 bgId)
 {
     struct ScriptContext * scriptCtx = &gScriptContext;
 
-    if(arg0 == 1) {
+    if(bgId == 1) {
         LoadCounselBenchGraphics();
         SetOAMForCourtBenchSpritesDefense(0, 0x80, 1);
         scriptCtx->unk30[6] = 0;
         scriptCtx->unk30[7] = 0;
-    } else if(arg0 == 2) {
+    } else if(bgId == 2) {
         LoadCounselBenchGraphics();
         SetOAMForCourtBenchSpritesProsecution(0x20, 0x80, 1);
         scriptCtx->unk30[6] = 0;
         scriptCtx->unk30[7] = 0;
-    } else if(arg0 == 3) {
+    } else if(bgId == 3) {
         LoadWitnessBenchGraphics();
         SetOAMForCourtBenchSpritesWitness(0x18, 0x80, 1);
         scriptCtx->unk30[6] = 0;
         scriptCtx->unk30[7] = 0;
-    } else if(arg0 == 0x81 && (gAnimation[1].flags & 0x30000000) == 0x30000000) {
+    } else if(bgId == 0x81 && (gAnimation[1].flags & 0x30000000) == 0x30000000) {
         switch (gAnimation[1].animationInfo.personId) {
         case 3:
         case 7:
@@ -2224,7 +2224,7 @@ void CopyBGDataToVram(u32 bgId)
     }
 
     if(scriptCtx->unk30[7] == 0xFFFF || gMain.process[GAME_PROCESS] != INVESTIGATION_PROCESS)
-        sub_8004218(bgId);
+        LoadCourtGraphicsForBackgroundId(bgId);
 
     if((main->unk3D & 4) && sub_800407C(bgId))
         return;
@@ -3186,7 +3186,7 @@ void UpdateBG2Window(struct CourtRecord * courtRecord)
     }
 }
 
-void sub_80060E8(void)
+void LoadSpeedlinesTilemap(void)
 {
     u16 * src;
     u16 * dst;
@@ -3195,7 +3195,7 @@ void sub_80060E8(void)
     DmaCopy16(3, src, dst, sizeof(gMapSpeedlines));
 }
 
-void sub_800610C(void)
+void LoadUnknown08024E78Tilemap(void)
 {
     u16 * src;
     u16 * dst;

@@ -212,7 +212,7 @@ void sub_801DB60(void) {
                 src += 0x3C0;
             }
         }
-        sub_80060E8();
+        LoadSpeedlinesTilemap();
         break;
     case 2:
         if (scriptCtx->unk30[4]) {
@@ -228,7 +228,7 @@ void sub_801DB60(void) {
                 src += 0x3C0;
             }
         }
-        sub_80060E8();
+        LoadSpeedlinesTilemap();
         break;
     case 3:
         sub_8004940(gSaveDataBuffer.main.currentBG, 0x20);
@@ -248,7 +248,7 @@ void sub_801DB60(void) {
             ioRegs->lcd_bg3cnt |= BGCNT_PRIORITY(3);
             ioRegs->lcd_dispcnt &= ~DISPCNT_BG0_ON;
         }
-        sub_80060E8();
+        LoadSpeedlinesTilemap();
         scriptCtx->unk1E &= ~2;
     }
     if (scriptCtx->unk1E & 4) {
@@ -741,8 +741,8 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
             ioRegs->lcd_bldalpha = BLDALPHA_BLEND(0xF, 0);
             scriptCtx->unk30[1] = 2;
             scriptCtx->unk30[0] = 1;
-            dst = gUnknown_0826FE38;
-            src = ((u32*)dst)[1] + gUnknown_08252498;
+            dst = gAnimGeneralGfx_DahliaButterflies;
+            src = ((u32*)dst)[1] + (gAnimGeneralTileset01+4);
             dst = (void*)(OBJ_PLTT+0x1A0);
             anim = &gAnimation[1];
             if (anim->flags & ANIM_0x400) {
@@ -794,8 +794,8 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
             main->idleAnimationOffset = scriptCtx->unk46[2];
             anim = &gAnimation[1];
             anim->flags |= 0x80;
-            dst = gUnknown_0826FE38;
-            src = ((u32*)dst)[1] + gUnknown_08252498;
+            dst = gAnimGeneralGfx_DahliaButterflies;
+            src = ((u32*)dst)[1] + (gAnimGeneralTileset01+4);
             dst = (void*)(OBJ_PLTT+0x1A0);
             DmaCopy16(3, src, dst, 0x20);
             anim = FindDahliaShawlAnimation();
@@ -831,8 +831,8 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
             break;
         case 2:
             if (++scriptCtx->unk30[1] >= scriptCtx->unk46[0] * 7) {
-                dst = gUnknown_0826F888;
-                src = gUnknown_08252498 + 1[(u32*)dst];
+                dst = gAnimGeneralGfx_DahliaShawls;
+                src = (gAnimGeneralTileset01+4) + 1[(u32*)dst];
                 dst = (void*)(OBJ_PLTT+0x1A0);
                 DmaCopy16(3, src, dst, 0x20);
                 ioRegs->lcd_bldalpha = BLDALPHA_BLEND(0x1F, 7);
@@ -857,8 +857,8 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
     case 23:
         switch (scriptCtx->unk30[0]) {
         case 0:
-            dst = gUnknown_0826FE38;
-            src = ((u32*)dst)[1] + gUnknown_08252498;
+            dst = gAnimGeneralGfx_DahliaButterflies;
+            src = ((u32*)dst)[1] + (gAnimGeneralTileset01+4);
             dst = (void*)(OBJ_PLTT+0x1A0);
             anim = &gAnimation[1];
             if (anim->flags & ANIM_0x400) {
@@ -900,8 +900,8 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
     case 24:
         switch (scriptCtx->unk30[0]) {
         case 0:
-            dst = gUnknown_0826FE38;
-            src = ((u32*)dst)[1] + gUnknown_08252498;
+            dst = gAnimGeneralGfx_DahliaButterflies;
+            src = ((u32*)dst)[1] + (gAnimGeneralTileset01+4);
             anim = &gAnimation[1];
             dst = (void*)(OBJ_PLTT+0x1A0);
             if (anim->flags & ANIM_0x400) {
@@ -943,8 +943,8 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
             break;
         case 2:
             if (++scriptCtx->unk30[1] >= scriptCtx->unk46[1] * 7) {   
-                dst = gUnknown_0826F888;
-                src = ((u32*)dst)[1] + gUnknown_08252498;
+                dst = gAnimGeneralGfx_DahliaShawls;
+                src = ((u32*)dst)[1] + (gAnimGeneralTileset01+4);
                 dst = (void*)(OBJ_PLTT+0x1A0);
                 anim = &gAnimation[1];
                 if (anim->flags & ANIM_0x400) {
@@ -969,8 +969,8 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
     case 25:
         switch (scriptCtx->unk30[0]) {
         case 0:
-            dst = gUnknown_0826FE38;
-            src = ((u32*)dst)[1] + gUnknown_08252498;
+            dst = gAnimGeneralGfx_DahliaButterflies;
+            src = ((u32*)dst)[1] + (gAnimGeneralTileset01+4);
             dst = (void*)(OBJ_PLTT+0x1A0);
             anim = &gAnimation[1];
             if (anim->flags & ANIM_0x400) {
@@ -1012,8 +1012,8 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
     case 26:
         switch (scriptCtx->unk30[0]) {
         case 0:
-            dst = gUnknown_0826FE38;
-            src = ((u32*)dst)[1] + gUnknown_08252498;
+            dst = gAnimGeneralGfx_DahliaButterflies;
+            src = ((u32*)dst)[1] + (gAnimGeneralTileset01+4);
             dst = (void*)(OBJ_PLTT+0x1A0);
             anim = &gAnimation[1];
             if (anim->flags & ANIM_0x400) {
@@ -1055,8 +1055,8 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
             break;
         case 2:
             if (++scriptCtx->unk30[1] >= scriptCtx->unk46[1] * 7) {
-                dst = gUnknown_0826F888;
-                src = ((u32*)dst)[1] + gUnknown_08252498;
+                dst = gAnimGeneralGfx_DahliaShawls;
+                src = ((u32*)dst)[1] + (gAnimGeneralTileset01+4);
                 dst = (void*)(OBJ_PLTT+0x1A0);
                 anim = &gAnimation[1]; 
                 if (anim->flags & ANIM_0x400) {
@@ -1349,7 +1349,7 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
             src = (void*)sub_8002278(scriptCtx->unk46[0]);
             dst = (void*)PLTT+0x60;
             DmaCopy16(3, src, dst, 0x20);
-            sub_800610C();
+            LoadUnknown08024E78Tilemap();
             ioRegs->lcd_bldy = 0;
             ioRegs->lcd_bldcnt = BLDCNT_TGT1_BG3 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BG1 | BLDCNT_TGT2_BG2 | BLDCNT_TGT2_OBJ;
             ioRegs->lcd_bldalpha = BLDALPHA_BLEND(0, 0x10);
@@ -1376,7 +1376,7 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
             src = (void*)PLTT + 0x60;
             dst = (void*)PLTT + 0x40;
             DmaCopy16(3, src, dst, 0x20);
-            sub_80060E8();
+            LoadSpeedlinesTilemap();
             ioRegs->lcd_bg3cnt = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(1) | BGCNT_MOSAIC | BGCNT_16COLOR | BGCNT_SCREENBASE(31) | BGCNT_WRAP | BGCNT_TXT256x256;
             ioRegs->lcd_bg2cnt = BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(30) | BGCNT_WRAP | BGCNT_TXT256x256;
             
