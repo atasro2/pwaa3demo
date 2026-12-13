@@ -34,6 +34,6 @@
 . = 0x00005FE0; gMPlayMemAccArea = .;
 . = 0x00006020; gDebugCtx = .;
 . = 0x00006D70; gPsycheLock = .;
-. = 0x000070B0; gUnknown_030070B0 = .;
+. = 0x000070B0; direction_minigame_state = .;
 . = 0x000070E0; gScriptContext = .;
 . = 0x00007180; gUnknown_03007180 = .;

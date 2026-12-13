@@ -20,7 +20,7 @@ void MoveNextScript_Unity(struct ScriptContext * scriptCtx) {
     gScriptContext.unk30[0] = 0;
     gScriptContext.unk30[1] = 0;
     op_proc_exit_iOS(scriptCtx);
-    gScriptContext.unk2E &= 0xF0;
+    gScriptContext.openingFlags &= 0xF0;
     gScriptContext.scriptPtr += 4;
 }
 
@@ -231,10 +231,10 @@ void sub_801DB60(void) {
         LoadSpeedlinesTilemap();
         break;
     case 3:
-        sub_8004940(gSaveDataBuffer.main.currentBG, 0x20);
+        CopyBGDataToVramWithFlags(gSaveDataBuffer.main.currentBG, 0x20);
         break;
     case 4:
-        sub_8004940(gSaveDataBuffer.main.currentBG, 0x10);
+        CopyBGDataToVramWithFlags(gSaveDataBuffer.main.currentBG, 0x10);
         break;
     case 0:
     default:
@@ -243,7 +243,7 @@ void sub_801DB60(void) {
     }
     if (scriptCtx->unk1E & 2) {
         if (gMain.process[GAME_PROCESS] == INVESTIGATION_PROCESS && gMain.process[GAME_PROCESS_STATE] == INVESTIGATION_10) {
-            sub_8015C18();
+            PsycheLockClearAllLocks();
             gMain.psycheLockShownByScriptFlag = 0;
             ioRegs->lcd_bg3cnt |= BGCNT_PRIORITY(3);
             ioRegs->lcd_dispcnt &= ~DISPCNT_BG0_ON;
@@ -324,7 +324,7 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
     u16 temp_r2;
     u16 * src;
     u16 * dst;
-    switch(arg0->unk2F) {
+    switch(arg0->openingParameter) {
     case 0:
         anim = &gAnimation[1]; 
         anim->flags |= ANIM_0x80;
@@ -584,7 +584,7 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
             }
                 
             scriptCtx->unk1E &= ~0x8000;
-            scriptCtx->unk2E = 0;
+            scriptCtx->openingFlags = 0;
             scriptCtx->scriptPtr += 4;
             op_proc_exit_iOS(arg0);
             break;
@@ -612,7 +612,7 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
                 ioRegs->lcd_bg2cnt = BGCNT_PRIORITY(1) | BGCNT_CHARBASE(2) | BGCNT_16COLOR | BGCNT_SCREENBASE(30) | BGCNT_TXT256x256;
                 ioRegs->lcd_bldcnt = BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BG3 | BLDCNT_TGT2_OBJ;
                 ioRegs->lcd_bldalpha = BLDALPHA_BLEND(24, 15);
-                scriptCtx->unk2E = 0;
+                scriptCtx->openingFlags = 0;
                 scriptCtx->scriptPtr += 4;
                 scriptCtx->unk30[6] = 0;
                 scriptCtx->unk30[5] = 0;
@@ -622,7 +622,7 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
                 scriptCtx->unk30[1] = 0;
                 scriptCtx->unk30[0] = 0;
                 scriptCtx->unk30[7] = 0xFFFE;
-                scriptCtx->unk2D = 99;
+                scriptCtx->openingState = 99;
             }
             break;
         }
@@ -719,7 +719,7 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
                 main->shakeTimer = 0xA;
                 main->gameStateFlags |= 1;
                 main->shakeIntensity = 1;
-                scriptCtx->unk2E = 0;
+                scriptCtx->openingFlags = 0;
                 scriptCtx->scriptPtr += 4;
                 scriptCtx->unk30[6] = 0;
                 scriptCtx->unk30[5] = 0;
@@ -729,7 +729,7 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
                 scriptCtx->unk30[1] = 0;
                 scriptCtx->unk30[0] = 0;
                 scriptCtx->unk30[7] = 0xFFFE;
-                scriptCtx->unk2D = 99;
+                scriptCtx->openingState = 99;
             }
             break;
         }
@@ -1139,7 +1139,7 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
         arg0->unk30[0] = 0;
         arg0->unk30[6] = scriptCtx->unk46[0];
         arg0->unk30[7] = 0xFFFF;
-        scriptCtx->unk2D = 99;
+        scriptCtx->openingState = 99;
         break;
     case 33:
         i = *(u32*)gAnimation[1].animationInfo.animGfxDataStartPtr;
@@ -1208,7 +1208,7 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
         for(i = 0; i < 4; i++) {
             gOamObjects[0x30 + i].attr0 &= ~(ST_OAM_OBJ_BLEND << 10);
         }
-        scriptCtx->unk2E &= 0xF0;
+        scriptCtx->openingFlags &= 0xF0;
         MoveNextScript_Unity(arg0);
         op_proc_exit_iOS(arg0);
         break;
@@ -1247,7 +1247,7 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
         op_proc_exit_iOS(arg0);
         break;
     case 46:
-        sub_8015C18();
+        PsycheLockClearAllLocks();
         op_proc_exit_iOS(arg0);
         break;
     case 47:
@@ -1255,7 +1255,7 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
         if (arg0->unk46[0] != 99) {
             return;
         }
-        arg0->unk2E &= 0xF0;
+        arg0->openingFlags &= 0xF0;
         MoveNextScript_Unity(arg0);
         break;
     case 48:
@@ -1422,8 +1422,8 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
 }
 
 struct Unk8028764 {
-    s16 unk0;
-    s16 unk2;
+    s16 x;
+    s16 y;
 };
 
 const s8 gUnknown_08028741[] = {
@@ -1461,8 +1461,8 @@ void init_move_butterfly_Unity(u32 butterflyId)
     struct Butterfly * butterfly = &scriptCtx->unk54[butterflyId];
     s16 x = butterfly->unk0;
     s16 y = butterfly->unk2;
-    s16 offsetX = Butterfly_Offset_Unity[butterfly->unk14[3]].unk0;
-    s16 offsetY = Butterfly_Offset_Unity[butterfly->unk14[3]].unk2;
+    s16 offsetX = Butterfly_Offset_Unity[butterfly->unk14[3]].x;
+    s16 offsetY = Butterfly_Offset_Unity[butterfly->unk14[3]].y;
     s16 var_r3 = offsetX > x ? 1 : -1;
     s16 var_r0 = offsetX > x ? offsetX - x : x - offsetX;
     s16 var_r3_2 = offsetY > y ? 1 : -1;
@@ -1487,8 +1487,8 @@ void move_butterfly_Unity(u32 butterflyId)
     struct Butterfly * butterfly = &scriptCtx->unk54[butterflyId];
     struct AnimationListEntry *temp_r7 = FindAnimationFromAnimId(butterflyId + 0x83);
     struct AnimationListEntry *personAnim = &gAnimation[1];
-    u16 temp_r2 = Butterfly_Offset_Unity[butterfly->unk14[3]].unk0;
-    u16 temp_r3 = Butterfly_Offset_Unity[butterfly->unk14[3]].unk2;
+    u16 temp_r2 = Butterfly_Offset_Unity[butterfly->unk14[3]].x;
+    u16 temp_r3 = Butterfly_Offset_Unity[butterfly->unk14[3]].y;
     s16 a;
     s16 b;
     u16 c;
@@ -1528,11 +1528,11 @@ void move_butterfly_Unity(u32 butterflyId)
         butterfly->unk14[0] = butterfly->unk14[3] + a - a;
         a = (butterfly->unk14[1] / 2) & 0xF;
         b = (butterfly->unk14[2] / 3) & 0xF;
-        butterfly->unk0 = Butterfly_Offset_Unity[butterfly->unk14[0]].unk0;
-        butterfly->unk2 = Butterfly_Offset_Unity[butterfly->unk14[0]].unk2;
+        butterfly->unk0 = Butterfly_Offset_Unity[butterfly->unk14[0]].x;
+        butterfly->unk2 = Butterfly_Offset_Unity[butterfly->unk14[0]].y;
         temp_r7->animationInfo.xOrigin = personAnim->animationInfo.xOrigin + butterfly->unk0 + gUnknown_08028751[a];
         temp_r7->animationInfo.yOrigin = personAnim->animationInfo.yOrigin + butterfly->unk2 + gUnknown_08028741[b];
-        if (Butterfly_Offset_Unity[butterfly->unk14[0]].unk0 < 0) {
+        if (Butterfly_Offset_Unity[butterfly->unk14[0]].x < 0) {
             temp_r7->flags &= ~1;
         } else {
             temp_r7->flags |= 1;
@@ -1904,9 +1904,9 @@ void Butterfly_Unity(void)
             butterfly->unk14[3] = gUnknown_08028794[i];
             butterfly->unk8 = 0;
 
-            PlayAnimationAtCustomOrigin(i + 0x83, anim->animationInfo.xOrigin + Butterfly_Offset_Unity[butterfly->unk14[0]].unk0, anim->animationInfo.yOrigin + Butterfly_Offset_Unity[butterfly->unk14[0]].unk2);
-            butterfly->unk0 = Butterfly_Offset_Unity[butterfly->unk14[0]].unk0;
-            butterfly->unk2 = Butterfly_Offset_Unity[butterfly->unk14[0]].unk2;
+            PlayAnimationAtCustomOrigin(i + 0x83, anim->animationInfo.xOrigin + Butterfly_Offset_Unity[butterfly->unk14[0]].x, anim->animationInfo.yOrigin + Butterfly_Offset_Unity[butterfly->unk14[0]].y);
+            butterfly->unk0 = Butterfly_Offset_Unity[butterfly->unk14[0]].x;
+            butterfly->unk2 = Butterfly_Offset_Unity[butterfly->unk14[0]].y;
         }
         temp = 2; // ?
         scriptCtx->unk50 = 0;
@@ -1956,7 +1956,7 @@ void Butterfly_Unity(void)
             butterfly->unk14[3] = 0;
             butterfly->unk8 = 0;
 
-            PlayAnimationAtCustomOrigin(i + 0x83, anim->animationInfo.xOrigin + Butterfly_Offset_Unity[butterfly->unk14[0]].unk0, anim->animationInfo.yOrigin + Butterfly_Offset_Unity[butterfly->unk14[0]].unk2);
+            PlayAnimationAtCustomOrigin(i + 0x83, anim->animationInfo.xOrigin + Butterfly_Offset_Unity[butterfly->unk14[0]].x, anim->animationInfo.yOrigin + Butterfly_Offset_Unity[butterfly->unk14[0]].y);
         }
         temp = 2; // ?
         scriptCtx->unk50 = 0;
@@ -2022,11 +2022,11 @@ void Butterfly_Unity(void)
                 anim2 = &gAnimation[1];
                 a = (butterfly->unk14[1] / 2) & 0xF;
                 b = (butterfly->unk14[2] / 3) & 0xF;
-                butterfly->unk0 = Butterfly_Offset_Unity[butterfly->unk14[0]].unk0;
-                butterfly->unk2 = Butterfly_Offset_Unity[butterfly->unk14[0]].unk2;
+                butterfly->unk0 = Butterfly_Offset_Unity[butterfly->unk14[0]].x;
+                butterfly->unk2 = Butterfly_Offset_Unity[butterfly->unk14[0]].y;
                 anim->animationInfo.xOrigin = anim2->animationInfo.xOrigin + butterfly->unk0 + gUnknown_08028751[a];
                 anim->animationInfo.yOrigin = anim2->animationInfo.yOrigin + butterfly->unk2 + gUnknown_08028741[b];
-                if (Butterfly_Offset_Unity[butterfly->unk14[0]].unk0 < 0) {
+                if (Butterfly_Offset_Unity[butterfly->unk14[0]].x < 0) {
                     anim->flags &= ~1;
                 } else {
                     anim->flags |= 1;
@@ -2059,11 +2059,11 @@ void Butterfly_Unity(void)
                 anim2 = &gAnimation[1];
                 a = (butterfly->unk14[1] / 2) & 0xF;
                 b = (butterfly->unk14[2] / 3) & 0xF;
-                butterfly->unk0 = Butterfly_Offset_Unity[butterfly->unk14[0]].unk0;
-                butterfly->unk2 = Butterfly_Offset_Unity[butterfly->unk14[0]].unk2;
+                butterfly->unk0 = Butterfly_Offset_Unity[butterfly->unk14[0]].x;
+                butterfly->unk2 = Butterfly_Offset_Unity[butterfly->unk14[0]].y;
                 anim->animationInfo.xOrigin = anim2->animationInfo.xOrigin + butterfly->unk0 + gUnknown_08028751[a];
                 anim->animationInfo.yOrigin = anim2->animationInfo.yOrigin + butterfly->unk2 + gUnknown_08028741[b];
-                if (Butterfly_Offset_Unity[butterfly->unk14[0]].unk0 < 0) {
+                if (Butterfly_Offset_Unity[butterfly->unk14[0]].x < 0) {
                     anim->flags &= ~1;
                 } else {
                     anim->flags |= 1;

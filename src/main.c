@@ -222,13 +222,13 @@ void AgbMain(void)
                         switch(gMain.unk258)
                         {
                         case 5:
-                            sub_800482C(gMain.currentBG);
+                            CopyBGDataToVramWithTilemap(gMain.currentBG);
                             gMain.currentBG = gMain.previousBG;
                             CopyBGDataToVram(gMain.currentBG);
                             break;
                         case 6:
                         case 7:    
-                            sub_800482C(gMain.currentBG);
+                            CopyBGDataToVramWithTilemap(gMain.currentBG);
                             gMain.currentBG = gMain.previousBG;
                             break;
                         }
@@ -238,11 +238,11 @@ void AgbMain(void)
                         if(gMain.currentBG == 0xE
                         && !(gMain.unk3D & 4)) {
                             CopyBGDataToVram(gMain.currentBG);
-                            scriptCtx->unk2F = 0x1F;
+                            scriptCtx->openingParameter = 0x1F;
                             scriptCtx->unk30[0] = 2;
                             Demo_Proc_iOS(scriptCtx);
                         } else if(scriptCtx->unk30[7] == 0xFFFE) {
-                            scriptCtx->unk2F = 0x12;
+                            scriptCtx->openingParameter = 0x12;
                             scriptCtx->unk30[0] = 0;
                             Demo_Proc_iOS(scriptCtx);
                             CopyBGDataToVram(gMain.currentBG);

@@ -199,13 +199,13 @@ bool32 (*gScriptCmdFuncs[0x74])(struct ScriptContext *) = {
 };
 
 // Demo_proc_tbl in gs1 iOS
-void (*gUnknown_0814E338[])(struct ScriptContext *) = {
-    sub_801C8BC,
+void (*CaseOpeningMains[])(struct ScriptContext *) = {
+    OpeningCase1Main,
 };
 
 void op_demo_play_iOS(void) {
     struct ScriptContext * context = &gScriptContext;
-    gUnknown_0814E338[context->unk2C](context);
+    CaseOpeningMains[context->openingToPlay](context);
 }
 
 void op_proc_exit_iOS(struct ScriptContext * scriptCtx) {
@@ -217,7 +217,7 @@ void op_proc_exit_iOS(struct ScriptContext * scriptCtx) {
     scriptCtx->unk30[2] = 0;
     scriptCtx->unk30[1] = 0;
     scriptCtx->unk30[0] = 0;
-    scriptCtx->unk2D = 99;
+    scriptCtx->openingState = 99;
 }
 
 struct AnimationListEntry * FindDahliaShawlAnimation(void) {
@@ -834,7 +834,7 @@ void ClearCurrentTextboxLines(void) {
     }
 }
 
-void sub_8017BC0(void) {
+void CalculateTextboxCenteredFirstColumnForCurrentLine(void) {
     u32 r4 = 16;
     u16 * scriptPtr = gScriptContext.scriptPtr;
     u32 i;
@@ -889,7 +889,7 @@ bool32 CommandUnimplemented(struct ScriptContext *arg0) {
     return FALSE;
 }
 
-void sub_8017CA8(u16 *markerAttr, u16 fieldMask, u16 notFieldMask, u16 delta, u16 *oamAttr) {
+void ApplyMapMarkerMovement(u16 *markerAttr, u16 fieldMask, u16 notFieldMask, u16 delta, u16 *oamAttr) {
     u32 attr = *markerAttr;
     u32 field = fieldMask;
     u32 result = notFieldMask;
@@ -960,16 +960,16 @@ void DrawMapMarkers(void) {
                 switch(gMapMarker[i].direction)
                 {
                     case 0:
-                        sub_8017CA8(&gMapMarker[i].attr0, 0xFF, 0xFF00, -gMapMarker[i].speed, &oam->attr0);
+                        ApplyMapMarkerMovement(&gMapMarker[i].attr0, 0xFF, 0xFF00, -gMapMarker[i].speed, &oam->attr0);
                         break;
                     case 1:
-                        sub_8017CA8(&gMapMarker[i].attr0, 0xFF, 0xFF00, gMapMarker[i].speed, &oam->attr0);
+                        ApplyMapMarkerMovement(&gMapMarker[i].attr0, 0xFF, 0xFF00, gMapMarker[i].speed, &oam->attr0);
                         break;
                     case 2:
-                        sub_8017CA8(&gMapMarker[i].attr1, 0x1FF, 0xFE00, -gMapMarker[i].speed, &oam->attr1);
+                        ApplyMapMarkerMovement(&gMapMarker[i].attr1, 0x1FF, 0xFE00, -gMapMarker[i].speed, &oam->attr1);
                         break;
                     case 3:
-                        sub_8017CA8(&gMapMarker[i].attr1, 0x1FF, 0xFE00, gMapMarker[i].speed, &oam->attr1);
+                        ApplyMapMarkerMovement(&gMapMarker[i].attr1, 0x1FF, 0xFE00, gMapMarker[i].speed, &oam->attr1);
                         break;
                     default:
                         break;
@@ -1138,12 +1138,12 @@ void AdvanceScriptContext(void) {
     if(gMain.process[GAME_PROCESS] == TITLE_SCREEN_PROCESS)
         return;
     
-    gUnknown_0814E338[scriptCtx->unk2C](scriptCtx);
+    CaseOpeningMains[scriptCtx->openingToPlay](scriptCtx);
     
     if(gMain.blendMode && !(scriptCtx->flags & SCRIPT_x2))
         return;
     
-    if((scriptCtx->unk2E & 0xF) == 1)
+    if((scriptCtx->openingFlags & 0xF) == 1)
         return;
     for(;;)
     {
@@ -1168,7 +1168,7 @@ void AdvanceScriptContext(void) {
             scriptCtx->scriptPtr--;
             return;
         }
-        if((scriptCtx->unk2E >> 4) != 1) {
+        if((scriptCtx->openingFlags >> 4) != 1) {
             if(scriptCtx->flags & SCRIPT_SECTION_READ) {
                 if((gJoypad.heldKeys & B_BUTTON || gJoypad.pressedKeys & A_BUTTON))
                     scriptCtx->flags |= SCRIPT_SKIP;
@@ -1254,7 +1254,7 @@ void LoadCurrentScriptIntoRam(void)
     gScriptContext.unk40 = 0x80;
     gScriptContext.current_switched_script = 0;
     gScriptContext.unk1E = 0;
-    gUnknown_030070B0.unk20 = 0;
+    direction_minigame_state.game_length = 0;
     gScriptContext.unk4E = 0;
     for(i = 0; i < 3; i++) {
         gScriptContext.unk54[i].unk0 = 0;
@@ -1262,7 +1262,7 @@ void LoadCurrentScriptIntoRam(void)
         gScriptContext.unk54[i].unk4 = 0;
     }
     for(i = 0; i < 16; i++) {
-        gUnknown_030070B0.unk00[i] = 0;
+        direction_minigame_state.directions[i] = 0;
     }
     DmaCopy16(3, gTextPal, OBJ_PLTT, 0x20);
 
@@ -1324,7 +1324,7 @@ void sub_8018638(u32 section) // init new section??
     scriptCtx->flags &= ~SCRIPT_x1;
     if(scriptCtx->unk22 & 0xF) {
         ClearCurrentTextboxLines();
-        sub_8017BC0();
+        CalculateTextboxCenteredFirstColumnForCurrentLine();
     }
     if(HasSectionBeenRead(&gMain, scriptCtx->currentSection)) {
         scriptCtx->flags |= SCRIPT_SECTION_READ;

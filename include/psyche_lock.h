@@ -94,7 +94,7 @@ void SetPsycheLockPresentButtonOAMInCourtRecord(void);
 void ClearPsycheLockStopPresentButtonsOAM(void);
 bool32 IsPsycheLockStopPresentButtonsAnimating(void);
 
-void sub_8015C18(void);
+void PsycheLockClearAllLocks(void);
 void SetPsycheLockState(u32, u32);
 void UpdatePsycheLockAnimation(void);
 

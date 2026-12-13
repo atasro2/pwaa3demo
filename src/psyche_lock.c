@@ -261,7 +261,7 @@ bool32 IsPsycheLockAnimationInWaitState(void) // PsylockDisp_is_wait
     return FALSE;
 }
 
-void sub_8014BF4(void) { // psylock_move_whiteshock
+void PsycheLockAnimateFlash(void) { // psylock_move_whiteshock
     s32 i;
     switch(gPsycheLock.subState)
     {
@@ -320,7 +320,7 @@ void sub_8014BF4(void) { // psylock_move_whiteshock
     }
 }
 
-void sub_8014D34(void) { // psylock_move_chain_appear
+void PsycheLockAnimateChainsIn(void) { // psylock_move_chain_appear
     switch(gPsycheLock.subState)
     {
         default:
@@ -357,7 +357,7 @@ void sub_8014D34(void) { // psylock_move_chain_appear
     }
 }
 
-void sub_8014E18(void) { // psylock_move_lock_appear
+void PsycheLockAnimateLocksIn(void) { // psylock_move_lock_appear
     s32 i;
     switch(gPsycheLock.subState)
     {
@@ -439,7 +439,7 @@ void sub_8014E18(void) { // psylock_move_lock_appear
     }
 }
 
-void sub_801501C(void) { //psylock_move_lock_unlock
+void PsycheLockAnimateLockUnlock(void) { //psylock_move_lock_unlock
     switch(gPsycheLock.subState)
     {
         case 0:
@@ -484,7 +484,7 @@ void sub_801501C(void) { //psylock_move_lock_unlock
     }
 }
 
-void sub_8015130(void) { // psylock_move_chain_disappear
+void PsycheLockAnimateChainsOut(void) { // psylock_move_chain_disappear
     switch(gPsycheLock.subState)
     {
         case 0:
@@ -571,7 +571,7 @@ void sub_8015130(void) { // psylock_move_chain_disappear
     gPsycheLock.subState = 0;
 }
 
-void sub_8015324(void) { // psylock_move_unlock_message
+void PsycheLockAnimateUnlockMessage(void) { // psylock_move_unlock_message
     struct AnimationListEntry * animation;
     struct AnimationListEntry * animation2;
     switch(gPsycheLock.subState)
@@ -658,7 +658,7 @@ void sub_8015324(void) { // psylock_move_unlock_message
     }
 }
 
-void sub_8015520(void) { // psylock_move_clear_all
+void PsycheLockClearAll(void) { // psylock_move_clear_all
     s32 i;
     switch(gPsycheLock.subState)
     {
@@ -680,7 +680,7 @@ void sub_8015520(void) { // psylock_move_clear_all
     }
 }
 
-void sub_80155A0(void) { //psylock_move_to_normal_bg
+void PsycheLockClearAllAndReturnToBackground(void) { //psylock_move_to_normal_bg
     s32 i;
     for(i = 0; i < gPsycheLock.numLocksTotal; i++)
     {
@@ -693,7 +693,7 @@ void sub_80155A0(void) { //psylock_move_to_normal_bg
     gPsycheLock.subState = 0;
 }
 
-void sub_8015608(void) { // psylock_move_redisp
+void PsycheLockRedisplayLocksAndChains(void) { // psylock_move_redisp
     s32 i;
     u32 temp = gPsycheLock.numLocksRemaining;
     ShowPsycheLockLocksAndChainsWithoutAnimating(gPsycheLock.numLocksTotal);
@@ -712,31 +712,31 @@ void UpdatePsycheLockAnimation(void) {
         case 0:
             break;
         case 1:
-            sub_8014BF4();
+            PsycheLockAnimateFlash();
             break;
         case 2:
-            sub_8014D34();
+            PsycheLockAnimateChainsIn();
             break;
         case 3:
-            sub_8014E18();
+            PsycheLockAnimateLocksIn();
             break;
         case 4:
-            sub_801501C();
+            PsycheLockAnimateLockUnlock();
             break;
         case 5:
-            sub_8015130();
+            PsycheLockAnimateChainsOut();
             break;
         case 6:
-            sub_8015324();
+            PsycheLockAnimateUnlockMessage();
             break;
         case 7:
-            sub_8015520();
+            PsycheLockClearAll();
             break;
         case 8:
-            sub_80155A0();
+            PsycheLockClearAllAndReturnToBackground();
             break;
         case 9:
-            sub_8015608();
+            PsycheLockRedisplayLocksAndChains();
             break;
         case 10:
             break;
@@ -943,7 +943,7 @@ bool32 IsPsycheLockStopPresentButtonsAnimating(void)
 }
 
 // Unity: GSPsylock.KeyObjDelete()
-void sub_8015C18(void) {
+void PsycheLockClearAllLocks(void) {
     u32 i;
     for(i = 0; i < gPsycheLock.numLocksTotal; i++)
         DestroyAnimation(gPsycheLock.lockAnims[i]);
@@ -1009,14 +1009,14 @@ void sub_8015C48(void) {
     }
 }
 
-void sub_8015DF0(u8 oamIdx) {
+void CopyWitnessTestimonyOpeningOamToOamSlot(u8 oamIdx) {
     struct AnimationListEntry * animation = FindAnimationFromAnimId(0x3E);
     if(animation == NULL)
         return;
     gOamObjects[oamIdx] = gOamObjects[animation->animtionOamStartIdx];
 }
 
-void sub_8015E20(u8 arg0, u8 matrixNum, u16 arg2) {
+void RotateWitnessTestimonyAnimationInSlotByMatrixUnits(u8 arg0, u8 matrixNum, u16 arg2) {
     struct AnimationListEntry * animation = FindAnimationFromAnimId(0x3E);
     u16 angle;
     u16 matrixOam;
@@ -1071,12 +1071,12 @@ void unused_sub_8015F84(u16 arg1, u16 arg2) {
     arg1 &= 0x1FF;
     arg2 &= 0xFF;
     for(i = 0; i < 0x12; i++) {
-        sub_8015DF0(0x60 + i);
+        CopyWitnessTestimonyOpeningOamToOamSlot(0x60 + i);
         gOamObjects[0x60 + i].attr0 &= 0xFF00;
         gOamObjects[0x60 + i].attr0 += arg2;
         gOamObjects[0x60 + i].attr1 &= 0xFE00;
         gOamObjects[0x60 + i].attr1 += arg1;
-        sub_8015E20(0x60 + i, i + 2, i * 20);
+        RotateWitnessTestimonyAnimationInSlotByMatrixUnits(0x60 + i, i + 2, i * 20);
     }
 }
 

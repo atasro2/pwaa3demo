@@ -15,423 +15,423 @@ u16 gCourtScrollGfxFrameIndices[2][0x10] = {
 const struct Background gBackgroundTable[105] = {
     {
         .bgData = gUnknown_081CB6B4,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = gUnknown_081D0458,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_081D2000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_081D3A04,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_081D569C,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = gUnknown_081DBB9C,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = gUnknown_081E1A08,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = gUnknown_081ECBB4,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_081ECBB4,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_08206BF0,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_0820CCF0,
-        .controlBits = 0x81000000,
+        .controlBits = BG_MODE_4BPP | BG_MODE_SPECIAL_SPEEDLINE,
     },
     {
         .bgData = gUnknown_081EEB48,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_081CB6B4,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = gUnknown_081EF7D0,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000021,
+        .controlBits = BG_MODE_8BPP | BG_MODE_HSCROLL_LEFT | BG_MODE_SIZE_480x160,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000011,
+        .controlBits = BG_MODE_8BPP | BG_MODE_HSCROLL_RIGHT | BG_MODE_SIZE_480x160,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = gUnknown_081EEB48,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_081EEB48,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_081EEB48,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_081EEB48,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_081EEB48,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_081EEB48,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_081EEB48,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_081EEB48,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_081EEB48,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_081EEB48,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_081F2D90,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = gUnknown_081F7D50,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = gUnknown_081FC188,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_082012F8,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = gUnknown_08204424,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000012,
+         .controlBits = BG_MODE_8BPP | BG_MODE_HSCROLL_RIGHT | BG_MODE_SIZE_360x160,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000011,
+         .controlBits = BG_MODE_4BPP | BG_MODE_HSCROLL_RIGHT | BG_MODE_SIZE_480x160,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000021,
+         .controlBits = BG_MODE_4BPP | BG_MODE_HSCROLL_LEFT | BG_MODE_SIZE_480x160,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000084,
+         .controlBits = BG_MODE_4BPP | BG_MODE_VSCROLL_DOWN | BG_MODE_SIZE_240x320,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x00000000,
+        .controlBits = BG_MODE_8BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
     {
         .bgData = (void*)0x00000000,
-        .controlBits = 0x80000000,
+        .controlBits = BG_MODE_4BPP,
     },
 };
 
@@ -863,14 +863,14 @@ void bg256_right_scroll_end(struct Main * main, u32 sp0) // holy shit my braince
     main->Bg256_buff_pos++;
     if(main->Bg256_buff_pos > 30)
         main->Bg256_buff_pos = 0;
-    r8 = sp0 & 0x80000000 ? 4 : 8;
+    r8 = sp0 & BG_MODE_4BPP ? 4 : 8;
     sp4 = sp0 & ~0x80000000;
     sp0 = sp4 * r8;
     sl = r8 * 8;
     r8 *= 248;
     r6 = eBGDecompBuffer;
     // this makes it logically work but the stack is brok
-    if(sp4 & 0x80000000) // ! this statement will never be true
+    if(sp4 & BG_MODE_4BPP) // ! this statement will never be true
         r6 += main->Bg256_next_line * 0x20;
     else 
         r6 += main->Bg256_next_line * 0x40;
@@ -909,7 +909,7 @@ void bg256_right_scroll(struct Main * main, u32 sp0)
     u32 sp10;
     u8 * r6; // r6
     sp4 = main->Bg256_scroll_x / -8;
-    sp8 = sp0 & 0x80000000 ? 4 : 8;
+    sp8 = sp0 & BG_MODE_4BPP ? 4 : 8;
     sp10 = sp0;
     sp0 *= sp8;
     spC = sp8 * 8;
@@ -918,7 +918,7 @@ void bg256_right_scroll(struct Main * main, u32 sp0)
     {
         u8 * buf;
         buf = eBGDecompBuffer;
-        if(sp10 & 0x80000000)
+        if(sp10 & BG_MODE_4BPP)
             buf += main->Bg256_next_line * 0x20;
         else 
             buf += main->Bg256_next_line * 0x40;
@@ -959,7 +959,7 @@ void bg256_left_scroll_end(struct Main * main, u32 r6)
     u32 sp0;
     u32 sp4;
     u8 * r5;
-    sl = r6 & 0x80000000 ? 4 : 8;
+    sl = r6 & BG_MODE_4BPP ? 4 : 8;
     r6 &= ~0x80000000;
     sp4 = r6 / 2;
     r6 *= sl;
@@ -980,7 +980,7 @@ void bg256_left_scroll_end(struct Main * main, u32 r6)
     if(--main->Bg256_buff_pos < 0)
         main->Bg256_buff_pos = 30;
     r5 = eBGDecompBuffer;
-    if(sp4 & 0x80000000) // ! this statement will never be true
+    if(sp4 & BG_MODE_4BPP) // ! this statement will never be true
         r5 += main->Bg256_next_line * 0x20;
     else 
         r5 += main->Bg256_next_line * 0x40;
@@ -1021,7 +1021,7 @@ void bg256_left_scroll(struct Main * main, u32 sp0)
     u8 * buf;
     
     sp4 = main->Bg256_scroll_x / 8;
-    sp8 = sp0 & 0x80000000 ? 4 : 8;
+    sp8 = sp0 & BG_MODE_4BPP ? 4 : 8;
     sp10 = sp0;
     sp0 *= sp8; // this doesn't clear the MSB hmm
     spC = sp8 * 8;
@@ -1029,7 +1029,7 @@ void bg256_left_scroll(struct Main * main, u32 sp0)
     do
     {
         buf = eBGDecompBuffer;
-        if(sp10 & 0x80000000)
+        if(sp10 & BG_MODE_4BPP)
             buf += main->Bg256_next_line * 0x20;
         else 
             buf += main->Bg256_next_line * 0x40;
@@ -1070,7 +1070,7 @@ void bg256_down_scroll_end(struct Main * main, u32 r1)
     void * ptr1;
     void * ptr2;
     main->Bg256_next_line = 21;
-    r5 = r1 & 0x80000000 ? 4 : 8;
+    r5 = r1 & BG_MODE_4BPP ? 4 : 8;
     r6 = r1 & ~0x80000000; // r1 -> r6
     r5 *= 240;
     if(++main->Bg256_buff_pos > 20)
@@ -1104,7 +1104,7 @@ void bg256_down_scroll(struct Main * main, u32 sp0)
     u32 r6;
     u16 * map;
     r8 = main->Bg256_scroll_y / -8;
-    r6 = sp0 & 0x80000000 ? 4 : 8;
+    r6 = sp0 & BG_MODE_4BPP ? 4 : 8;
     r6 *= 240;
     do
     {
@@ -1138,7 +1138,7 @@ void bg256_up_scroll_end(struct Main * main, u32 r4)
     void * buf;
     void * ptr1;
     void * ptr2;
-    r5 = r4 & 0x80000000 ? 4 : 8;
+    r5 = r4 & BG_MODE_4BPP ? 4 : 8;
     r4 &= ~0x80000000;
     r5 *= 240;
     if(r4 == 320)
@@ -1174,7 +1174,7 @@ void bg256_up_scroll(struct Main * main, u32 arg0)
     u32 r8;
     u32 r6;
     r8 = main->Bg256_scroll_y >> 3; // oh yeah you know all those divisions we did in those function before this? yeah forget about them just do a fucking right shift 
-    r6 = arg0 & 0x80000000 ? 4 : 8;
+    r6 = arg0 & BG_MODE_4BPP ? 4 : 8;
     sp0 = arg0;
     r6 *= 240;
     do
@@ -1218,8 +1218,8 @@ void sub_8002E80(struct Main * main, u32 arg1) {
     void * src;
     void * dst;
     tilesScrolledX = main->Bg256_scroll_x / 8;
-    bpp = arg1 & 0x80000000 ? 4 : 8;
-    bytesPerLine = arg1 * bpp;
+    bpp = arg1 & BG_MODE_4BPP ? 4 : 8;
+    bytesPerLine = arg1 * bpp; // this will break with 4bpp
     tileSize = bpp * 8;
     bpp *= 8 * 31; // lineSize
     main->Bg256_next_line = tilesScrolledX+1;
@@ -1288,7 +1288,7 @@ void sub_80030EC(struct Main * main, u32 arg1) {
     void * src;
     void * dst;
     tilesScrolledX = main->Bg256_scroll_x / -8;
-    bpp = arg1 & 0x80000000 ? 4 : 8;
+    bpp = arg1 & BG_MODE_4BPP ? 4 : 8;
     bgWidth = arg1;
     bytesPerLine = arg1 * bpp;
     tileSize = bpp * 8;
@@ -1510,7 +1510,7 @@ void UpdateBackground() // BG256_main
         main->Bg256_scroll_x += main->horizontolBGScrollSpeed;
         main->Bg256_pos_x += main->horizontolBGScrollSpeed;
         unk0 = gBackgroundTable[main->currentBG].controlBits & BG_MODE_SIZE_480x160 ? 480 : 360;
-        unk1 = gBackgroundTable[main->currentBG].controlBits & 0x80000000;
+        unk1 = gBackgroundTable[main->currentBG].controlBits & BG_MODE_4BPP;
         unk0 |= unk1;
         if(main->Bg256_scroll_x <= -8)
             bg256_right_scroll(main, unk0);
@@ -1535,7 +1535,7 @@ void UpdateBackground() // BG256_main
         main->Bg256_scroll_x += main->horizontolBGScrollSpeed;
         main->Bg256_pos_x += main->horizontolBGScrollSpeed;
         unk0 = gBackgroundTable[main->currentBG].controlBits & BG_MODE_SIZE_480x160 ? 480 : 360;
-        unk1 = gBackgroundTable[main->currentBG].controlBits & 0x80000000;
+        unk1 = gBackgroundTable[main->currentBG].controlBits & BG_MODE_4BPP;
         unk0 |= unk1;
         if(main->Bg256_scroll_x >= 8)
             bg256_left_scroll(main, unk0);
@@ -1564,7 +1564,7 @@ void UpdateBackground() // BG256_main
         main->Bg256_scroll_y += main->verticalBGScrollSpeed;
         main->Bg256_pos_y += main->verticalBGScrollSpeed;
         unk0 = gBackgroundTable[main->currentBG].controlBits & BG_MODE_SIZE_240x320 ? 320 : 240;
-        unk1 = gBackgroundTable[main->currentBG].controlBits & 0x80000000;
+        unk1 = gBackgroundTable[main->currentBG].controlBits & BG_MODE_4BPP;
         unk0 |= unk1;
         if(main->Bg256_scroll_y <= -8)
             bg256_down_scroll(main, unk0);
@@ -1589,7 +1589,7 @@ void UpdateBackground() // BG256_main
         main->Bg256_scroll_y += main->verticalBGScrollSpeed;
         main->Bg256_pos_y += main->verticalBGScrollSpeed;
         unk0 = gBackgroundTable[main->currentBG].controlBits & BG_MODE_SIZE_240x320 ? 320 : 240;
-        unk1 = gBackgroundTable[main->currentBG].controlBits & 0x80000000;
+        unk1 = gBackgroundTable[main->currentBG].controlBits & BG_MODE_4BPP;
         unk0 |= unk1;
         if(main->Bg256_scroll_y >= 8)
             bg256_up_scroll(main, unk0);
@@ -1989,16 +1989,16 @@ void unused_sub_8004318() {
     }
 }
 
-void sub_8004390(u8* tiles, u32 arg1, u32 is4bpp) {
+void sub_8004390(u8* tiles, u32 bgControlBits_a, u32 is4bpp) {
     struct Main * main = &gMain;
     u16 * src;
     u16 * dst;
     u32 i, j;
-    if((arg1 & 0xF) == 0) {
+    if((bgControlBits_a & BG_MODE_SIZE_MASK) == 0) {
         src = (void*)gMapSpeedlines;
         dst = gBG3MapBuffer;
         DmaCopy16(3, src, dst, sizeof(gMapSpeedlines));
-        if(arg1 & 0x1000000) {
+        if(bgControlBits_a & BG_MODE_SPECIAL_SPEEDLINE) {
             j = 600;
             for(i = 0; i < 20; i++, j++) {
                 gBG3MapBuffer[i*32+63] = j | 0x2000;
@@ -2015,9 +2015,9 @@ void sub_8004390(u8* tiles, u32 arg1, u32 is4bpp) {
         dst = BG_SCREEN_ADDR(31);
         DmaCopy16(3, src, dst, 0x800);
         DmaCopy16(3, tiles, BG_CHAR_ADDR(1), 0x9600 >> is4bpp);
-    } else if(arg1 & 0xC) {
-        if(arg1 & 0x40) {
-            if(arg1 & 0x4) {
+    } else if(bgControlBits_a & (BG_MODE_SIZE_240x240 | BG_MODE_SIZE_240x320)) {
+        if(bgControlBits_a & BG_MODE_VSCROLL_TOP) {
+            if(bgControlBits_a & BG_MODE_SIZE_240x320) {
                 tiles += 0x9600 >> is4bpp;
                 main->Bg256_next_line = 18;
                 main->Bg256_pos_y = 160;
@@ -2043,7 +2043,7 @@ void sub_8004390(u8* tiles, u32 arg1, u32 is4bpp) {
             main->Bg256_pos_y = 0;
             main->Bg256_buff_pos = 0;
             main->Bg256_next_line = 21;
-            if(arg1 & 0x4) {
+            if(bgControlBits_a & BG_MODE_SIZE_240x320) {
                 main->Bg256_stop_line = 1;
             } else {
                 main->Bg256_stop_line = 32;
@@ -2063,11 +2063,11 @@ void sub_8004390(u8* tiles, u32 arg1, u32 is4bpp) {
         dst = BG_SCREEN_ADDR(31);
         DmaCopy16(3, src, dst, 0x800);
     } else {
-        u32 r5 = arg1 & 1 ? 0xF00 : 0xB40;
-        if (arg1 & 0x10) {
+        u32 r5 = bgControlBits_a & BG_MODE_SIZE_480x160 ? 0xF00 : 0xB40; // 480 or 240 high
+        if (bgControlBits_a & BG_MODE_HSCROLL_RIGHT) {
             main->Bg256_buff_pos = 30;
             main->Bg256_stop_line = 58;
-            if (arg1 & 1) {
+            if (bgControlBits_a & BG_MODE_SIZE_480x160) {
                 tiles += 0x740 >> is4bpp;
                 main->Bg256_next_line = 28;
                 main->Bg256_pos_x = 240;
@@ -2082,11 +2082,11 @@ void sub_8004390(u8* tiles, u32 arg1, u32 is4bpp) {
                 }
             }
         } else { 
-            if (arg1 & 0x20) {
+            if (bgControlBits_a & BG_MODE_HSCROLL_LEFT) {
                 main->Bg256_next_line = 0x1F;
                 main->Bg256_pos_x = 0;
                 main->Bg256_buff_pos = 0;
-                if (arg1 & 1) {
+                if (bgControlBits_a & BG_MODE_SIZE_480x160) {
                     main->Bg256_stop_line = 1;
                 } else {
                     main->Bg256_stop_line = 0x2E;
@@ -2103,11 +2103,11 @@ void sub_8004390(u8* tiles, u32 arg1, u32 is4bpp) {
                 gBG3MapBuffer[i*0x2A0+j] = 0x2276;
             }
         }
-        arg1 = (intptr_t)BG_CHAR_ADDR(1); // ! why
+        bgControlBits_a = (intptr_t)BG_CHAR_ADDR(1); // ! why
         for(i = 0; i < 20; i++) {
-            DmaCopy16(3, tiles, arg1, 0x7C0 >> is4bpp);
+            DmaCopy16(3, tiles, bgControlBits_a, 0x7C0 >> is4bpp);
             tiles += r5 >> is4bpp;
-            arg1 += 0x7C0 >> is4bpp;
+            bgControlBits_a += 0x7C0 >> is4bpp;
         }
         src = gBG3MapBuffer;
         dst = BG_SCREEN_ADDR(31);
@@ -2116,7 +2116,7 @@ void sub_8004390(u8* tiles, u32 arg1, u32 is4bpp) {
     }
 }
 
-void sub_800482C(u32 arg0)
+void CopyBGDataToVramWithTilemap(u32 bgId)
 {
     struct Main * main = &gMain;
     struct ScriptContext * scriptCtx = &gScriptContext;
@@ -2124,14 +2124,14 @@ void sub_800482C(u32 arg0)
     u8 * data;
     if (scriptCtx->unk1E & 4) {
         main->tilemapUpdateBits &= ~4;
-        if (arg0 == 0x81) {
+        if (bgId == 0x81) {
             DmaFill16(3, 0, gBG2MapBuffer, 0x20);
             scriptCtx->unk30[4] = 0;
             return;
         }
-        flags = gBackgroundTable[arg0].controlBits;
-        data = gBackgroundTable[arg0].bgData + 0x28;
-        if (flags & 0x80000000) {
+        flags = gBackgroundTable[bgId].controlBits;
+        data = gBackgroundTable[bgId].bgData + 0x28;
+        if (flags & BG_MODE_4BPP) {
             DmaCopy16(3, data, gBG2MapBuffer, 0x20);
             scriptCtx->unk30[4] = 0;
         } else {
@@ -2143,14 +2143,14 @@ void sub_800482C(u32 arg0)
         scriptCtx->unk30[5] = 0;
     } else {
         main->tilemapUpdateBits &= ~1;
-        if (arg0 == 0x81) {
+        if (bgId == 0x81) {
             DmaFill16(3, 0, gBG0MapBuffer, 0x20);
             scriptCtx->unk30[4] = 0;
             return;
         }
-        flags = gBackgroundTable[arg0].controlBits;
-        data = gBackgroundTable[arg0].bgData + 0x28;
-        if (flags & 0x80000000) {
+        flags = gBackgroundTable[bgId].controlBits;
+        data = gBackgroundTable[bgId].bgData + 0x28;
+        if (flags & BG_MODE_4BPP) {
             DmaCopy16(3, data, gBG0MapBuffer, 0x20);
             scriptCtx->unk30[4] = 0;
         } else {
@@ -2163,15 +2163,15 @@ void sub_800482C(u32 arg0)
     }
 }
 
-void sub_8004940(u32 arg0, u32 arg1) // Bg256_set_ex
+void CopyBGDataToVramWithFlags(u32 bgId, u32 arg1) // Bg256_set_ex
 {
     s32 temp_r1;
     s32 temp_r2;
     s32 temp_r3;
 
     temp_r2 = arg1 & 0xF0;
-    temp_r3 = arg0;
-    temp_r1 = gBackgroundTable[arg0].controlBits;
+    temp_r3 = bgId;
+    temp_r1 = gBackgroundTable[bgId].controlBits;
     if (temp_r1 & 0x40) {
         if(temp_r2 & 0x80) {
             temp_r3 |= 0x8000;
@@ -2850,7 +2850,7 @@ void LoadAndAdjustBGPaletteByMode(u16 bgId, u16 intensity, u16 mode)
     } else {
         u32 bits = GetBGControlBits(bgId);
         u16 * bgpal = (u16 *)GetBGPalettePtr(bgId);
-        if(bits & 0x80000000) {
+        if(bits & BG_MODE_4BPP) {
             // 4bpp
             DmaCopy16(3, bgpal, pal, 0x20);
             for(i = 0; i < 0x10; i++) {
@@ -2915,7 +2915,7 @@ void LoadAndAdjustBGPaletteSepia(u16 bgId, u16 intensity, u16 mode)
     } else {
         u32 bits = GetBGControlBits(bgId);
         u16 * bgpal = (u16 *)GetBGPalettePtr(bgId);
-        if(bits & 0x80000000) {
+        if(bits & BG_MODE_4BPP) {
             // 4bpp
             DmaCopy16(3, bgpal, pal, 0x20);
             for(i = 0; i < 0x10; i++) {
@@ -2946,7 +2946,7 @@ void LoadAndAdjustBGPaletteGreenTint(u16 bgId, u16 intensity, u16 mode)
     } else {
         u32 bits = GetBGControlBits(bgId);
         u16 * bgpal = (u16 *)GetBGPalettePtr(bgId);
-        if(bits & 0x80000000) {
+        if(bits & BG_MODE_4BPP) {
             // 4bpp
             DmaCopy16(3, bgpal, pal, 0x20);
             for(i = 0; i < 0x10; i++) {

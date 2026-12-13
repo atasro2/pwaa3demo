@@ -968,7 +968,7 @@ void CourtRecordInit(struct Main * main, struct CourtRecord * courtRecord) // st
     main->process[GAME_PROCESS_STATE] = RECORD_CHANGE_STATE;
 }
 
-void sub_800EBE8(void)
+void PlayCase1Or2RandomSectionAndLoopBack(void)
 {
     u16 tempSection;
 
@@ -1031,7 +1031,7 @@ bool8 sub_800EC48(void)
     return FALSE;
 }
 
-void sub_800ED0C(void)
+void TriggerCourtRecordPageChange(void)
 {
     struct OamAttrs * oam;
 
@@ -1069,7 +1069,8 @@ void sub_800ED0C(void)
     UpdateRecordSprites(&gCourtRecord);
 }
 
-bool8 sub_800EE08(void)
+// returns TRUE is we didnt enter (either because failing preconditions or during animation), FALSE if we did
+bool8 AnimateAndEnterPsycheLockFromCourtRecord(void)
 {
     struct AnimationListEntry * personAnim;
     struct CourtRecord * courtRecord;
@@ -1120,7 +1121,7 @@ bool8 sub_800EE08(void)
     return FALSE;
 }
 
-bool8 sub_800EF34(void)
+bool8 CourtRecordSwitchToNextItem(void)
 {
     if (!(gJoypad.heldKeys & DPAD_RIGHT)) {
         return FALSE;
@@ -1129,11 +1130,11 @@ bool8 sub_800EF34(void)
     gCourtRecord.selectedItem++;
     if(gCourtRecord.selectedItem >= gCourtRecord.displayItemCount)
         gCourtRecord.selectedItem = 0;
-    sub_800ED0C();
+    TriggerCourtRecordPageChange();
     return TRUE;
 }
 
-bool8 sub_800EF78(void)
+bool8 CourtRecordSwitchToPrevItem(void)
 {
     if (!(gJoypad.heldKeys & DPAD_LEFT)) {
         return FALSE;
@@ -1142,18 +1143,18 @@ bool8 sub_800EF78(void)
     gCourtRecord.selectedItem--;
     if(gCourtRecord.selectedItem > gCourtRecord.displayItemCount)
         gCourtRecord.selectedItem = gCourtRecord.displayItemCount-1;
-    sub_800ED0C();
+    TriggerCourtRecordPageChange();
     //return TRUE;
 }
 
 
-bool8 sub_800EFBC(void)
+bool8 CourtRecordPresentCurrentItemInvestigation(void)
 {
     struct OamAttrs * oam;
     if (!(gJoypad.pressedKeys & A_BUTTON)) {
         return FALSE;
     }
-    if (sub_800EE08()) {
+    if (AnimateAndEnterPsycheLockFromCourtRecord()) {
         PlaySE(SE001_MENU_CONFIRM);
         if (gMain.process[GAME_PROCESS_VAR2] == 2) {
             ChangeScriptSection(GetEvidenceCommentSection(&gMain, gCourtRecord.displayItemList[gCourtRecord.selectedItem], 1 & gCourtRecord.flags));
@@ -1195,7 +1196,7 @@ bool8 sub_800EFBC(void)
     return TRUE;
 }
 
-bool8 sub_800F120(void)
+bool8 CourtRecordPresentCurrentItemQuestioning(void)
 {
     struct OamAttrs * oam;
     u8 section; // ! holy crap this is dumb. sections can be and are above 0xFF in ID
@@ -1269,9 +1270,9 @@ bool8 sub_800F120(void)
                 SetOrQueueHPBarState(8);
             }
             if (gScriptContext.flags & 0x10) {
-                sub_800EBE8();
+                PlayCase1Or2RandomSectionAndLoopBack();
             } else {
-                sub_800EBE8();
+                PlayCase1Or2RandomSectionAndLoopBack();
             }
             gScriptContext.flags &= ~0x10;
             SET_PROCESS_BACKUP(QUESTIONING_PROCESS, QUESTIONING_MAIN, 0, 0);
@@ -1307,7 +1308,7 @@ void CourtRecordMain(struct Main * main, struct CourtRecord * courtRecord)
         return;
     }
     if (sub_800EC48() == 0
-     && ((courtRecord->displayItemCount <= 1) || ((sub_800EF34() == 0) && (sub_800EF78() == 0)))) {
+     && ((courtRecord->displayItemCount <= 1) || ((CourtRecordSwitchToNextItem() == 0) && (CourtRecordSwitchToPrevItem() == 0)))) {
         if (gJoypad.pressedKeys & 0x100) {
             PlaySE(0x34);
             SlideInBG2Window(3, 0xC);
@@ -1316,7 +1317,7 @@ void CourtRecordMain(struct Main * main, struct CourtRecord * courtRecord)
             return;
         }
         if (main->process[GAME_PROCESS_VAR2] == 1) {
-            if (sub_800F120())
+            if (CourtRecordPresentCurrentItemQuestioning())
                 return;
             if (main->gameStateFlags & 0x100) {
                 UpdateBG2Window(&gCourtRecord);
@@ -1324,7 +1325,7 @@ void CourtRecordMain(struct Main * main, struct CourtRecord * courtRecord)
                 return;
             }
         } else  if (main->process[GAME_PROCESS_VAR2] == 2 || main->process[GAME_PROCESS_VAR2] == 3) {
-            if(sub_800EFBC())
+            if(CourtRecordPresentCurrentItemInvestigation())
                 return;
         }
         if (gJoypad.pressedKeys & B_BUTTON) {
@@ -1882,7 +1883,7 @@ void CourtRecordTakeThatSpecial(struct Main * main, struct CourtRecord * courtRe
                     }
                     else
                     {
-                        sub_800EBE8();
+                        PlayCase1Or2RandomSectionAndLoopBack();
                     }
                     gScriptContext.flags &= ~0x10;
                 }
@@ -1946,7 +1947,7 @@ void EvidenceAddedMain(struct Main * main, struct CourtRecord * courtRecord) // 
             main->process[GAME_PROCESS_VAR1] = 1;
         }
         gScriptContext.unk12++;
-        sub_801A054();
+        PutTextboxNextMessageArrowInBG1();
         if((gJoypad.pressedKeys & A_BUTTON) || (gJoypad.heldKeys & B_BUTTON))
         {
             PlaySE(SE001_MENU_CONFIRM);

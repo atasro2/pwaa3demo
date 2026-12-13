@@ -65,10 +65,10 @@ struct ScriptContext {
     u8 current_line; // unity: message_line
     u8 slamDesk; // unity: tukkomi_flag
     u8 textboxYPos;
-    u8 unk2C;
-    u8 unk2D;
-    u8 unk2E; // unity: op_flg
-    u8 unk2F; // unity: op_para
+    u8 openingToPlay;
+    u8 openingState;
+    u8 openingFlags; // unity: op_flg
+    u8 openingParameter; // unity: op_para
     u16 unk30[8]; // unity: op_work?
     u16 unk40;
     u16 unk42;
@@ -116,7 +116,7 @@ struct ScriptContext
     /* +0x2A */ u16 fullscreenTextYOffset;
     /* +0x2C */ u16 holdItSection;
     /* +0x2E */ u8 holdItFlag;
-    /* +0x2F */ u8 unk2F;
+    /* +0x2F */ u8 openingParameter;
     /* +0x30 */ u16 unk30;
     /* +0x32 */ u8 personAnimPauseCounter; // unity: rt_wait_timer
     /* +0x33 */ bool8 slamDesk; // unity: desk_attack
@@ -170,12 +170,12 @@ struct MapMarkerSprite
 
 extern const struct MapMarkerSprite sMapMarkerSprites[];
 
-struct Struct30070B0 {
-    u16 unk00[16]; // text characters? top 4 bits is color
-    u8 unk20;
+struct UnusedDirectionMinigameState {
+    u16 directions[16]; // text characters? top 4 bits is color
+    u8 game_length;
 };
 
-extern struct Struct30070B0 gUnknown_030070B0; 
+extern struct UnusedDirectionMinigameState direction_minigame_state; 
 extern struct ScriptContext gScriptContext;
 extern struct TextBoxCharacter gTextBoxCharacters[0x40];
 extern struct MapMarker gMapMarker[8];
@@ -254,7 +254,7 @@ void ClearSingleSectionReadFlag(struct Main * main, u32 arg1);
 
 void ControlDahliaCharacterButterflyAnimation(u8);
 void ClearCurrentTextboxLines(void);
-void sub_8017BC0(void);
+void CalculateTextboxCenteredFirstColumnForCurrentLine(void);
 
 void sub_801873C(u32);
 
@@ -262,7 +262,7 @@ void MakeMapMarkerSprites(void);
 u32 GetMapMarkerIndexFromId(u32);
 u8 * GetNextMapMarkerVramAddress(void);
 
-void sub_801A054(void);
+void PutTextboxNextMessageArrowInBG1(void);
 void op_demo_play_iOS(void); // needs a better name
 void PerformScriptSwitch(u32 arg0);
 void sub_8019AAC(void);
@@ -390,7 +390,7 @@ bool32 CommandUnimplemented(struct ScriptContext *);
 /* end commands */
 
 extern const u16 gUnknown_0802871C[9];
-extern const u8 gUnknown_0802872E[8];
-extern const u8 gUnknown_08028736[6];
+extern const u8 gUnusedDirectionMinigameLengths[8];
+extern const u8 gTextboxNextMessageArrowTileIndices[6];
 
 #endif//GUARD_SCRIPT_H

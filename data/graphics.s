@@ -512,8 +512,8 @@ gUnknown_081FFD28:
 gUnknown_081FFD48:
 	.incbin "graphics/case1_opening_phoenix_legs.4bpp.lz"
 
-	.global gUnknown_08200308
-gUnknown_08200308:
+	.global gPal_Case1OpeningPhoenixAndDoug
+gPal_Case1OpeningPhoenixAndDoug:
 	.incbin "graphics/case1_opening_phoenix_and_doug.gbapal"
 
 	.global gUnknown_08200508
@@ -678,18 +678,18 @@ gAnimGeneralGfx06_CrossExaminationRight:
 	.incbin "graphics/animations/animation06.seq"
 
 
-	.global gUnknown_0826E850
-gUnknown_0826E850:
+	.global gAnimGeneralGfx07_Objection
+gAnimGeneralGfx07_Objection:
 	.incbin "graphics/animations/animation07.seq"
 
 
-	.global gUnknown_0826E888
-gUnknown_0826E888:
+	.global gAnimGeneralGfx08_HoldIt
+gAnimGeneralGfx08_HoldIt:
 	.incbin "graphics/animations/animation08.seq"
 
 
-	.global gUnknown_0826E8C0
-gUnknown_0826E8C0:
+	.global gAnimGeneralGfx08_TakeThat
+gAnimGeneralGfx08_TakeThat:
 	.incbin "graphics/animations/animation09.seq"
 
 
@@ -803,28 +803,28 @@ gUnknown_0826F2C8:
 	.incbin "graphics/animations/animation31.seq"
 
 
-	.global gUnknown_0826F328
-gUnknown_0826F328:
+	.global gAnimGeneralGfx32_UnlockSuccessfulAnimated
+gAnimGeneralGfx32_UnlockSuccessfulAnimated:
 	.incbin "graphics/animations/animation32.seq"
 
 
-	.global gUnknown_0826F460
-gUnknown_0826F460:
+	.global gAnimGeneralGfx33_UnlockSuccessfulLeft
+gAnimGeneralGfx33_UnlockSuccessfulLeft:
 	.incbin "graphics/animations/animation33.seq"
 
 
-	.global gUnknown_0826F480
-gUnknown_0826F480:
+	.global gAnimGeneralGfx34_UnlockSuccessfulRight
+gAnimGeneralGfx34_UnlockSuccessfulRight:
 	.incbin "graphics/animations/animation34.seq"
 
 
-	.global gUnknown_0826F4A0
-gUnknown_0826F4A0:
+	.global gAnimGeneralGfx35_GavelSlamSingle
+gAnimGeneralGfx35_GavelSlamSingle:
 	.incbin "graphics/animations/animation35.seq"
 
 
-	.global gUnknown_0826F65C
-gUnknown_0826F65C:
+	.global gAnimGeneralGfx36_GavelSlamMulti
+gAnimGeneralGfx36_GavelSlamMulti:
 	.incbin "graphics/animations/animation36.seq"
 
 

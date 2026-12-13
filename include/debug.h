@@ -45,20 +45,20 @@ struct DebugContext {
             s8 unk00;
         } scenario;
         struct SoundDebug {
-            s16 unk0;
-            s16 unk2;
-            s16 unk4;
-            s8 unk6;
-            s16 unk8;
+            s16 playingBgm;
+            s16 selectedBgm;
+            s16 selectedSfx;
+            s8 selectedOption;
+            s16 selectedVolume;
             s16 unkA;
-            s16 unkC;
+            s16 selectedPanning;
             s16 unkE;
         } sound;
         struct CourtScrollDebug {
             struct AnimationListEntry anim;
             struct AnimationListEntry * animPtr;
-            s8 unk48;
-            s8 unk49;
+            s8 selectedOption;
+            s8 stateFlag;
         } courtScroll;
     } menu;
 };

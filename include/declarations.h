@@ -5,7 +5,7 @@
 
 void DoGameProcess(void);
 void UpdateHardwareBlend(void);
-void sub_800482C(u32);
+void CopyBGDataToVramWithTilemap(u32);
 void CheckBGChange_iOS(u16, u32);
 void Butterfly_Unity(void);
 void DebugPrintHeader(void);
@@ -40,7 +40,7 @@ extern void LoadAndAdjustCurrentAnimation01PaletteByMode(u16,u16);
 extern void LoadAndAdjustCounselWitnessBenchPaletteByMode(u16,u16,u16);
 extern void LoadAndAdjustAnimation10PaletteByMode(u16,u16);
 
-extern void sub_8004940(u32,u32);
+extern void CopyBGDataToVramWithFlags(u32,u32);
 extern void LoadAndAdjustBGPaletteSepia(u16,u16,u16);
 extern void LoadAndAdjustCurrentAnimation01PaletteSepia(u16,u16);
 extern void LoadAndAdjustCounselWitnessBenchPaletteSepia(u16,u16,u16);

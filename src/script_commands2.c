@@ -251,10 +251,10 @@ const u16 gUnknown_0802871C[9] = {
     0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
     0xFFFF,
 };
-const u8 gUnknown_0802872E[8] = {
+const u8 gUnusedDirectionMinigameLengths[8] = {
     0x04, 0x05, 0x06, 0x07, 0x08, 0x0c, 0xff, 0xff
 };
-const u8 gUnknown_08028736[6] = {
+const u8 gTextboxNextMessageArrowTileIndices[6] = {
     0x20, 0x22, 0x24, 0x26, 0x24, 0x22
 };
 
@@ -313,14 +313,14 @@ u8 * GetNextMapMarkerVramAddress(void) // get vram address for marker
     return vramPtr;
 }
 
-void sub_801A054(void) {
+void PutTextboxNextMessageArrowInBG1(void) {
     if((gScriptContext.unk12 & 0xFF) == 0x28) {
         gScriptContext.unk12 &= 0xFF00;
         gScriptContext.unk12 += 1;
     }
     if(gMain.showTextboxCharacters == TRUE && gScriptContext.textboxState == 0) {
-        gBG1MapBuffer[622] = gUnknown_08028736[(gScriptContext.unk12 & 0xFF) / 8];
-        gBG1MapBuffer[623] = gUnknown_08028736[(gScriptContext.unk12 & 0xFF) / 8] + 1;
+        gBG1MapBuffer[622] = gTextboxNextMessageArrowTileIndices[(gScriptContext.unk12 & 0xFF) / 8];
+        gBG1MapBuffer[623] = gTextboxNextMessageArrowTileIndices[(gScriptContext.unk12 & 0xFF) / 8] + 1;
     }
 }
 
@@ -348,7 +348,7 @@ bool32 Command01(struct ScriptContext * scriptCtx)
 
     if(scriptCtx->unk22 & 0xF)
     {
-        sub_8017BC0(); // possibly designed for proper centering
+        CalculateTextboxCenteredFirstColumnForCurrentLine(); // possibly designed for proper centering
     }
 
     return 0;
@@ -395,7 +395,7 @@ bool32 Command02(struct ScriptContext * unused_scriptCtx) {
         return 1;
     }
     scriptCtx->unk12++;
-    sub_801A054();
+    PutTextboxNextMessageArrowInBG1();
     if(scriptCtx->unk12 & SCRIPT_x8000) {
         if(gJoypad.pressedKeys & A_BUTTON) {
             DmaCopy16(3, gSaveDataBuffer.textBoxCharacters, gTextBoxCharacters, sizeof(gTextBoxCharacters));
@@ -448,7 +448,7 @@ bool32 Command02(struct ScriptContext * unused_scriptCtx) {
             }
             DmaCopy16(3, &((u8*)gCharSet)[226*0x80], OBJ_VRAM0 + 0x1F80, 0x80);
             if(scriptCtx->unk22 & 0xF) {
-                sub_8017BC0();
+                CalculateTextboxCenteredFirstColumnForCurrentLine();
             }
             for(i = 0; i < 0x40; i++) {
                 gTextBoxCharacters[i].y += 18;
@@ -465,7 +465,7 @@ bool32 Command02(struct ScriptContext * unused_scriptCtx) {
         scriptCtx->current_line = 0;
         if(scriptCtx->unk22 & 0xF) {
             ClearCurrentTextboxLines();
-            sub_8017BC0();
+            CalculateTextboxCenteredFirstColumnForCurrentLine();
         }
         scriptCtx->scriptPtr++;
     }
@@ -572,7 +572,7 @@ bool32 Command08(struct ScriptContext * unused_scriptCtx)
         scriptCtx->current_line = 0;
         if(scriptCtx->unk22 & 0xF) {
             ClearCurrentTextboxLines();
-            sub_8017BC0();
+            CalculateTextboxCenteredFirstColumnForCurrentLine();
         }
         SetTextboxSize(0);
         gIORegisters.lcd_dispcnt &= ~DISPCNT_BG1_ON;

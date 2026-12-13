@@ -308,9 +308,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06013d00,
-        .frameData = gUnknown_0826E888,
+        .frameData = gAnimGeneralGfx08_HoldIt,
         .xOrigin = 45,
         .yOrigin = 80,
         .paletteSlot = 11,
@@ -319,9 +319,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06013d00,
-        .frameData = gUnknown_0826E850,
+        .frameData = gAnimGeneralGfx07_Objection,
         .xOrigin = 45,
         .yOrigin = 80,
         .paletteSlot = 11,
@@ -330,9 +330,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06013d00,
-        .frameData = gUnknown_0826E850,
+        .frameData = gAnimGeneralGfx07_Objection,
         .xOrigin = 190,
         .yOrigin = 80,
         .paletteSlot = 11,
@@ -341,9 +341,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06013d00,
-        .frameData = gUnknown_0826E8C0,
+        .frameData = gAnimGeneralGfx08_TakeThat,
         .xOrigin = 45,
         .yOrigin = 80,
         .paletteSlot = 11,
@@ -352,9 +352,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06013d00,
-        .frameData = gUnknown_0826E888,
+        .frameData = gAnimGeneralGfx08_HoldIt,
         .xOrigin = 120,
         .yOrigin = 80,
         .paletteSlot = 11,
@@ -363,9 +363,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06013d00,
-        .frameData = gUnknown_0826E850,
+        .frameData = gAnimGeneralGfx07_Objection,
         .xOrigin = 120,
         .yOrigin = 80,
         .paletteSlot = 11,
@@ -374,9 +374,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06013d00,
-        .frameData = gUnknown_0826E888,
+        .frameData = gAnimGeneralGfx08_HoldIt,
         .xOrigin = 120,
         .yOrigin = 80,
         .paletteSlot = 6,
@@ -385,9 +385,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x20,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06013d00,
-        .frameData = gUnknown_0826E850,
+        .frameData = gAnimGeneralGfx07_Objection,
         .xOrigin = 120,
         .yOrigin = 80,
         .paletteSlot = 6,
@@ -396,7 +396,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x20,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06011300,
         .frameData = gUnknown_0826EC08,
         .xOrigin = 120,
@@ -407,7 +407,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012300,
         .frameData = gUnknown_0826EC88,
         .xOrigin = 120,
@@ -418,7 +418,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012300,
         .frameData = gUnknown_0826ED0C,
         .xOrigin = 120,
@@ -429,7 +429,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012300,
         .frameData = gUnknown_0826ED8C,
         .xOrigin = 120,
@@ -440,7 +440,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012300,
         .frameData = gUnknown_0826EE10,
         .xOrigin = 120,
@@ -451,7 +451,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012300,
         .frameData = gUnknown_0826EE94,
         .xOrigin = 120,
@@ -462,7 +462,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06013300,
         .frameData = gUnknown_0826EF14,
         .xOrigin = 120,
@@ -473,7 +473,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06014300,
         .frameData = gUnknown_0826EF98,
         .xOrigin = 120,
@@ -484,7 +484,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015300,
         .frameData = gUnknown_0826F018,
         .xOrigin = 120,
@@ -495,7 +495,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016300,
         .frameData = gUnknown_0826F09C,
         .xOrigin = 120,
@@ -506,7 +506,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06017300,
         .frameData = gUnknown_0826F120,
         .xOrigin = 120,
@@ -517,7 +517,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06011000,
         .frameData = gUnknown_0826F1A0,
         .xOrigin = 120,
@@ -528,7 +528,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06011000,
         .frameData = gUnknown_0826F1C8,
         .xOrigin = 120,
@@ -539,7 +539,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06011000,
         .frameData = gUnknown_0826F1F0,
         .xOrigin = 120,
@@ -550,7 +550,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06011000,
         .frameData = gUnknown_0826F218,
         .xOrigin = 120,
@@ -561,7 +561,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06011000,
         .frameData = gUnknown_0826F240,
         .xOrigin = 120,
@@ -572,7 +572,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06011180,
         .frameData = gUnknown_0826F268,
         .xOrigin = 120,
@@ -583,7 +583,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06011240,
         .frameData = gUnknown_0826F2C8,
         .xOrigin = 120,
@@ -594,9 +594,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06014000,
-        .frameData = gUnknown_08252494,
+        .frameData = gAnimGeneralTileset01,
         .xOrigin = 120,
         .yOrigin = 80,
         .paletteSlot = 8,
@@ -605,9 +605,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06014000,
-        .frameData = gUnknown_08252494,
+        .frameData = gAnimGeneralTileset01,
         .xOrigin = 120,
         .yOrigin = 80,
         .paletteSlot = 8,
@@ -616,9 +616,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x01,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06014000,
-        .frameData = gUnknown_08252494,
+        .frameData = gAnimGeneralTileset01,
         .xOrigin = 120,
         .yOrigin = 80,
         .paletteSlot = 8,
@@ -627,7 +627,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015800,
         .frameData = gAnimGeneralGfx55_Rain,
         .xOrigin = 120,
@@ -638,7 +638,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015800,
         .frameData = gAnimGeneralGfx56_Opening1_PhoenixAndDoug,
         .xOrigin = 120,
@@ -649,7 +649,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x20,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015800,
         .frameData = gAnimGeneralGfx62_Opening1_PhoenixAndDougPush,
         .xOrigin = 120,
@@ -660,7 +660,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx63_Opening1_Spark,
         .xOrigin = 120,
@@ -671,7 +671,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x060155c0,
         .frameData = gAnimGeneralGfx64_Opening1_PhoenixScaredFace,
         .xOrigin = 120,
@@ -682,7 +682,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015960,
         .frameData = gUnknown_0827064C,
         .xOrigin = 120,
@@ -693,7 +693,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06017680,
         .frameData = gAnimGeneralGfx66_Opening1_PhoenixScaredPants,
         .xOrigin = 120,
@@ -704,7 +704,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -715,7 +715,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -726,7 +726,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -737,7 +737,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -748,7 +748,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -759,7 +759,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -770,7 +770,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -781,7 +781,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -792,7 +792,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -803,7 +803,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -814,7 +814,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -825,7 +825,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -836,7 +836,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -847,7 +847,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -858,7 +858,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -869,7 +869,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -880,7 +880,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -891,7 +891,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -902,7 +902,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -913,7 +913,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015800,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -924,7 +924,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015800,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -935,7 +935,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015800,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -946,7 +946,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015800,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -957,7 +957,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015800,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -968,7 +968,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015800,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -979,7 +979,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012600,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -990,7 +990,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012600,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1001,7 +1001,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012600,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1012,7 +1012,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012600,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1023,7 +1023,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012600,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1034,7 +1034,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012600,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1045,7 +1045,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012600,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1056,7 +1056,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1067,7 +1067,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1078,7 +1078,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06018000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1089,7 +1089,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1100,7 +1100,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1111,7 +1111,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1122,7 +1122,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1133,7 +1133,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1144,7 +1144,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1155,7 +1155,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1166,7 +1166,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1177,7 +1177,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1188,7 +1188,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1199,7 +1199,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1210,7 +1210,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015000,
         .frameData = gAnimGeneralGfx02_CrossExaminationOpening,
         .xOrigin = 120,
@@ -1221,7 +1221,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06014c00,
         .frameData = gAnimGeneralGfx03_WitnessTestimonyLeft,
         .xOrigin = 0,
@@ -1232,7 +1232,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06014800,
         .frameData = gAnimGeneralGfx04_WitnessTestimonyRight,
         .xOrigin = 240,
@@ -1243,7 +1243,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06014c00,
         .frameData = gAnimGeneralGfx05_CrossExaminationLeft,
         .xOrigin = 0,
@@ -1254,7 +1254,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06014800,
         .frameData = gAnimGeneralGfx06_CrossExaminationRight,
         .xOrigin = 240,
@@ -1265,7 +1265,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx11_PsycheLockShake,
         .xOrigin = 120,
@@ -1276,7 +1276,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx11_PsycheLockShake,
         .xOrigin = 120,
@@ -1287,7 +1287,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx11_PsycheLockShake,
         .xOrigin = 120,
@@ -1298,7 +1298,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx11_PsycheLockShake,
         .xOrigin = 120,
@@ -1309,7 +1309,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx11_PsycheLockShake,
         .xOrigin = 120,
@@ -1320,7 +1320,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx10_PsycheLockStatic,
         .xOrigin = 120,
@@ -1331,7 +1331,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx10_PsycheLockStatic,
         .xOrigin = 120,
@@ -1342,7 +1342,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx10_PsycheLockStatic,
         .xOrigin = 120,
@@ -1353,7 +1353,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx10_PsycheLockStatic,
         .xOrigin = 120,
@@ -1364,7 +1364,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012000,
         .frameData = gAnimGeneralGfx10_PsycheLockStatic,
         .xOrigin = 120,
@@ -1375,7 +1375,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06013c00,
         .frameData = gAnimGeneralGfx12_PsycheLockBreak,
         .xOrigin = 120,
@@ -1386,7 +1386,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06013c00,
         .frameData = gAnimGeneralGfx12_PsycheLockBreak,
         .xOrigin = 120,
@@ -1397,7 +1397,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06013c00,
         .frameData = gAnimGeneralGfx12_PsycheLockBreak,
         .xOrigin = 120,
@@ -1408,7 +1408,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06013c00,
         .frameData = gAnimGeneralGfx12_PsycheLockBreak,
         .xOrigin = 120,
@@ -1419,7 +1419,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06013c00,
         .frameData = gAnimGeneralGfx12_PsycheLockBreak,
         .xOrigin = 120,
@@ -1430,9 +1430,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015000,
-        .frameData = gUnknown_0826F328,
+        .frameData = gAnimGeneralGfx32_UnlockSuccessfulAnimated,
         .xOrigin = 120,
         .yOrigin = 60,
         .paletteSlot = 1,
@@ -1441,9 +1441,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06014c00,
-        .frameData = gUnknown_0826F460,
+        .frameData = gAnimGeneralGfx33_UnlockSuccessfulLeft,
         .xOrigin = 0,
         .yOrigin = 60,
         .paletteSlot = 10,
@@ -1452,9 +1452,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06014800,
-        .frameData = gUnknown_0826F480,
+        .frameData = gAnimGeneralGfx34_UnlockSuccessfulRight,
         .xOrigin = 240,
         .yOrigin = 60,
         .paletteSlot = 10,
@@ -1463,9 +1463,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06014800,
-        .frameData = gUnknown_0826F480,
+        .frameData = gAnimGeneralGfx34_UnlockSuccessfulRight,
         .xOrigin = 240,
         .yOrigin = 60,
         .paletteSlot = 5,
@@ -1474,7 +1474,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015000,
         .frameData = gAnimGeneralGfx13_HPBarSmoke,
         .xOrigin = 0,
@@ -1485,7 +1485,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015080,
         .frameData = gAnimGeneralGfx13_HPBarSmoke,
         .xOrigin = 0,
@@ -1496,7 +1496,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015100,
         .frameData = gAnimGeneralGfx13_HPBarSmoke,
         .xOrigin = 0,
@@ -1507,7 +1507,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015800,
         .frameData = gAnimGeneralGfx57_Opening1_Phoenix,
         .xOrigin = 120,
@@ -1518,7 +1518,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015ce0,
         .frameData = gAnimGeneralGfx58_Opening1_Doug,
         .xOrigin = 120,
@@ -1529,7 +1529,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x20,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015ce0,
         .frameData = gAnimGeneralGfx59_Opening1_DougFallen,
         .xOrigin = 120,
@@ -1540,7 +1540,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x20,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015ce0,
         .frameData = gAnimGeneralGfx60_Opening1_DougOnFloor,
         .xOrigin = 120,
@@ -1551,7 +1551,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x20,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015800,
         .frameData = gAnimGeneralGfx61_Opening1_Dahlia,
         .xOrigin = 120,
@@ -1562,7 +1562,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012d00,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1573,7 +1573,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016ce0,
         .frameData = gUnknown_0826F888,
         .xOrigin = 120,
@@ -1584,7 +1584,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x80,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016ce0,
         .frameData = gUnknown_0826F8C0,
         .xOrigin = 120,
@@ -1595,7 +1595,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x80,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016ce0,
         .frameData = gUnknown_0826F8F8,
         .xOrigin = 120,
@@ -1606,7 +1606,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x80,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016ce0,
         .frameData = gUnknown_0826F930,
         .xOrigin = 120,
@@ -1617,7 +1617,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x80,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016ce0,
         .frameData = gUnknown_0826F968,
         .xOrigin = 120,
@@ -1628,7 +1628,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x80,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016ce0,
         .frameData = gUnknown_0826F9AC,
         .xOrigin = 120,
@@ -1639,7 +1639,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x80,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016ce0,
         .frameData = gUnknown_0826F9F0,
         .xOrigin = 120,
@@ -1650,7 +1650,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x80,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016ce0,
         .frameData = gUnknown_0826FA2C,
         .xOrigin = 120,
@@ -1661,7 +1661,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x80,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016ce0,
         .frameData = gUnknown_0826FA68,
         .xOrigin = 120,
@@ -1672,7 +1672,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x80,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016ce0,
         .frameData = gUnknown_0826FAA0,
         .xOrigin = 120,
@@ -1683,7 +1683,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x80,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016ce0,
         .frameData = gUnknown_0826FAD8,
         .xOrigin = 120,
@@ -1694,7 +1694,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x80,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016ce0,
         .frameData = gUnknown_0826FB18,
         .xOrigin = 120,
@@ -1705,7 +1705,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x80,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016ce0,
         .frameData = gUnknown_0826FB58,
         .xOrigin = 120,
@@ -1716,7 +1716,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x80,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016ce0,
         .frameData = gUnknown_0826FC70,
         .xOrigin = 120,
@@ -1727,7 +1727,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x80,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016ea0,
         .frameData = gUnknown_0826FDD4,
         .xOrigin = 120,
@@ -1738,7 +1738,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x80,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06011c00,
         .frameData = gUnknown_0826FE38,
         .xOrigin = 120,
@@ -1749,7 +1749,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06011e00,
         .frameData = gUnknown_0826FE78,
         .xOrigin = 120,
@@ -1760,7 +1760,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012d00,
         .frameData = gUnknown_0826FEB8,
         .xOrigin = 120,
@@ -1771,7 +1771,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06011c00,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1782,7 +1782,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06011e00,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1793,7 +1793,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06012d00,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1804,7 +1804,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06015800,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1815,7 +1815,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016b00,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1826,7 +1826,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016f80,
         .frameData = gAnimGeneralGfx67_CourtTotalJudge,
         .xOrigin = 120,
@@ -1837,7 +1837,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016b00,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1848,7 +1848,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016b00,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1859,7 +1859,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016620,
         .frameData = gAnimGeneralGfx71_CourtTotalProsecutionPayne,
         .xOrigin = 120,
@@ -1870,7 +1870,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016d40,
         .frameData = gAnimGeneralGfx73_CourtTotalGalleryRight,
         .xOrigin = 120,
@@ -1881,7 +1881,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016b00,
         .frameData = gAnimGeneralGfx73_CourtTotalGalleryRight2,
         .xOrigin = 120,
@@ -1892,7 +1892,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x01,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016d40,
         .frameData = gAnimGeneralGfx73_CourtTotalGalleryRight,
         .xOrigin = 120,
@@ -1903,7 +1903,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x10,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016b00,
         .frameData = gAnimGeneralGfx73_CourtTotalGalleryRight2,
         .xOrigin = 120,
@@ -1914,7 +1914,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x11,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016b00,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1925,7 +1925,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016b00,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1936,7 +1936,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016100,
         .frameData = gAnimGeneralGfx68_CourtTotalWitnessPhoenix,
         .xOrigin = 120,
@@ -1947,7 +1947,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016620,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1958,7 +1958,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x060169a0,
         .frameData = gAnimGeneralGfx69_CourtTotalDefenseMia,
         .xOrigin = 120,
@@ -1969,7 +1969,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016860,
         .frameData = gAnimGeneralGfx70_CourtTotalDefenseGrossberg,
         .xOrigin = 120,
@@ -1980,7 +1980,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016b00,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -1991,7 +1991,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016b00,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -2002,7 +2002,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016b00,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -2013,7 +2013,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016b00,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -2024,7 +2024,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016620,
         .frameData = gAnimGeneralGfx72_CourtTotalProsecutionPayneNoToupet,
         .xOrigin = 120,
@@ -2035,7 +2035,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016b00,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -2046,7 +2046,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016b00,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -2057,7 +2057,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016b00,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -2068,7 +2068,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06016b00,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -2079,7 +2079,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06017000,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -2090,7 +2090,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x060169a0,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -2101,7 +2101,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x060169a0,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -2112,7 +2112,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x060169a0,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -2123,7 +2123,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x060169a0,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -2134,7 +2134,7 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x060169a0,
         .frameData = gAnimGeneralGfx01_WitnessTestimonyOpening,
         .xOrigin = 120,
@@ -2145,20 +2145,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06018000,
-        .frameData = gUnknown_08252494,
-        .xOrigin = 120,
-        .yOrigin = 80,
-        .paletteSlot = 13,
-        .spriteCount = 0,
-        .priority = 0x33,
-        .flags = 0x00,
-    },
-    {
-        .gfxData = gUnknown_08252494,
-        .vramPtr = (void*)0x06018000,
-        .frameData = gUnknown_08252494,
+        .frameData = gAnimGeneralTileset01,
         .xOrigin = 120,
         .yOrigin = 80,
         .paletteSlot = 13,
@@ -2167,9 +2156,20 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06018000,
-        .frameData = gUnknown_08252494,
+        .frameData = gAnimGeneralTileset01,
+        .xOrigin = 120,
+        .yOrigin = 80,
+        .paletteSlot = 13,
+        .spriteCount = 0,
+        .priority = 0x33,
+        .flags = 0x00,
+    },
+    {
+        .gfxData = gAnimGeneralTileset01,
+        .vramPtr = (void*)0x06018000,
+        .frameData = gAnimGeneralTileset01,
         .xOrigin = 360,
         .yOrigin = 80,
         .paletteSlot = 12,
@@ -2178,9 +2178,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06018000,
-        .frameData = gUnknown_08252494,
+        .frameData = gAnimGeneralTileset01,
         .xOrigin = 120,
         .yOrigin = 80,
         .paletteSlot = 12,
@@ -2189,9 +2189,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06018000,
-        .frameData = gUnknown_08252494,
+        .frameData = gAnimGeneralTileset01,
         .xOrigin = 120,
         .yOrigin = 80,
         .paletteSlot = 12,
@@ -2200,9 +2200,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06018000,
-        .frameData = gUnknown_08252494,
+        .frameData = gAnimGeneralTileset01,
         .xOrigin = 120,
         .yOrigin = 80,
         .paletteSlot = 12,
@@ -2211,9 +2211,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06018000,
-        .frameData = gUnknown_08252494,
+        .frameData = gAnimGeneralTileset01,
         .xOrigin = 120,
         .yOrigin = 80,
         .paletteSlot = 12,
@@ -2222,9 +2222,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06018000,
-        .frameData = gUnknown_08252494,
+        .frameData = gAnimGeneralTileset01,
         .xOrigin = 120,
         .yOrigin = 80,
         .paletteSlot = 12,
@@ -2233,9 +2233,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x06018000,
-        .frameData = gUnknown_08252494,
+        .frameData = gAnimGeneralTileset01,
         .xOrigin = 120,
         .yOrigin = 80,
         .paletteSlot = 12,
@@ -2244,9 +2244,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x060150c0,
-        .frameData = gUnknown_0826F4A0,
+        .frameData = gAnimGeneralGfx35_GavelSlamSingle,
         .xOrigin = 120,
         .yOrigin = 80,
         .paletteSlot = 8,
@@ -2255,9 +2255,9 @@ const struct AnimationData gAnimationData[179] = {
         .flags = 0x00,
     },
     {
-        .gfxData = gUnknown_08252494,
+        .gfxData = gAnimGeneralTileset01,
         .vramPtr = (void*)0x060150c0,
-        .frameData = gUnknown_0826F65C,
+        .frameData = gAnimGeneralGfx36_GavelSlamMulti,
         .xOrigin = 120,
         .yOrigin = 80,
         .paletteSlot = 8,

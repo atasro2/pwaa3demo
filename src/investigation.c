@@ -38,7 +38,7 @@ void UpdateScrollPromptSprite(struct Main *, u32);
 void UpdateInvestigationActionSprites(struct InvestigationStruct *);
 void ClearInvestigationActionButtonOAM(void);
 
-void sub_800BC08(u32 arg0) {
+void CalculateDahliaShawlOrButterfliesInInvestigation(u32 arg0) {
     struct AnimationListEntry *animation = &gAnimation[1];
     u32 * dst;
     u8 * src;
@@ -61,7 +61,7 @@ void sub_800BC08(u32 arg0) {
             DmaCopy16(3, src, dst, 0x20);
             break;
         case 11:
-            sub_800BC08(1);
+            CalculateDahliaShawlOrButterfliesInInvestigation(1);
             animation = FindDahliaShawlAnimation();
             animation->flags |= 0x80;
             for(i = 0; i < 3; i++) {
@@ -83,17 +83,17 @@ void sub_800BC08(u32 arg0) {
                 InvestigationSetPersonAnimation(0x800B, gMain.talkingAnimationOffset, gMain.idleAnimationOffset);
             }
             // BDA4
-            sub_800BC08(1);
+            CalculateDahliaShawlOrButterfliesInInvestigation(1);
             animation = FindDahliaShawlAnimation();
             animation->flags &= ~ANIM_QUEUED_PAL_UPLOAD;
             break;
         case 10:
-            sub_800BC08(1);
+            CalculateDahliaShawlOrButterfliesInInvestigation(1);
             animation = FindDahliaShawlAnimation();
             animation->flags &= ~ANIM_QUEUED_PAL_UPLOAD;
             break;
         case 13:
-            sub_800BC08(1);
+            CalculateDahliaShawlOrButterfliesInInvestigation(1);
             break;
         case 20:
             animation = &gAnimation[1];
@@ -122,7 +122,7 @@ void sub_800BC08(u32 arg0) {
                 gMain.blendDeltaY = 0;
                 animation = FindDahliaShawlAnimation();
                 animation->flags |= 0x80;
-                sub_800BC08(0);
+                CalculateDahliaShawlOrButterfliesInInvestigation(0);
                 *(u16*)REG_ADDR_BLDALPHA = gIORegisters.lcd_bldalpha;
             }
             if(gMain.blendDeltaY == 2) {
@@ -145,7 +145,7 @@ void sub_800BC08(u32 arg0) {
             }
             break;
         case 30:
-            sub_800BC08(1);
+            CalculateDahliaShawlOrButterfliesInInvestigation(1);
             // fallthrough
         case 31:
             animation = FindDahliaShawlAnimation();
@@ -253,7 +253,7 @@ void InvestigationInit(struct Main * main, struct InvestigationStruct * investig
 
 void InvestigationMain(struct Main * main, struct InvestigationStruct * investigation) // tantei_main
 {
-    sub_800BC08(20);
+    CalculateDahliaShawlOrButterfliesInInvestigation(20);
     if(main->blendMode || investigation->actionState == 0x02)
     {
         UpdateScrollPromptSprite(main, 0);
@@ -340,7 +340,7 @@ void InvestigationMain(struct Main * main, struct InvestigationStruct * investig
         UpdateScrollPromptSprite(main, 0);
         if(investigation->selectedAction == 0)
         {
-            sub_800BC08(11);
+            CalculateDahliaShawlOrButterfliesInInvestigation(11);
             StartAnimationBlend(0xC, 1);
             investigation->pointerColorCounter = 0;
             investigation->pointerColor = 0;
@@ -496,7 +496,7 @@ void InvestigationRoomInit(struct Main * main, struct InvestigationStruct * inve
     SetInactiveActionButtons(&gInvestigation, 0xF);
     gInvestigationRoomSetupFunctions[main->scenarioIdx](main);
     ControlDahliaCharacterButterflyAnimation(DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_03_RESTORE_INVESTIGATION_ELEMENTS);
-    sub_800BC08(10);
+    CalculateDahliaShawlOrButterfliesInInvestigation(10);
     UpdateScrollPromptSprite(main, 0);
     StartHardwareBlend(1, 1, 1, 0x1F);
     SET_PROCESS_PTR(INVESTIGATION_PROCESS, INVESTIGATION_MAIN, 0, 0, main);
@@ -507,7 +507,7 @@ void InvestigationInspect(struct Main * main, struct InvestigationStruct * inves
     u32 temp;
     struct OamAttrs * oam = &gOamObjects[OAM_IDX_GENERAL_2+1]; // this was OAM_IDX_38_1 in pwaa2
     
-    sub_800BC08(20);
+    CalculateDahliaShawlOrButterfliesInInvestigation(20);
     if(gAnimation[1].flags & ANIM_BLEND_ACTIVE)
         return;
     if(main->blendMode)
@@ -674,7 +674,7 @@ void InvestigationInspect(struct Main * main, struct InvestigationStruct * inves
             {
                 oam->attr0 = SPRITE_ATTR0_CLEAR;
                 ChangeAnimationActivity(&gAnimation[1], TRUE);
-                sub_800BC08(12);
+                CalculateDahliaShawlOrButterfliesInInvestigation(12);
                 StartAnimationBlend(1, 1);
                 SET_PROCESS_PTR(INVESTIGATION_PROCESS, INVESTIGATION_MAIN, 0, 0, main);
                 investigation->inactiveActions += 1 << investigation->selectedAction;
@@ -877,7 +877,7 @@ void InvestigationMove(struct Main * main, struct InvestigationStruct * investig
                 j = investigation->selectedOption+1;
                 main->currentRoomId = main->roomData[roomId][j];
                 FadeOutBGM(20);
-                sub_800BC08(13);
+                CalculateDahliaShawlOrButterfliesInInvestigation(13);
                 StartHardwareBlend(2, 1, 1, 0x1F);
                 SET_PROCESS_PTR(INVESTIGATION_PROCESS, INVESTIGATION_ROOM_INIT, 0, 0, main);
                 break;
@@ -1683,7 +1683,7 @@ _08010CB6:
             SetPsycheLockState(5, 0);
             main->process[GAME_PROCESS_VAR2]++;
         case 1:
-            sub_800BC08(31);
+            CalculateDahliaShawlOrButterfliesInInvestigation(31);
             UpdatePsycheLockAnimation();
             if(!IsPsycheLockAnimationInWaitState())
                 break;
@@ -1705,7 +1705,7 @@ _08010CB6:
             break;
         case 3:
             UpdatePsycheLockAnimation();
-            sub_800BC08(0);
+            CalculateDahliaShawlOrButterfliesInInvestigation(0);
             if(!IsPsycheLockAnimationInWaitState())
                 break;
             if(IsHPBarAnimating())
@@ -1736,7 +1736,7 @@ _08010D9C:
             if(gScriptContext.flags & 8) {
                 main->process[GAME_PROCESS_VAR2]++;
                 FadeOutBGM(30);
-                sub_800BC08(30);
+                CalculateDahliaShawlOrButterfliesInInvestigation(30);
                 StartHardwareBlend(2, 4, 1, 0x1F);
             }
             break;
@@ -1803,7 +1803,7 @@ _08010EAC:
         case 1:
             if(gScriptContext.flags & 8) {
                 main->process[GAME_PROCESS_VAR2]++;
-                sub_800BC08(30);
+                CalculateDahliaShawlOrButterfliesInInvestigation(30);
                 StartHardwareBlend(2, 1, 1, 0x1F);
             }
             break;

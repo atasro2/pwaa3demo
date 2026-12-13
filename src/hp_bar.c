@@ -430,7 +430,7 @@ void sub_8016934(void) {
 }
 
 
-void sub_80169BC(void)
+void AnimateHPBarDamage(void)
 {
     switch(gMain.hpBarSubState)
     {
@@ -518,7 +518,7 @@ void sub_8016B6C(void) {
     }
 }
 
-void sub_8016B88(void)
+void AnimateHPBarMoveIn(void)
 {
     switch (gMain.hpBarSubState) {
     case 0:
@@ -543,7 +543,7 @@ void sub_8016B88(void)
     }
 }
 
-void sub_8016BF4(void)
+void AnimateHPBarMoveOutVertical(void)
 {
     switch (gMain.hpBarSubState) {
     case 0:
@@ -561,7 +561,7 @@ void sub_8016BF4(void)
     }
 }
 
-void sub_8016C38(void)
+void AnimateHPBarMoveIn2(void)
 {
     struct OamAttrs * oam;
     switch (gMain.hpBarSubState) {
@@ -608,19 +608,19 @@ void ProcessHPBar(void)
         sub_8016934();
         break;
     case 4:
-        sub_80169BC();
+        AnimateHPBarDamage();
         break;
     case 5:
         sub_8016B6C();
         break;
     case 6:
-        sub_8016B88();
+        AnimateHPBarMoveIn();
         break;
     case 7:
-        sub_8016BF4();
+        AnimateHPBarMoveOutVertical();
         break;
     case 8:
-        sub_8016C38();
+        AnimateHPBarMoveIn2();
         break;
     }
     CheckAndDrawHPBar();

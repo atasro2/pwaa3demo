@@ -317,15 +317,15 @@ void ChangeTrackPanning(u32 track, u32 pan) // unused
     }
 }
 
-void sub_80116B0(struct DebugContext * debug) {
+void DebugSoundInit(struct DebugContext * debug) {
     struct SoundDebug *sound = &debug->menu.sound;
     gIORegisters.lcd_dispcnt &= ~(DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON);
-    sound->unk0 = 0;
-    sound->unk2 = 0;
-    sound->unk4 = 0;
-    sound->unk8 = 0x100;
+    sound->playingBgm = 0;
+    sound->selectedBgm = 0;
+    sound->selectedSfx = 0;
+    sound->selectedVolume = 0x100;
     sound->unkA = 0x100;
-    sound->unkC = 0;
+    sound->selectedPanning = 0;
     sound->unkE = 0;
     PauseBGM();
     ResetSoundControl();
@@ -341,35 +341,35 @@ void sub_80116B0(struct DebugContext * debug) {
         (lval) += 1 * (changeSign);          \
     }
 
-void sub_8011714(struct DebugContext *ctx) {
+void DebugSoundMain(struct DebugContext *ctx) {
 	struct SoundDebug *sound = &ctx->menu.sound;
 
 	if (gJoypad.pressedKeys & DPAD_UP) {
-		--sound->unk6;
+		--sound->selectedOption;
 	} else if (gJoypad.pressedKeys & DPAD_DOWN) {
-		++sound->unk6;
+		++sound->selectedOption;
 	}
 
-	if (sound->unk6 < 0) {
-		sound->unk6 = 3;
-	} else if (sound->unk6 > 3) {
-		sound->unk6 = 0;
+	if (sound->selectedOption < 0) {
+		sound->selectedOption = 3;
+	} else if (sound->selectedOption > 3) {
+		sound->selectedOption = 0;
 	}
 
-	switch (sound->unk6) {
+	switch (sound->selectedOption) {
 		case 0:
 			if (gJoypad.pressedKeys & DPAD_LEFT) {
-				SCROLL_FAST_WITH_B(sound->unk4, -1)
-				if (sound->unk4 < 0) {
-					sound->unk4 = 321;
+				SCROLL_FAST_WITH_B(sound->selectedSfx, -1)
+				if (sound->selectedSfx < 0) {
+					sound->selectedSfx = 321;
 				}
 			} else if (gJoypad.pressedKeys & DPAD_RIGHT) {
-				SCROLL_FAST_WITH_B(sound->unk4, 1)
-				if (sound->unk4 > 321) {
-					sound->unk4 = 0;
+				SCROLL_FAST_WITH_B(sound->selectedSfx, 1)
+				if (sound->selectedSfx > 321) {
+					sound->selectedSfx = 0;
 				}
 			} else if (gJoypad.pressedKeys & A_BUTTON) {
-				PlaySE(sound->unk4 + 42);
+				PlaySE(sound->selectedSfx + 42);
 			}
 			DebugPrintString("<-  SELECT", 11, 12);
 			DebugPrintString("->  SELECT", 11, 13);
@@ -378,33 +378,33 @@ void sub_8011714(struct DebugContext *ctx) {
 			break;
 		case 1:
 			if (gJoypad.pressedKeys & DPAD_LEFT) {
-				SCROLL_FAST_WITH_B(sound->unk2, -1)
-				if (sound->unk2 < 0) {
-					sound->unk2 = 249;
+				SCROLL_FAST_WITH_B(sound->selectedBgm, -1)
+				if (sound->selectedBgm < 0) {
+					sound->selectedBgm = 249;
 				}
-				if (sound->unk2 >= 42 && sound->unk2 < 201) {
-					sound->unk2 = 249;
+				if (sound->selectedBgm >= 42 && sound->selectedBgm < 201) {
+					sound->selectedBgm = 249;
 				}
 			} else if (gJoypad.pressedKeys & DPAD_RIGHT) {
-				SCROLL_FAST_WITH_B(sound->unk2, 1)
-				if (sound->unk2 > 249) {
-					sound->unk2 = 0;
+				SCROLL_FAST_WITH_B(sound->selectedBgm, 1)
+				if (sound->selectedBgm > 249) {
+					sound->selectedBgm = 0;
 				}
-				if (sound->unk2 >= 42 && sound->unk2 < 201) {
-					sound->unk2 = 201;
+				if (sound->selectedBgm >= 42 && sound->selectedBgm < 201) {
+					sound->selectedBgm = 201;
 				}
 			} else if (gJoypad.pressedKeys & A_BUTTON) {
-				if (sound->unk0 != sound->unk2) {
+				if (sound->playingBgm != sound->selectedBgm) {
 					FadeOutBGM(120);
 					++ctx->currentSubMenuProcess;
 				} else if (gMPlayInfo_BGM.status & MUSICPLAYER_STATUS_PAUSE) {
 					if (gMPlayInfo_BGM.status & MUSICPLAYER_STATUS_TRACK) {
 						UnpauseBGM();
 					} else {
-						PlayBGM(sound->unk2);
+						PlayBGM(sound->selectedBgm);
 						m4aMPlayImmInit(&gMPlayInfo_BGM);
-						ChangeTrackVolume(1, sound->unk8);
-						ChangeTrackPanning(1, sound->unkC);
+						ChangeTrackVolume(1, sound->selectedVolume);
+						ChangeTrackPanning(1, sound->selectedPanning);
 					}
 				} else {
 					PauseBGM();
@@ -415,13 +415,13 @@ void sub_8011714(struct DebugContext *ctx) {
 				if (gJoypad.heldKeys & B_BUTTON) {
 					FadeInBGM(120, 255);
 				} else {
-					FadeInBGM(120, sound->unk2);
+					FadeInBGM(120, sound->selectedBgm);
 				}
 			}
 			DebugPrintString("<-  SELECT", 11, 12);
 			DebugPrintString("->  SELECT", 11, 13);
 			DebugPrintString("B   +10   ", 11, 15);
-			if (!(gMPlayInfo_BGM.status & MUSICPLAYER_STATUS_PAUSE) && sound->unk0 == sound->unk2) {
+			if (!(gMPlayInfo_BGM.status & MUSICPLAYER_STATUS_PAUSE) && sound->playingBgm == sound->selectedBgm) {
 				DebugPrintString("A   PAUSE ", 11, 14);
 			} else {
 				DebugPrintString("A   PLAY  ", 11, 14);
@@ -429,22 +429,22 @@ void sub_8011714(struct DebugContext *ctx) {
 			break;
 		case 2:
 			if ((gJoypad.heldKeys & DPAD_LEFT) || (gJoypad.pressedKeys & L_BUTTON)) {
-				SCROLL_FAST_WITH_B(sound->unk8, -1)
-				if (sound->unk8 < 4) {
-					sound->unk8 = 4;
+				SCROLL_FAST_WITH_B(sound->selectedVolume, -1)
+				if (sound->selectedVolume < 4) {
+					sound->selectedVolume = 4;
 				}
-				ChangeTrackVolume(1, sound->unk8);
+				ChangeTrackVolume(1, sound->selectedVolume);
 			} else if ((gJoypad.heldKeys & DPAD_RIGHT) || (gJoypad.pressedKeys & R_BUTTON)) {
-				SCROLL_FAST_WITH_B(sound->unk8, 1)
-				if (sound->unk8 > 510) {
-					sound->unk8 = 510;
+				SCROLL_FAST_WITH_B(sound->selectedVolume, 1)
+				if (sound->selectedVolume > 510) {
+					sound->selectedVolume = 510;
 				}
-				ChangeTrackVolume(1, sound->unk8);
+				ChangeTrackVolume(1, sound->selectedVolume);
 			}
 
 			if (gJoypad.pressedKeys & A_BUTTON) {
-				sound->unk8 = 256;
-				ChangeTrackVolume(1, sound->unk8);
+				sound->selectedVolume = 256;
+				ChangeTrackVolume(1, sound->selectedVolume);
 			}
 
 			DebugPrintString("<-  DOWN  ", 11, 12);
@@ -454,20 +454,20 @@ void sub_8011714(struct DebugContext *ctx) {
 			break;
 		case 3:
 			if (gJoypad.heldKeys & DPAD_LEFT) {
-				SCROLL_FAST_WITH_B(sound->unkC, -1)
-				if (sound->unkC < -128) {
-					sound->unkC = -128;
+				SCROLL_FAST_WITH_B(sound->selectedPanning, -1)
+				if (sound->selectedPanning < -128) {
+					sound->selectedPanning = -128;
 				}
-				ChangeTrackPanning(1, sound->unkC);
+				ChangeTrackPanning(1, sound->selectedPanning);
 			} else if (gJoypad.heldKeys & DPAD_RIGHT) {
-				SCROLL_FAST_WITH_B(sound->unkC, 1)
-				if (sound->unkC > 127) {
-					sound->unkC = 127;
+				SCROLL_FAST_WITH_B(sound->selectedPanning, 1)
+				if (sound->selectedPanning > 127) {
+					sound->selectedPanning = 127;
 				}
-				ChangeTrackPanning(1, sound->unkC);
+				ChangeTrackPanning(1, sound->selectedPanning);
 			} else if (gJoypad.pressedKeys & A_BUTTON) {
-                sound->unkC = 0;
-                ChangeTrackPanning(1, sound->unkC);
+                sound->selectedPanning = 0;
+                ChangeTrackPanning(1, sound->selectedPanning);
             }
 			DebugPrintString("<-  LEFT  ", 11, 12);
 			DebugPrintString("->  RIGHT ", 11, 13);
@@ -477,16 +477,16 @@ void sub_8011714(struct DebugContext *ctx) {
 	}
 
 	DebugPrintString(" SE        ", 5, 5);
-	nullsub_6(sound->unk4, 10, 5, 2);
+	nullsub_6(sound->selectedSfx, 10, 5, 2);
 
 	DebugPrintString(" BGM       ", 5, 6);
-	DebugPrintInt(sound->unk2, 10, 6);
+	DebugPrintInt(sound->selectedBgm, 10, 6);
 
 	DebugPrintString(" VOL       ", 5, 7);
-    DebugPrintInt(sound->unk8 / 50 ?: sound->unk8 != 4 || sound->unk8 < 0, 10, 7);
+    DebugPrintInt(sound->selectedVolume / 50 ?: sound->selectedVolume != 4 || sound->selectedVolume < 0, 10, 7);
     
     DebugPrintString(" PAN L             R", 5, 8);
-	DebugPrintString("*", sound->unkC / 20 + 17, 8);
+	DebugPrintString("*", sound->selectedPanning / 20 + 17, 8);
 	if (gMPlayInfo_BGM.status & MUSICPLAYER_STATUS_PAUSE) {
 		if(gMPlayInfo_BGM.status & MUSICPLAYER_STATUS_TRACK) {
             DebugPrintString("PAUSE ", 15, 6);
@@ -496,31 +496,31 @@ void sub_8011714(struct DebugContext *ctx) {
 	} else {
 		DebugPrintString("PLAY ", 15, 6);
 	}
-	DebugPrintString(">", 5, 5 + sound->unk6);
+	DebugPrintString(">", 5, 5 + sound->selectedOption);
 }
 
-void sub_8011C08(struct DebugContext *ctx) {
+void DebugSoundStartBgmPlayback(struct DebugContext *ctx) {
 	struct SoundDebug *sound = &ctx->menu.sound;
 
     if(!(gMPlayInfo_BGM.status & MUSICPLAYER_STATUS_PAUSE) && gMPlayInfo_BGM.status & MUSICPLAYER_STATUS_TRACK)
         return;
-    PlayBGM(sound->unk2);
+    PlayBGM(sound->selectedBgm);
     m4aMPlayImmInit(&gMPlayInfo_BGM);
-    ChangeTrackVolume(1, sound->unk8);
-    ChangeTrackPanning(1, sound->unkC);
-    sound->unk0 = sound->unk2;
+    ChangeTrackVolume(1, sound->selectedVolume);
+    ChangeTrackPanning(1, sound->selectedPanning);
+    sound->playingBgm = sound->selectedBgm;
     ctx->currentSubMenuProcess--;
 }
 
-void (*gUnknown_0814DC64[])(struct DebugContext *ctx) = {
-    sub_80116B0,
-    sub_8011714,
-    sub_8011C08
+void (*gDebugSoundProcessStates[])(struct DebugContext *ctx) = {
+    DebugSoundInit,
+    DebugSoundMain,
+    DebugSoundStartBgmPlayback
 
 };
 
 void DebugSubMenuSoundMain(struct DebugContext *ctx) {
     if (gJoypad.pressedKeys & START_BUTTON)
         gMain.process[GAME_PROCESS_STATE] = 3;
-    gUnknown_0814DC64[ctx->currentSubMenuProcess](ctx);
+    gDebugSoundProcessStates[ctx->currentSubMenuProcess](ctx);
 }

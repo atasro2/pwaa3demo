@@ -9,11 +9,11 @@
 #include "utils.h"
 #include "demo.h"
 
-void sub_801D308(struct ScriptContext* scriptCtx);
-void sub_801D474(struct ScriptContext* scriptCtx);
-void sub_801D548(struct ScriptContext *scriptCtx);
+void OpeningCase1LoadPhoenixAndDougGraphics(struct ScriptContext* scriptCtx);
+void OpeningCase1RunRotation(struct ScriptContext* scriptCtx);
+void OpeningCase1RunAnimations(struct ScriptContext *scriptCtx);
 
-void sub_801C8BC(struct ScriptContext* scriptCtx) {
+void OpeningCase1Main(struct ScriptContext* scriptCtx) {
     struct IORegisters * ioRegs = &gIORegisters;
     struct Main * main = &gMain;
     struct ScriptContext * scriptCtx2 = &gScriptContext;
@@ -22,9 +22,9 @@ void sub_801C8BC(struct ScriptContext* scriptCtx) {
     u16 r4;
     u8 * src;
     u8 * dst;
-    switch (scriptCtx->unk2D) {
+    switch (scriptCtx->openingState) {
     case 1:
-        switch (scriptCtx->unk2F) {
+        switch (scriptCtx->openingParameter) {
         case 2:
         case 0:
             anim = FindAnimationFromAnimId(30);
@@ -32,7 +32,7 @@ void sub_801C8BC(struct ScriptContext* scriptCtx) {
                 scriptCtx2->flags |= 0x2;
                 scriptCtx2->flags |= 0x20;
                 PlayAnimation(30);
-                if (scriptCtx->unk2F == 0) {
+                if (scriptCtx->openingParameter == 0) {
                     StartAnimationBlend((30 << 8) | 1, 6);
                 }
             }
@@ -51,7 +51,7 @@ void sub_801C8BC(struct ScriptContext* scriptCtx) {
         }
         break;
     case 2:
-        if (scriptCtx->unk2F == 0) {
+        if (scriptCtx->openingParameter == 0) {
             anim = FindAnimationFromAnimId(31);
             if (anim == NULL) {
                 PlayAnimation(31);
@@ -62,14 +62,14 @@ void sub_801C8BC(struct ScriptContext* scriptCtx) {
         }
         break;
     case 3:
-        if (scriptCtx->unk2F == 0) {
+        if (scriptCtx->openingParameter == 0) {
             if (scriptCtx->unk30[0] == 0) {
                 DestroyAnimation(FindAnimationFromAnimId(31));
                 scriptCtx2->flags &= ~2;
                 scriptCtx2->flags &= ~0x20;
-                sub_801D308(scriptCtx);
+                OpeningCase1LoadPhoenixAndDougGraphics(scriptCtx);
             }
-            sub_801D474(scriptCtx);
+            OpeningCase1RunRotation(scriptCtx);
         } else {
             ioRegs->lcd_bg2cnt = 0x3E00;
             gIORegisters.lcd_dispcnt = 0x1E40;
@@ -79,7 +79,7 @@ void sub_801C8BC(struct ScriptContext* scriptCtx) {
         }
         break;
     case 4:
-        if (scriptCtx->unk2F == 0) {
+        if (scriptCtx->openingParameter == 0) {
             anim = FindAnimationFromAnimId(32);
             if (anim == NULL) {
                 PlayAnimation(32);
@@ -90,7 +90,7 @@ void sub_801C8BC(struct ScriptContext* scriptCtx) {
         op_proc_exit_iOS(scriptCtx);
         break;
     case 5:
-        if (scriptCtx->unk2F == 0) {
+        if (scriptCtx->openingParameter == 0) {
             main->tilemapUpdateBits &= ~4;
             DmaCopy16(3, PLTT, gBG2MapBuffer, 0x200);
             DmaFill16(3, 0, PLTT+0x20, 0x1E0);
@@ -105,7 +105,7 @@ void sub_801C8BC(struct ScriptContext* scriptCtx) {
         }
         break;
     case 6:
-        if (scriptCtx->unk2F == 0) {
+        if (scriptCtx->openingParameter == 0) {
             anim = FindAnimationFromAnimId(33);
             if (anim == NULL) {
                 PlayAnimation(33);
@@ -116,7 +116,7 @@ void sub_801C8BC(struct ScriptContext* scriptCtx) {
         op_proc_exit_iOS(scriptCtx);
         break;
     case 7:
-        if (scriptCtx->unk2F == 0) {
+        if (scriptCtx->openingParameter == 0) {
             LoadSpeedlinesTilemap();
             DmaFill16(3, 0xFFFF, PLTT+0x40, 0x1C0);
             DmaFill16(3, 0x2222, BG_CHAR_ADDR(1), 0x9600);
@@ -124,7 +124,7 @@ void sub_801C8BC(struct ScriptContext* scriptCtx) {
         }
         break;
     case 8:
-        if (scriptCtx->unk2F == 0) {
+        if (scriptCtx->openingParameter == 0) {
             anim = FindAnimationFromAnimId(115);
             if (anim == NULL) {
                 PlayAnimation(115);
@@ -138,7 +138,7 @@ void sub_801C8BC(struct ScriptContext* scriptCtx) {
         op_proc_exit_iOS(scriptCtx);
         break;
     case 9:
-        switch (scriptCtx->unk2F) {
+        switch (scriptCtx->openingParameter) {
         case 0:
             r4 = scriptCtx2->unk30[5] * 0x11;
             scriptCtx2->flags |= 0x40;
@@ -154,7 +154,7 @@ void sub_801C8BC(struct ScriptContext* scriptCtx) {
                     DmaCopy16(3, gBG0MapBuffer, PLTT+0x40, 0x20);
                 }
                 scriptCtx2->unk30[5] = 14;
-                scriptCtx->unk2F = 1;
+                scriptCtx->openingParameter = 1;
             }
             break;
         case 1:
@@ -163,26 +163,26 @@ void sub_801C8BC(struct ScriptContext* scriptCtx) {
             if (scriptCtx2->unk30[5] > 0) {
                 scriptCtx2->unk30[5]--;
             } else {
-                scriptCtx->unk2F = 2;
+                scriptCtx->openingParameter = 2;
             }
             break;
         case 2:
             scriptCtx2->flags &= ~0x40;
-            scriptCtx2->unk2E = 0;
+            scriptCtx2->openingFlags = 0;
             scriptCtx2->scriptPtr += 4;
             op_proc_exit_iOS(scriptCtx);
             break;
         }
         break;
     case 10:
-        sub_801D548(scriptCtx);
+        OpeningCase1RunAnimations(scriptCtx);
         break;
     case 11:
         ioRegs->lcd_bg0cnt = 0x3C03;
         ioRegs->lcd_bg3cnt = 0x3FC6;
         ioRegs->lcd_dispcnt |= 0x100;
         main->tilemapUpdateBits |= 1;
-        if (scriptCtx->unk2F == 0) {
+        if (scriptCtx->openingParameter == 0) {
             ioRegs->lcd_bldcnt = 0x4C9;
             ioRegs->lcd_bldy = 0x10;
         } else {
@@ -209,7 +209,7 @@ void sub_801C8BC(struct ScriptContext* scriptCtx) {
         op_proc_exit_iOS(scriptCtx);
         break;
     case 12:
-        switch (scriptCtx->unk2F) {
+        switch (scriptCtx->openingParameter) {
         case 0:
             DestroyAnimation(FindAnimationFromAnimId(30));
             scriptCtx2->flags &= ~2;
@@ -232,7 +232,7 @@ void sub_801C8BC(struct ScriptContext* scriptCtx) {
                 gBG0MapBuffer[i] = 0x108B;
             ioRegs->lcd_dispcnt |= 0x100;
             main->tilemapUpdateBits |= 1;
-            scriptCtx->unk2F = 1;
+            scriptCtx->openingParameter = 1;
             break;
         case 1:
             if (++scriptCtx2->unk46[1] <= scriptCtx2->unk30[1]) {
@@ -299,7 +299,7 @@ void sub_801C8BC(struct ScriptContext* scriptCtx) {
         }
         break;
     case 13:
-        if (scriptCtx->unk2F == 0) {
+        if (scriptCtx->openingParameter == 0) {
             u8 r5 = 6;
             main->shakeAmountX = (Random() & 0xF);
             main->shakeAmountX &= r5;
@@ -326,7 +326,7 @@ void sub_801C8BC(struct ScriptContext* scriptCtx) {
     }
 }
 
-void sub_801D308(struct ScriptContext* scriptCtx)
+void OpeningCase1LoadPhoenixAndDougGraphics(struct ScriptContext* scriptCtx)
 {
     struct Main * main = &gMain;
     u8 * map = (u8*)gBG2MapBuffer;
@@ -346,8 +346,8 @@ void sub_801D308(struct ScriptContext* scriptCtx)
     scriptCtx->unk30[1] = 0;
     scriptCtx->unk30[2] = 0;
     scriptCtx->unk30[3] = 0;
-    src = gUnknown_08200308;
-    LZ77UnCompWram(src + 0x200, eBGDecompBuffer);
+    src = gPal_Case1OpeningPhoenixAndDoug;
+    LZ77UnCompWram(src + 0x200, eBGDecompBuffer); // 8bpp.lz
     DmaCopy16(3, eBGDecompBuffer, BG_CHAR_ADDR(1), 0x4000);
     DmaCopy16(3, src + 0x40, PLTT+0x40, 0x20);
     i = 0;
@@ -377,7 +377,7 @@ void sub_801D308(struct ScriptContext* scriptCtx)
     main->tilemapUpdateBits |= 4;
 }
 
-void sub_801D474(struct ScriptContext* scriptCtx)
+void OpeningCase1RunRotation(struct ScriptContext* scriptCtx)
 {
     s32 pa;
     s32 pb;
@@ -410,14 +410,14 @@ void sub_801D474(struct ScriptContext* scriptCtx)
     gIORegisters.lcd_bg2y = y;
 }
 
-void sub_801D548(struct ScriptContext *scriptCtx)
+void OpeningCase1RunAnimations(struct ScriptContext *scriptCtx)
 {
     struct IORegisters * ioRegs = &gIORegisters;
     struct ScriptContext * scriptCtx2 = &gScriptContext;
     struct AnimationListEntry *anim;
     u32 i;
 
-    switch (scriptCtx->unk2F) {
+    switch (scriptCtx->openingParameter) {
     case 0:
         PlayAnimationIfNotRunning(110);
         op_proc_exit_iOS(scriptCtx);

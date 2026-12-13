@@ -16,7 +16,7 @@ struct SaveData
     /* +0x0034 */ struct Main main;
     /* +0x0308 */ struct IORegisters ioRegs;
     /* +0x035C */ struct ScriptContext scriptCtx;
-    /* +0x03F8 */ struct Struct30070B0 struct30070B0;
+    /* +0x03F8 */ struct UnusedDirectionMinigameState struct30070B0;
     /* +0x041C */ struct CourtRecord courtRecord;
     /* +0x0478 */ struct CourtScroll courtScroll;
     /* +0x0488 */ struct TestimonyStruct testimony;

@@ -326,7 +326,7 @@ void SaveGameInit1(struct Main *main)
     DmaCopy16(3, gBG1MapBuffer, gSaveDataBuffer.bg1Map, sizeof(gBG1MapBuffer));
     DmaCopy16(3, gBG2MapBuffer, gSaveDataBuffer.bg2Map, sizeof(gBG2MapBuffer));
     DmaCopy16(3, gTextBoxCharacters, gSaveDataBuffer.textBoxCharacters, sizeof(gTextBoxCharacters));
-    DmaCopy16(3, &gUnknown_030070B0, &gSaveDataBuffer.struct30070B0, sizeof(gUnknown_030070B0));
+    DmaCopy16(3, &direction_minigame_state, &gSaveDataBuffer.struct30070B0, sizeof(direction_minigame_state));
     DmaCopy16(3, &gScriptContext, &gSaveDataBuffer.scriptCtx, sizeof(gScriptContext));
     DmaCopy16(3, &gIORegisters, &gSaveDataBuffer.ioRegs, sizeof(gIORegisters));
     DmaCopy16(3, gMapMarker, gSaveDataBuffer.mapMarker, sizeof(gMapMarker));
@@ -613,7 +613,7 @@ void SaveGameExitSaveScreen(struct Main * main) {
     DmaCopy16(3, gSaveDataBuffer.bg2Map, gBG2MapBuffer, sizeof(gBG2MapBuffer));
     DmaCopy16(3, gSaveDataBuffer.textBoxCharacters, gTextBoxCharacters, sizeof(gTextBoxCharacters));
     RedrawTextboxCharacters();
-    DmaCopy16(3, &gSaveDataBuffer.struct30070B0, &gUnknown_030070B0, sizeof(gUnknown_030070B0));
+    DmaCopy16(3, &gSaveDataBuffer.struct30070B0, &direction_minigame_state, sizeof(direction_minigame_state));
     DmaCopy16(3, &gSaveDataBuffer.scriptCtx, &gScriptContext, sizeof(gScriptContext));
     DmaCopy16(3, &gSaveDataBuffer.ioRegs, &gIORegisters, sizeof(gIORegisters));
     DmaCopy16(3, gSaveDataBuffer.mapMarker, gMapMarker, sizeof(gMapMarker));
@@ -645,11 +645,11 @@ void SaveGameExitSaveScreen(struct Main * main) {
         gMain.currentBG = gScriptContext.unk40;
         DecompressBackgroundIntoBuffer(gScriptContext.unk40);
         if (gMain.unk258 == 5) {
-            sub_800482C(gMain.currentBG);
+            CopyBGDataToVramWithTilemap(gMain.currentBG);
         }
         gMain.unk258 = 0;
         gMain.currentBG = gMain.previousBG;
-        sub_8004940(gMain.currentBG, i);
+        CopyBGDataToVramWithFlags(gMain.currentBG, i);
         gMain.Bg256_dir = gSaveDataBuffer.main.Bg256_dir;
         gMain.currentBgStripe = 0;
     }
