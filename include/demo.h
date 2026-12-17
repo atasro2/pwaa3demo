@@ -3,8 +3,8 @@
 
 #include "script.h"
 
-void sub_801D784(u16 arg0);
-void sub_801D7A0(u16 arg0);
+void PlayAnimationIfNotRunning(u16 arg0);
+void DestroyAnimationIfRunning(u16 arg0);
 void FadeOutObj_Unity(struct ScriptContext * scriptCtx, u16 arg1);
 void FadeInObj_Unity(struct ScriptContext * scriptCtx, u16 arg1);
 

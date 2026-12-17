@@ -3,7 +3,6 @@
 #include "animation.h"
 #include "main.h"
 #include "graphics.h"
-#include "ewram.h"
 #include "save.h"
 #include "sound.h"
 #include "hp_bar.h"
@@ -11,7 +10,7 @@
 #include "constants/process.h"
 #include "constants/oam_allocations.h"
 
-void sub_8019AAC(void) {
+void PlayDirectionMinigameStartAnimation(void) {
     struct Main * main = &gMain;
     struct AnimationListEntry * anim;
     switch(main->unk258) {
@@ -61,7 +60,7 @@ void sub_8019AAC(void) {
     }
 }
 
-void sub_8019BEC(void) {
+void PlayDirectionMinigameEndAnimation(void) {
     struct Main * main = &gMain;
     struct AnimationListEntry * anim;
     switch(main->unk258) {
@@ -120,7 +119,7 @@ void sub_8019BEC(void) {
     }
 }
 
-void sub_8019E98(u16 color) {
+void CopyTextboxCharactersToVramWithColor(u16 color) {
     u8 glyphBuf[0x80];
     uintptr_t glyphGfx;
     u32 color2;
@@ -246,6 +245,18 @@ const struct MapMarkerSprite sMapMarkerSprites[] = {
     },
 };
 
+const u16 gUnknown_0802871C[9] = {
+    0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
+    0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF,
+    0xFFFF,
+};
+const u8 gUnusedDirectionMinigameLengths[8] = {
+    0x04, 0x05, 0x06, 0x07, 0x08, 0x0c, 0xff, 0xff
+};
+const u8 gTextboxNextMessageArrowTileIndices[6] = {
+    0x20, 0x22, 0x24, 0x26, 0x24, 0x22
+};
+
 void MakeMapMarkerSprites()
 {
     u32 i = 0;
@@ -285,7 +296,7 @@ u32 GetMapMarkerIndexFromId(u32 id) // GetExplCharWorkIndexById
     return 0xFF;
 }
 
-u8 * sub_801A018(void) // get vram address for marker
+u8 * GetNextMapMarkerVramAddress(void) // get vram address for marker
 {
     u32 i = 0;
     u32 id;
@@ -301,15 +312,14 @@ u8 * sub_801A018(void) // get vram address for marker
     return vramPtr;
 }
 
-extern const u8 gUnknown_08028736[];
-void sub_801A054(void) {
+void PutTextboxNextMessageArrowInBG1(void) {
     if((gScriptContext.unk12 & 0xFF) == 0x28) {
         gScriptContext.unk12 &= 0xFF00;
         gScriptContext.unk12 += 1;
     }
     if(gMain.showTextboxCharacters == TRUE && gScriptContext.textboxState == 0) {
-        gBG1MapBuffer[622] = gUnknown_08028736[(gScriptContext.unk12 & 0xFF) / 8];
-        gBG1MapBuffer[623] = gUnknown_08028736[(gScriptContext.unk12 & 0xFF) / 8] + 1;
+        gBG1MapBuffer[622] = gTextboxNextMessageArrowTileIndices[(gScriptContext.unk12 & 0xFF) / 8];
+        gBG1MapBuffer[623] = gTextboxNextMessageArrowTileIndices[(gScriptContext.unk12 & 0xFF) / 8] + 1;
     }
 }
 
@@ -326,8 +336,8 @@ bool32 Command00(struct ScriptContext * scriptCtx) {
 bool32 Command01(struct ScriptContext * scriptCtx)
 {
     scriptCtx = &gScriptContext;
-    scriptCtx->unk28 = 0;
-    scriptCtx->unk29++;
+    scriptCtx->current_pos_in_line = 0;
+    scriptCtx->current_line++;
 
     if(scriptCtx->unk22 & 0x20)
     {
@@ -337,13 +347,13 @@ bool32 Command01(struct ScriptContext * scriptCtx)
 
     if(scriptCtx->unk22 & 0xF)
     {
-        sub_8017BC0(); // possibly designed for proper centering
+        CalculateTextboxCenteredFirstColumnForCurrentLine(); // possibly designed for proper centering
     }
 
     return 0;
 }
 
-void sub_801A148(u32 arg0) { // ! Unused
+void DebugAddEvidenceToCourtRecord(u32 arg0) { // ! Unused
     u32 evidenceId = arg0 & 0x3FFF;
     u32 isProfile = arg0 & 0x8000;
     s32 evidenceSlot = FindEvidenceInCourtRecord(isProfile, evidenceId);
@@ -384,11 +394,11 @@ bool32 Command02(struct ScriptContext * unused_scriptCtx) {
         return 1;
     }
     scriptCtx->unk12++;
-    sub_801A054();
+    PutTextboxNextMessageArrowInBG1();
     if(scriptCtx->unk12 & SCRIPT_x8000) {
         if(gJoypad.pressedKeys & A_BUTTON) {
             DmaCopy16(3, gSaveDataBuffer.textBoxCharacters, gTextBoxCharacters, sizeof(gTextBoxCharacters));
-            sub_8019E98(0);
+            CopyTextboxCharactersToVramWithColor(0);
             scriptCtx->unk12 &= ~SCRIPT_x8000;
         }
         return 1;
@@ -419,24 +429,25 @@ bool32 Command02(struct ScriptContext * unused_scriptCtx) {
             gBG1MapBuffer[622] = 0;
             gBG1MapBuffer[623] = 0;
         }
-        if(scriptCtx->currentToken == 0xA) {
+        // action depends on next command
+        if(scriptCtx->currentToken == 0xA) { // pagebreak_section
             ChangeScriptSection(*scriptCtx->scriptPtr);
-        } else if(scriptCtx->currentToken == 0x2) {
+        } else if(scriptCtx->currentToken == 0x2) { // paragraph
             SetAnimationFrameOffset(&gAnimation[1], gMain.talkingAnimationOffset);
-        } else if(scriptCtx->currentToken == 0x7) {
+        } else if(scriptCtx->currentToken == 0x7) { // fullscreen_text
             gMain.showTextboxCharacters = FALSE;
             ClearHPBarOAM();
             scriptCtx->flags |= SCRIPT_FULLSCREEN;
-            scriptCtx->unk28 = 0;
-            scriptCtx->unk29++;
+            scriptCtx->current_pos_in_line = 0;
+            scriptCtx->current_line++;
             if(gMain.process[GAME_PROCESS] != INVESTIGATION_PROCESS) {
-                sub_8017154(1);
+                ControlDahliaCharacterButterflyAnimation(DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_01);
             } else {
-                sub_8017154(4);
+                ControlDahliaCharacterButterflyAnimation(DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_04);
             }
             DmaCopy16(3, &((u8*)gCharSet)[226*0x80], OBJ_VRAM0 + 0x1F80, 0x80);
             if(scriptCtx->unk22 & 0xF) {
-                sub_8017BC0();
+                CalculateTextboxCenteredFirstColumnForCurrentLine();
             }
             for(i = 0; i < 0x40; i++) {
                 gTextBoxCharacters[i].y += 18;
@@ -449,11 +460,11 @@ bool32 Command02(struct ScriptContext * unused_scriptCtx) {
         for(i = 0; i < 0x40; i++) {
             gTextBoxCharacters[i].state &= 0x3FFF;
         }
-        scriptCtx->unk28 = 0;
-        scriptCtx->unk29 = 0;
+        scriptCtx->current_pos_in_line = 0;
+        scriptCtx->current_line = 0;
         if(scriptCtx->unk22 & 0xF) {
-            sub_8017BA8();
-            sub_8017BC0();
+            ClearCurrentTextboxLines();
+            CalculateTextboxCenteredFirstColumnForCurrentLine();
         }
         scriptCtx->scriptPtr++;
     }
@@ -488,7 +499,7 @@ bool32 Command08(struct ScriptContext * unused_scriptCtx)
         return 1;
     if ((scriptCtx->unk12 & 0xFF) == 0) {
         scriptCtx->unk12 |= 1;
-        if(sub_8016ED8()) {
+        if(IsHPBarAnimating2()) {
             SetOrQueueHPBarState(7);
         }
         return 1;
@@ -529,7 +540,7 @@ bool32 Command08(struct ScriptContext * unused_scriptCtx)
         scriptCtx->flags &= ~SCRIPT_x1;
         scriptCtx->flags &= ~SCRIPT_SKIP;
         if(gMain.process[GAME_PROCESS] == INVESTIGATION_PROCESS) {
-            sub_8017154(0);
+            ControlDahliaCharacterButterflyAnimation(DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_00_RESTORE_TESTIMONY_ELEMENTS);
         }
         if(gAnimation[1].animationInfo.personId == 0xB || gAnimation[1].animationInfo.personId == 0x21)
         {
@@ -556,11 +567,11 @@ bool32 Command08(struct ScriptContext * unused_scriptCtx)
             oam++;
         }
         gOamObjects[OAM_IDX_GENERAL_2].attr0 = SPRITE_ATTR0_CLEAR;
-        scriptCtx->unk28 = 0;
-        scriptCtx->unk29 = 0;
+        scriptCtx->current_pos_in_line = 0;
+        scriptCtx->current_line = 0;
         if(scriptCtx->unk22 & 0xF) {
-            sub_8017BA8();
-            sub_8017BC0();
+            ClearCurrentTextboxLines();
+            CalculateTextboxCenteredFirstColumnForCurrentLine();
         }
         SetTextboxSize(0);
         gIORegisters.lcd_dispcnt &= ~DISPCNT_BG1_ON;
@@ -574,15 +585,15 @@ bool32 Command08(struct ScriptContext * unused_scriptCtx)
             }
             scriptCtx->scriptPtr++;
         }
-        if(sub_8016ED8())
+        if(IsHPBarAnimating2())
             SetOrQueueHPBarState(8);
         scriptCtx->scriptPtr++;
         return 1;
     }
     if(scriptCtx->currentToken == 8)
-        i = scriptCtx->unk29;
+        i = scriptCtx->current_line;
     else
-        i = scriptCtx->unk29-1;
+        i = scriptCtx->current_line-1;
     gOamObjects[OAM_IDX_GENERAL_2].attr0 = ((scriptCtx->unk12 & 0xFF) + i) * 18;
     gOamObjects[OAM_IDX_GENERAL_2].attr1 = 0x4009;
     gOamObjects[OAM_IDX_GENERAL_2].attr2 = 0x4FC;

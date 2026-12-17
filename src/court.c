@@ -17,10 +17,10 @@
 static void SetMosaicFlagOnCourtBenchSprites(void);
 
 void SetCurrentEpisodeBit(void) {
-    sub_8007610(gMain.scenarioIdx);
+    SetClearedCasesAndReadFlagsByScenario(gMain.scenarioIdx);
 }
 
-void sub_800A3A0(u8 arg0) {
+void EnterSaveGameProcess(u8 arg0) {
     struct Main * main = &gMain;
     PauseBGM();
     DmaCopy16(3, gOamObjects, gSaveDataBuffer.oam, sizeof(gOamObjects));
@@ -45,18 +45,18 @@ void CourtProcess(struct Main * main)
     gCourtProcessStates[main->process[GAME_PROCESS_STATE]](main);
 }
 
-bool32 sub_800A44C(void) {
+bool32 PlayerEnteredSaveGameProcess(void) {
     if((gScriptContext.unk1E & 0x2000) == 0 &&
     (gJoypad.pressedKeys & START_BUTTON) &&
     (!gMain.isBGScrolling || (gMain.unk3D & 2)))
     {
-        sub_800A3A0(0);
+        EnterSaveGameProcess(0);
         return TRUE;
     }
     return FALSE;
 }
 
-bool32 sub_800A4A0(void) {
+bool32 PlayerEnteredCourtRecordProcess(void) {
     if(!(gJoypad.pressedKeys & R_BUTTON))
         return FALSE;
     if((gMain.gameStateFlags & 0x10))
@@ -118,7 +118,7 @@ void CourtInit(struct Main * main)
 void CourtExit(struct Main * main)
 {
     ClearSectionReadFlags(main);
-    sub_8007238(main);
+    CalculateCaseEnabledFlags(main);
     DmaCopy16(3, &gMain, &gSaveDataBuffer.main, sizeof(gMain));
     SET_PROCESS_PTR(SAVE_GAME_PROCESS, 0, 0, 1, main);
     CopyTextboxTilesToBG1MapBuffer();
@@ -150,12 +150,12 @@ void CourtMain(struct Main * main) {
         return;
     if(gScriptContext.flags & 1) 
     {
-        if(sub_800A44C() == FALSE)
-            sub_800A4A0();
+        if(PlayerEnteredSaveGameProcess() == FALSE)
+            PlayerEnteredCourtRecordProcess();
     }
 }
 
-void sub_800A7AC(void)
+void ClearButtonPromptOamAttrs(void)
 {
     struct OamAttrs * oam = &gOamObjects[OAM_IDX_BUTTON_PROMPTS];
     oam->attr0 = SPRITE_ATTR0_CLEAR;
@@ -166,7 +166,7 @@ void sub_800A7AC(void)
     oam++;
     oam->attr0 = SPRITE_ATTR0_CLEAR;
     oam = &gOamObjects[OAM_IDX_GENERAL_2];
-    if (sub_8016ED8() != 0) {
+    if (IsHPBarAnimating2() != 0) {
         oam = &gOamObjects[OAM_IDX_ITEMPLATE_ITEM+7];
     }
     oam->attr0 = 0x4000;
@@ -269,8 +269,8 @@ void TestimonyMain(struct Main * main)
         return;
     if(gScriptContext.flags & 1) 
     {
-        if(sub_800A44C() != TRUE)
-            sub_800A4A0();
+        if(PlayerEnteredSaveGameProcess() != TRUE)
+            PlayerEnteredCourtRecordProcess();
     }
     gTestimony.timer++;
     if(gTestimony.timer > 100)
@@ -383,7 +383,7 @@ void QuestioningInit(struct Main * main)
     ResetHPBar();
 }
 
-void sub_800AC18(void) {
+void DrawQuestioningTextboxLeftRightArrows(void) {
     struct OamAttrs * oam;
 
     UpdateQuestioningMenuSprites(&gMain, &gTestimony, 1);
@@ -413,7 +413,7 @@ void sub_800AC18(void) {
     }
 }
 
-void sub_800ACB4(u32 section) {
+void QuestioningChangeScriptSectionWithSound(u32 section) {
     PlaySE(SE001_MENU_CONFIRM);
     ChangeScriptSection(section);
     RunScriptContext();
@@ -433,14 +433,14 @@ void QuestioningMain(struct Main * main)
     }
     else if((gScriptContext.flags & SCRIPT_LOOP) || (gScriptContext.flags & 1))
     {
-        if(sub_800A44C() == FALSE) {
+        if(PlayerEnteredSaveGameProcess() == FALSE) {
 
             if(gScriptContext.flags & SCRIPT_LOOP && (gTestimony.displayState == 0 && gTestimony.pressPromptY == 0))
             {
-                if(sub_800A4A0()) {
+                if(PlayerEnteredCourtRecordProcess()) {
                     gMain.hpBarDamageAmount = 0x10;
                     SetOrQueueHPBarState(6);
-                    sub_800A7AC();
+                    ClearButtonPromptOamAttrs();
                     SET_PROCESS(COURT_RECORD_PROCESS, RECORD_INIT, 0, 1);
                     return;
                 }
@@ -448,10 +448,10 @@ void QuestioningMain(struct Main * main)
                 if((gJoypad.pressedKeys & (A_BUTTON|DPAD_RIGHT)) && (gScriptContext.unk12 & 2))
                 {
                     if(gScriptContext.nextSection != main->loopBridgeSection) {
-                        sub_800ACB4(gScriptContext.nextSection);
+                        QuestioningChangeScriptSectionWithSound(gScriptContext.nextSection);
                     } else if(gJoypad.pressedKeys & A_BUTTON) {
                         UpdateQuestioningMenuSprites(main, &gTestimony, 0);
-                        sub_800ACB4(gScriptContext.nextSection);
+                        QuestioningChangeScriptSectionWithSound(gScriptContext.nextSection);
                         gScriptContext.holdItSection = 0;
                         gMain.showTextboxCharacters = FALSE;
                         for(i = 0; i < 0x100; i++) {
@@ -469,7 +469,7 @@ void QuestioningMain(struct Main * main)
                 {
                     if(gScriptContext.currentSection-1 != main->testimonyBeginningSection)
                     {
-                        sub_800ACB4(gScriptContext.currentSection-1);
+                        QuestioningChangeScriptSectionWithSound(gScriptContext.currentSection-1);
                     }
                 }
                 else if(gJoypad.pressedKeys & L_BUTTON)
@@ -502,11 +502,11 @@ void QuestioningMain(struct Main * main)
                         return;
                     }
                 }
-            } else if(sub_800A4A0()) {
+            } else if(PlayerEnteredCourtRecordProcess()) {
                 SET_PROCESS(COURT_RECORD_PROCESS, RECORD_INIT, 0, 0);
             }
         }
-        sub_800AC18();
+        DrawQuestioningTextboxLeftRightArrows();
     }
 }
 
@@ -763,7 +763,7 @@ void VerdictProcess(struct Main * main)
         }
         case VERDICT_INIT_CONFETTI: { // B3C8
             DmaCopy16(3, gGfxConfetti, OBJ_VRAM0+0x1F80, 0x20);
-            DmaCopy16(3, gPalConfetti0, OBJ_PLTT+0xA0, 0x80);
+            DmaCopy16(3, gPalConfetti, OBJ_PLTT+0xA0, 0x80);
             main->process[GAME_PROCESS_STATE]++;
             break;
         }

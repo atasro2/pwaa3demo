@@ -3,7 +3,6 @@
 #include "animation.h"
 #include "sound.h"
 #include "m4a.h"
-#include "ewram.h"
 #include "utils.h"
 #include "script.h"
 #include "background.h"
@@ -14,8 +13,7 @@
 #include "declarations.h"
 #include "graphics.h"
 #include "hp_bar.h"
-#include "constants/animation.h"
-#include "constants/oam_allocations.h"
+#include "constants/process.h"
 
 void UpdateSpecialEffects(void);
 
@@ -65,7 +63,7 @@ void nullsub_1(void) {
 
 }
 
-void sub_80001F0(void) {
+void unused_sub_80001F0(void) {
     DmaCopy16(3, VRAM + 0xE2A0, OBJ_VRAM0 + 0x1FC0, 0x40);
     gOamObjects[0].attr0 = 0;
     gOamObjects[0].attr1 = 0;
@@ -74,7 +72,7 @@ void sub_80001F0(void) {
 
 void CheckClearSaveComboAndSwitchProcess(void)
 {
-    if ((gMain.process[GAME_PROCESS] == 0))
+    if (gMain.process[GAME_PROCESS] == CAPCOM_LOGO_PROCESS)
     {
         u16 keys = KEY_NEW();
         if(R_BUTTON & keys && B_BUTTON & keys)
@@ -193,7 +191,7 @@ void AgbMain(void)
         waitForVblank:
         if(gMain.vblankWaitCounter != gMain.vblankWaitAmount) goto waitForVblank;
 
-        if(main->unk2C7 == 0) {
+        if(main->unused_unk2C7 == 0) {
             if (gMain.currentBgStripe == 0)
             {
                 gMain.frameCounter++;
@@ -210,9 +208,9 @@ void AgbMain(void)
                 UpdateHardwareBlend();
                 UpdateSpecialEffects();
             } else {
-                sub_80139F4();
+                MoveAnimationTilesToRam_Butterflies();
                 nullsub_7();
-                sub_8013B84(gMain.previousBG);
+                UpdateAnimations_Butterflies(gMain.previousBG);
                 if (gMain.currentBgStripe > 10)
                 {
                     gMain.currentBgStripe = 0;
@@ -221,13 +219,13 @@ void AgbMain(void)
                         switch(gMain.unk258)
                         {
                         case 5:
-                            sub_800482C(gMain.currentBG);
+                            CopyBGDataToVramWithTilemap(gMain.currentBG);
                             gMain.currentBG = gMain.previousBG;
                             CopyBGDataToVram(gMain.currentBG);
                             break;
                         case 6:
                         case 7:    
-                            sub_800482C(gMain.currentBG);
+                            CopyBGDataToVramWithTilemap(gMain.currentBG);
                             gMain.currentBG = gMain.previousBG;
                             break;
                         }
@@ -237,11 +235,11 @@ void AgbMain(void)
                         if(gMain.currentBG == 0xE
                         && !(gMain.unk3D & 4)) {
                             CopyBGDataToVram(gMain.currentBG);
-                            scriptCtx->unk2F = 0x1F;
+                            scriptCtx->openingParameter = 0x1F;
                             scriptCtx->unk30[0] = 2;
                             Demo_Proc_iOS(scriptCtx);
                         } else if(scriptCtx->unk30[7] == 0xFFFE) {
-                            scriptCtx->unk2F = 0x12;
+                            scriptCtx->openingParameter = 0x12;
                             scriptCtx->unk30[0] = 0;
                             Demo_Proc_iOS(scriptCtx);
                             CopyBGDataToVram(gMain.currentBG);
@@ -262,15 +260,15 @@ void AgbMain(void)
         }
         UpdateBGMFade();
         m4aSoundMain();
-        sub_800156C();
+        DebugPrintHeader();
         nullsub_6(gMain.process[GAME_PROCESS], 10, 0, 2);
         nullsub_6(gMain.process[GAME_PROCESS_STATE], 12, 0, 2);
         nullsub_6(gMain.process[GAME_PROCESS_VAR1], 14, 0, 2);
         nullsub_6(gMain.process[GAME_PROCESS_VAR2], 16, 0, 2);
         if(gMain.unk2D0 & 2)
-            sub_80015CC();
+            sub_debug_80015CC();
         if(gMain.unk2D0 & 1)
-            sub_80015E8();
+            sub_debug_80015E8();
     }
 }
 
@@ -293,7 +291,7 @@ void DoGameProcess(void)
     }
     ProcessHPBar();
     gGameProcesses[gMain.process[GAME_PROCESS]](&gMain);
-    sub_8006470(gMain.unk4 / 3600, 0, 2);
+    DebugPrintInt(gMain.unk4 / 3600, 0, 2);
     gMain.unk4++;
 
     if (courtScroll->state != 0)
@@ -361,14 +359,14 @@ void ResetGameState(void)
     ResetAnimationSystem(); //init animation system?
     ResetSoundControl();
     LoadCurrentScriptIntoRam();
-    nullsub_10();
+    nullsub_debug_10();
     ResetHPBar();
     ResetHPBarHealthToMax();
     SetTimedKeysAndDelay(DPAD_RIGHT | DPAD_LEFT, 15);
     m4aMPlayAllStop();
 }
 
-void sub_8000844(void) // partial ResetGameState
+void ResetGameState_fast(void) // partial ResetGameState
 {
     struct IORegisters *ioRegsp = &gIORegisters;
     struct Main *main = &gMain;
@@ -387,7 +385,7 @@ void sub_8000844(void) // partial ResetGameState
     ioRegsp->lcd_bg3cnt = BGCNT_PRIORITY(3) | BGCNT_CHARBASE(1) | BGCNT_SCREENBASE(31) | BGCNT_MOSAIC | BGCNT_256COLOR | BGCNT_WRAP; // TODO: add TXT/AFF macro once known which one is used
     HideAllSprites();
     ResetAnimationSystem(); //init animation system?
-    nullsub_10();
+    nullsub_debug_10();
     ResetHPBar();
     ResetHPBarHealthToMax();
     SetTimedKeysAndDelay(DPAD_RIGHT | DPAD_LEFT, 15);
@@ -546,11 +544,11 @@ void UpdateHardwareBlend(void)
                     u16 i;
                     u8 * src;
                     u32 * dst;
-                    anim = sub_8016FB4();
+                    anim = FindDahliaShawlAnimation();
                     anim->flags |= 0x80;
                     anim->flags |= 0x22000000;
-                    dst = gUnknown_0826F888;
-                    src = gUnknown_08252498 + dst[1];
+                    dst = gAnimGeneralGfx_DahliaShawls;
+                    src = (gAnimGeneralTileset01+4) + dst[1];
                     dst = (u32*)(OBJ_PLTT+0x1A0);
                     DmaCopy16(3, src, dst, 0x20);
                     REG_BLDALPHA = ioRegs->lcd_bldalpha;

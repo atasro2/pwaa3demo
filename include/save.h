@@ -16,7 +16,7 @@ struct SaveData
     /* +0x0034 */ struct Main main;
     /* +0x0308 */ struct IORegisters ioRegs;
     /* +0x035C */ struct ScriptContext scriptCtx;
-    /* +0x03F8 */ struct Struct30070B0 struct30070B0;
+    /* +0x03F8 */ struct UnusedDirectionMinigameState struct30070B0;
     /* +0x041C */ struct CourtRecord courtRecord;
     /* +0x0478 */ struct CourtScroll courtScroll;
     /* +0x0488 */ struct TestimonyStruct testimony;
@@ -41,8 +41,8 @@ u32 SaveGameData();
 u32 LoadSaveData();
 void CalculateSaveChecksum();
 bool32 CheckSaveChecksum();
-void sub_8007238(struct Main *);
-void sub_8007610(u8);
+void CalculateCaseEnabledFlags(struct Main *);
+void SetClearedCasesAndReadFlagsByScenario(u8);
 void nullsub_11(u32);
 
 void SaveGameInit1(struct Main *);
@@ -53,5 +53,6 @@ void SaveGameExitSaveScreen(struct Main *);
 void SaveGame5(struct Main *);
 void SaveGame6(struct Main *);
 void SaveGame7(struct Main *);
+void SaveGame8(struct Main *);
 
 #endif//GUARD_SAVE_H

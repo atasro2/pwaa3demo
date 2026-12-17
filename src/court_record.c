@@ -28,7 +28,7 @@ struct EvidenceProfileData
 const struct EvidenceProfileData gEvidenceProfileData[] = 
 {
     {
-        .descriptionTiles = gUnknown_08198FE4,
+        .descriptionTiles = gEvidenceProfileDescriptions,
         .evidenceImageId = 9,
         .evidenceDetailId = 0,
     },
@@ -368,32 +368,32 @@ const struct EvidenceProfileData gEvidenceProfileData[] =
         .evidenceDetailId = 0,
     },
     {
-        .descriptionTiles = gUnknown_08198FE4,
+        .descriptionTiles = gEvidenceProfileDescriptions,
         .evidenceImageId = 41,
         .evidenceDetailId = 0,
     },
     {
-        .descriptionTiles = gUnknown_08198FE4,
+        .descriptionTiles = gEvidenceProfileDescriptions,
         .evidenceImageId = 45,
         .evidenceDetailId = 0,
     },
     {
-        .descriptionTiles = gUnknown_08198FE4,
+        .descriptionTiles = gEvidenceProfileDescriptions,
         .evidenceImageId = 46,
         .evidenceDetailId = 0,
     },
     {
-        .descriptionTiles = gUnknown_08198FE4,
+        .descriptionTiles = gEvidenceProfileDescriptions,
         .evidenceImageId = 29,
         .evidenceDetailId = 0,
     },
     {
-        .descriptionTiles = gUnknown_08198FE4,
+        .descriptionTiles = gEvidenceProfileDescriptions,
         .evidenceImageId = 30,
         .evidenceDetailId = 0,
     },
     {
-        .descriptionTiles = gUnknown_08198FE4,
+        .descriptionTiles = gEvidenceProfileDescriptions,
         .evidenceImageId = 29,
         .evidenceDetailId = 0,
     },
@@ -633,27 +633,27 @@ const struct EvidenceProfileData gEvidenceProfileData[] =
         .evidenceDetailId = 0,
     },
     {
-        .descriptionTiles = gUnknown_08198FE4,
+        .descriptionTiles = gEvidenceProfileDescriptions,
         .evidenceImageId = 82,
         .evidenceDetailId = 0,
     },
     {
-        .descriptionTiles = gUnknown_08198FE4,
+        .descriptionTiles = gEvidenceProfileDescriptions,
         .evidenceImageId = 73,
         .evidenceDetailId = 0,
     },
     {
-        .descriptionTiles = gUnknown_08198FE4,
+        .descriptionTiles = gEvidenceProfileDescriptions,
         .evidenceImageId = 53,
         .evidenceDetailId = 0,
     },
     {
-        .descriptionTiles = gUnknown_08198FE4,
+        .descriptionTiles = gEvidenceProfileDescriptions,
         .evidenceImageId = 48,
         .evidenceDetailId = 0,
     },
     {
-        .descriptionTiles = gUnknown_08198FE4,
+        .descriptionTiles = gEvidenceProfileDescriptions,
         .evidenceImageId = 49,
         .evidenceDetailId = 0,
     },
@@ -755,7 +755,7 @@ const struct EvidenceProfileData gEvidenceProfileData[] =
 };
 
 u8 *const gUnknown_08026E20[] = {
-    gUnknown_0819B260,
+    gEvidenceProfilePictures,
     gUnknown_0819B500,
     gUnknown_0819B8A4,
     gUnknown_0819BDA0,
@@ -968,7 +968,7 @@ void CourtRecordInit(struct Main * main, struct CourtRecord * courtRecord) // st
     main->process[GAME_PROCESS_STATE] = RECORD_CHANGE_STATE;
 }
 
-void sub_800EBE8(void)
+void PlayCase1Or2RandomSectionAndLoopBack(void)
 {
     u16 tempSection;
 
@@ -996,7 +996,7 @@ void sub_800EBE8(void)
     gScriptContext.nextSection = tempSection;
 }
 
-bool8 sub_800EC48(void)
+bool8 EnterEvidenceDetailView(void)
 {
     struct AnimationListEntry * anim;
     struct Joypad * joypad = &gJoypad;
@@ -1015,11 +1015,11 @@ bool8 sub_800EC48(void)
             UpdateRecordPresentActionSprites(0);
             anim = &gAnimation[1];
             if ((anim->animationInfo.personId == 0xB) || (anim->animationInfo.personId == 0x21)) {
-                dst = gUnknown_0826FE38;
-                src = ((u32*)dst)[1] + gUnknown_08252498;
+                dst = gAnimGeneralGfx_DahliaButterflies;
+                src = ((u32*)dst)[1] + (gAnimGeneralTileset01+4);
                 dst = (void*)(OBJ_PLTT+0x1A0);
                 DmaCopy16(3, src, dst, 0x20);
-                anim = sub_8016FB4();
+                anim = FindDahliaShawlAnimation();
                 anim->flags &= ~ANIM_QUEUED_PAL_UPLOAD;
                 anim->flags &= ~ANIM_0x40;
                 anim->flags &= ~ANIM_0x80;
@@ -1031,7 +1031,7 @@ bool8 sub_800EC48(void)
     return FALSE;
 }
 
-void sub_800ED0C(void)
+void TriggerCourtRecordPageChange(void)
 {
     struct OamAttrs * oam;
 
@@ -1069,7 +1069,8 @@ void sub_800ED0C(void)
     UpdateRecordSprites(&gCourtRecord);
 }
 
-bool8 sub_800EE08(void)
+// returns TRUE is we didnt enter (either because failing preconditions or during animation), FALSE if we did
+bool8 AnimateAndEnterPsycheLockFromCourtRecord(void)
 {
     struct AnimationListEntry * personAnim;
     struct CourtRecord * courtRecord;
@@ -1116,11 +1117,11 @@ bool8 sub_800EE08(void)
         SlideInBG2Window(4, 0x12);
         SET_PROCESS_PTR(COURT_RECORD_PROCESS, RECORD_TAKE_THAT_SPECIAL, 0, 0, main);
     }
-    sub_8017154(0);
+    ControlDahliaCharacterButterflyAnimation(DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_00_RESTORE_TESTIMONY_ELEMENTS);
     return FALSE;
 }
 
-bool8 sub_800EF34(void)
+bool8 CourtRecordSwitchToNextItem(void)
 {
     if (!(gJoypad.heldKeys & DPAD_RIGHT)) {
         return FALSE;
@@ -1129,11 +1130,11 @@ bool8 sub_800EF34(void)
     gCourtRecord.selectedItem++;
     if(gCourtRecord.selectedItem >= gCourtRecord.displayItemCount)
         gCourtRecord.selectedItem = 0;
-    sub_800ED0C();
+    TriggerCourtRecordPageChange();
     return TRUE;
 }
 
-bool8 sub_800EF78(void)
+bool8 CourtRecordSwitchToPrevItem(void)
 {
     if (!(gJoypad.heldKeys & DPAD_LEFT)) {
         return FALSE;
@@ -1142,18 +1143,18 @@ bool8 sub_800EF78(void)
     gCourtRecord.selectedItem--;
     if(gCourtRecord.selectedItem > gCourtRecord.displayItemCount)
         gCourtRecord.selectedItem = gCourtRecord.displayItemCount-1;
-    sub_800ED0C();
+    TriggerCourtRecordPageChange();
     //return TRUE;
 }
 
 
-bool8 sub_800EFBC(void)
+bool8 CourtRecordPresentCurrentItemInvestigation(void)
 {
     struct OamAttrs * oam;
     if (!(gJoypad.pressedKeys & A_BUTTON)) {
         return FALSE;
     }
-    if (sub_800EE08()) {
+    if (AnimateAndEnterPsycheLockFromCourtRecord()) {
         PlaySE(SE001_MENU_CONFIRM);
         if (gMain.process[GAME_PROCESS_VAR2] == 2) {
             ChangeScriptSection(GetEvidenceCommentSection(&gMain, gCourtRecord.displayItemList[gCourtRecord.selectedItem], 1 & gCourtRecord.flags));
@@ -1167,7 +1168,7 @@ bool8 sub_800EFBC(void)
         oam->attr0 = SPRITE_ATTR0_CLEAR;
         oam++;
         oam->attr0 = SPRITE_ATTR0_CLEAR;
-        if (gMain.process[3] == 3) {
+        if (gMain.process[GAME_PROCESS_VAR2] == 3) {
             gInvestigation.actionState = 4;   
             SlideInBG2Window(4, 0x12);
             SET_PROCESS(COURT_RECORD_PROCESS, RECORD_TAKE_THAT_SPECIAL, 0, 0);
@@ -1195,7 +1196,7 @@ bool8 sub_800EFBC(void)
     return TRUE;
 }
 
-bool8 sub_800F120(void)
+bool8 CourtRecordPresentCurrentItemQuestioning(void)
 {
     struct OamAttrs * oam;
     u8 section; // ! holy crap this is dumb. sections can be and are above 0xFF in ID
@@ -1216,7 +1217,7 @@ bool8 sub_800F120(void)
     oam++;
     oam->attr0 = SPRITE_ATTR0_CLEAR;
     section = GetQuestioningPresentedSection(gScriptContext.currentSection, gCourtRecord.displayItemList[gCourtRecord.selectedItem]);
-    if (sub_8016ED8() != 0) {
+    if (IsHPBarAnimating2() != 0) {
         if (section) {
             SetOrQueueHPBarState(3);
             gMain.hpBarDamageAmount = 0;
@@ -1257,7 +1258,7 @@ bool8 sub_800F120(void)
         gMain.gameStateFlags |= 1;
         section = GetQuestioningPresentedSection(gScriptContext.currentSection, gCourtRecord.displayItemList[gCourtRecord.selectedItem]);
         if (section != 0) {
-            if (sub_8016ED8()) {
+            if (IsHPBarAnimating2()) {
                 SetOrQueueHPBarState(3);
                 gMain.hpBarDamageAmount = 0;
             }
@@ -1265,13 +1266,13 @@ bool8 sub_800F120(void)
             ChangeScriptSection(section);
             SET_PROCESS_BACKUP(COURT_PROCESS, COURT_MAIN, 0, 0);
         } else {
-            if (sub_8016ED8()) {
+            if (IsHPBarAnimating2()) {
                 SetOrQueueHPBarState(8);
             }
             if (gScriptContext.flags & 0x10) {
-                sub_800EBE8();
+                PlayCase1Or2RandomSectionAndLoopBack();
             } else {
-                sub_800EBE8();
+                PlayCase1Or2RandomSectionAndLoopBack();
             }
             gScriptContext.flags &= ~0x10;
             SET_PROCESS_BACKUP(QUESTIONING_PROCESS, QUESTIONING_MAIN, 0, 0);
@@ -1306,9 +1307,9 @@ void CourtRecordMain(struct Main * main, struct CourtRecord * courtRecord)
         UpdateRecordSprites(&gCourtRecord);
         return;
     }
-    if (sub_800EC48() == 0
-     && ((courtRecord->displayItemCount <= 1) || ((sub_800EF34() == 0) && (sub_800EF78() == 0)))) {
-        if (gJoypad.pressedKeys & 0x100) {
+    if (EnterEvidenceDetailView() == 0
+     && ((courtRecord->displayItemCount <= 1) || ((CourtRecordSwitchToNextItem() == 0) && (CourtRecordSwitchToPrevItem() == 0)))) {
+        if (gJoypad.pressedKeys & R_BUTTON) {
             PlaySE(0x34);
             SlideInBG2Window(3, 0xC);
             courtRecord->nextState = RECORD_CHANGE_RECORD;
@@ -1316,7 +1317,7 @@ void CourtRecordMain(struct Main * main, struct CourtRecord * courtRecord)
             return;
         }
         if (main->process[GAME_PROCESS_VAR2] == 1) {
-            if (sub_800F120())
+            if (CourtRecordPresentCurrentItemQuestioning())
                 return;
             if (main->gameStateFlags & 0x100) {
                 UpdateBG2Window(&gCourtRecord);
@@ -1324,7 +1325,7 @@ void CourtRecordMain(struct Main * main, struct CourtRecord * courtRecord)
                 return;
             }
         } else  if (main->process[GAME_PROCESS_VAR2] == 2 || main->process[GAME_PROCESS_VAR2] == 3) {
-            if(sub_800EFBC())
+            if(CourtRecordPresentCurrentItemInvestigation())
                 return;
         }
         if (gJoypad.pressedKeys & B_BUTTON) {
@@ -1339,7 +1340,7 @@ void CourtRecordMain(struct Main * main, struct CourtRecord * courtRecord)
             if (main->process[GAME_PROCESS_VAR2] == 3) {
                 SET_PROCESS_BACKUP_PTR(INVESTIGATION_PROCESS, INVESTIGATION_10, 6, 0, main);
             }
-            if (sub_8016ED8() != 0) {
+            if (IsHPBarAnimating2() != 0) {
                 SetOrQueueHPBarState(8);
             }
             main->process[GAME_PROCESS_STATE] = RECORD_EXIT;
@@ -1688,11 +1689,11 @@ void CourtRecordDetailSubMenu(struct Main * main, struct CourtRecord * courtReco
             main->animationFlags |= (2 | 1);
             anim = &gAnimation[1];
             if ((anim->animationInfo.personId == 0xB) || (anim->animationInfo.personId == 0x21)) {
-                dst = gUnknown_0826FE38;
-                src = ((u32*)dst)[1] + gUnknown_08252498;
+                dst = gAnimGeneralGfx_DahliaButterflies;
+                src = ((u32*)dst)[1] + (gAnimGeneralTileset01+4);
                 dst = (u32*)(OBJ_PLTT+0x1A0);
                 DmaCopy16(3, src, dst, 0x20);
-                anim = sub_8016FB4();
+                anim = FindDahliaShawlAnimation();
                 anim->flags &= ~ANIM_QUEUED_PAL_UPLOAD;
                 anim->flags &= ~ANIM_0x40;
                 anim->flags &= ~ANIM_0x80;
@@ -1882,7 +1883,7 @@ void CourtRecordTakeThatSpecial(struct Main * main, struct CourtRecord * courtRe
                     }
                     else
                     {
-                        sub_800EBE8();
+                        PlayCase1Or2RandomSectionAndLoopBack();
                     }
                     gScriptContext.flags &= ~0x10;
                 }
@@ -1898,7 +1899,7 @@ void CourtRecordTakeThatSpecial(struct Main * main, struct CourtRecord * courtRe
     }
     if(main->affineScale <= 4) {
         oam->attr0 = SPRITE_ATTR0_CLEAR;
-        if (sub_8016ED8() != 0) {
+        if (IsHPBarAnimating2() != 0) {
             SetOrQueueHPBarState(8);
         }
     } else {
@@ -1946,7 +1947,7 @@ void EvidenceAddedMain(struct Main * main, struct CourtRecord * courtRecord) // 
             main->process[GAME_PROCESS_VAR1] = 1;
         }
         gScriptContext.unk12++;
-        sub_801A054();
+        PutTextboxNextMessageArrowInBG1();
         if((gJoypad.pressedKeys & A_BUTTON) || (gJoypad.heldKeys & B_BUTTON))
         {
             PlaySE(SE001_MENU_CONFIRM);
@@ -2314,7 +2315,7 @@ u32 GetQuestioningPresentedSection(u32 section, u32 evidenceId)
             if(!GetFlag(0, presentData->flagId))
                 continue;
         }
-        if(gScriptContext.unk44) {
+        if(gScriptContext.current_switched_script) {
             // ! this is needed for matching
             if ((presentData->presentingSection & 0xF000) == 0)
             if ((presentData->presentingSection & 0xF000) == 0)
@@ -2366,7 +2367,7 @@ u32 GetEvidenceCommentSection(struct Main * main, u32 evidenceId, bool8 isProfil
 void UpdateItemPlate(struct Main * main)
 {
     struct OamAttrs * oam = &gOamObjects[OAM_IDX_ITEMPLATE_ITEM];
-    if(sub_8016ED8() == 1) {
+    if(IsHPBarAnimating2() == 1) {
         oam = &gOamObjects[OAM_IDX_ITEMPLATE_ITEM+7];
     }
     switch(main->itemPlateState)
@@ -2376,7 +2377,7 @@ void UpdateItemPlate(struct Main * main)
             break;
         case 1:
             oam->attr0 = SPRITE_ATTR0_CLEAR;
-            if(sub_8016ED8() == 0) {
+            if(IsHPBarAnimating2() == 0) {
                 DmaCopy16(3, &gOamObjects[OAM_IDX_ITEMPLATE_ITEM], OAM+OAM_IDX_ITEMPLATE_ITEM*8, 0x8);
             }
             else {
@@ -2432,7 +2433,7 @@ void UpdateItemPlate(struct Main * main)
                 int i;
                 u16 * map;
                 oam->attr0 = SPRITE_ATTR0_CLEAR;
-                if(sub_8016ED8() == 0) {
+                if(IsHPBarAnimating2() == 0) {
                     DmaCopy16(3, &gOamObjects[OAM_IDX_ITEMPLATE_ITEM], OAM+OAM_IDX_ITEMPLATE_ITEM*8, 0x8);
                 }
                 else {

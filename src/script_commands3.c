@@ -3,9 +3,9 @@
 #include "animation.h"
 #include "main.h"
 #include "graphics.h"
-#include "ewram.h"
-#include "save.h"
+#include "investigation.h"
 #include "sound.h"
+#include "court.h"
 #include "utils.h"
 #include "hp_bar.h"
 #include "constants/songs.h"
@@ -34,7 +34,7 @@ u32 Command1C(struct ScriptContext * scriptCtx)
             scriptCtx->textboxState = 1;
             break;
         case 2:
-            if(gMain.process[GAME_PROCESS] == 3)
+            if(gMain.process[GAME_PROCESS] == COURT_PROCESS)
             {
                 DestroyAnimation(&gAnimation[1]);
                 gInvestigation.personActive = 0;
@@ -43,7 +43,7 @@ u32 Command1C(struct ScriptContext * scriptCtx)
             SlideTextbox(1);
             break;
         case 3:
-            if(gMain.process[GAME_PROCESS] == 3)
+            if(gMain.process[GAME_PROCESS] == COURT_PROCESS)
             {
                 DestroyAnimation(&gAnimation[1]);
                 gInvestigation.personActive = 0;
@@ -56,7 +56,7 @@ u32 Command1C(struct ScriptContext * scriptCtx)
                 gMain.showTextboxCharacters = FALSE;
                 gInvestigation.actionState = 1;
             }
-            if(gMain.process[GAME_PROCESS] == 4)
+            if(gMain.process[GAME_PROCESS] == INVESTIGATION_PROCESS)
             {
                 gInvestigation.selectedActionYOffset = 0;
                 if(gMain.process[GAME_PROCESS_STATE] == 6)
@@ -252,11 +252,11 @@ bool32 Command2E(struct ScriptContext *scriptCtx) {
     {
         gTextBoxCharacters[i].state &= ~0xC000;
     }
-    scriptCtx->unk28 = 0;
-    scriptCtx->unk29 = 0;
+    scriptCtx->current_pos_in_line = 0;
+    scriptCtx->current_line = 0;
     if(scriptCtx->unk22 & 0xF) {
-        sub_8017BA8();
-        sub_8017BC0();
+        ClearCurrentTextboxLines();
+        CalculateTextboxCenteredFirstColumnForCurrentLine();
     }
     return 0;
 }
@@ -338,7 +338,7 @@ bool32 Command35(struct ScriptContext *scriptCtx)
     if (*scriptCtx->scriptPtr & 0x80)
     {
         scriptCtx->scriptPtr++;
-        sub_801873C(*scriptCtx->scriptPtr);
+        ChangeScriptSectionByJumptable(*scriptCtx->scriptPtr);
     }
     else
     {
@@ -351,7 +351,7 @@ bool32 Command35(struct ScriptContext *scriptCtx)
 
 bool32 Command36(struct ScriptContext *scriptCtx)
 {
-    sub_801873C(gScriptContext.scriptPtr[0]);
+    ChangeScriptSectionByJumptable(gScriptContext.scriptPtr[0]);
     return 0;
 }
 
@@ -383,7 +383,7 @@ bool32 Command39(struct ScriptContext *scriptCtx)
             oamIdx = GetMapMarkerIndexFromId(0xFF);
             mapMarker = &gMapMarker[oamIdx];
             oamIdx += 0x39;
-            mapMarker->vramPtr = sub_801A018();
+            mapMarker->vramPtr = GetNextMapMarkerVramAddress();
             mapMarker->id = id;
             DmaCopy16(3, sMapMarkerSprites[id].tiles, mapMarker->vramPtr, size = sMapMarkerSprites[id].size); // weird shit going on here
             DmaCopy16(3, gPalMapMarkers, OBJ_PLTT + 0xC0, 0x20);
@@ -500,7 +500,7 @@ bool32 Command3D(struct ScriptContext *scriptCtx)
 bool32 Command3E(struct ScriptContext *unused_scriptCtx)
 {
     struct ScriptContext *scriptCtx = &gScriptContext;
-    sub_8017154(1);
+    ControlDahliaCharacterButterflyAnimation(DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_01);
     DmaCopy16(3, gGfxExamineCursor, OBJ_VRAM0 + 0x1F80, 0x80);
     DmaCopy16(3, &gPalExamineCursors[0], OBJ_PLTT + 0x140, 0x20);
     gInvestigation.pointerX = 0xF0;
@@ -514,16 +514,16 @@ bool32 Command3E(struct ScriptContext *unused_scriptCtx)
     return 0;
 }
 
-void sub_801B47C(u8 oamIdx, u8 matrixNum, u32 arg2) {
+void RotateObjectUsingMatrixByUnits(u8 oamIdx, u8 matrixNum, u32 arg2) {
     u16 matrixIdx = matrixNum * 4;
     arg2 *= 0x1000;
     arg2 += 0x10000;
     gOamObjects[oamIdx].attr1 |= matrixNum << 9;
     gOamObjects[oamIdx].attr0 |= ST_OAM_AFFINE_DOUBLE << 8;
-    gOamObjects[matrixIdx].attr3 = sub_8006364(0) * 0x10000 / arg2;
-    gOamObjects[matrixIdx+1].attr3 = sub_80063E4(0) * 0x10000  / arg2;
-    gOamObjects[matrixIdx+2].attr3 = -(sub_80063E4(0) * 0x10000 / arg2);
-    gOamObjects[matrixIdx+3].attr3 = sub_8006364(0) * 0x10000 / arg2;
+    gOamObjects[matrixIdx].attr3 = HighResolutionCosine(0) * 0x10000 / arg2;
+    gOamObjects[matrixIdx+1].attr3 = HighResolutionSine(0) * 0x10000  / arg2;
+    gOamObjects[matrixIdx+2].attr3 = -(HighResolutionSine(0) * 0x10000 / arg2);
+    gOamObjects[matrixIdx+3].attr3 = HighResolutionCosine(0) * 0x10000 / arg2;
 }
 
 struct SpotSelectData
@@ -540,7 +540,7 @@ struct SpotSelectData
     /* +0x2B */ u8 bottom;
 };
 
-extern const struct SpotSelectData gSpotSelectData[];
+const struct SpotSelectData gSpotSelectData[] = {};
 
 bool32 Command3F(struct ScriptContext *_unused)
 {
@@ -566,20 +566,20 @@ bool32 Command3F(struct ScriptContext *_unused)
             gIORegisters.lcd_bldcnt = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BG3;
         }
         if((scriptCtx->unk12 & 0xF0) == 0x00) {
-            sub_801B47C(88, 4, 0x10);
+            RotateObjectUsingMatrixByUnits(88, 4, 0x10);
             gOamObjects[88].attr0 |= ST_OAM_OBJ_BLEND << 10;
             gIORegisters.lcd_bldalpha = BLDALPHA_BLEND((scriptCtx->unk12 & 0xF), 0x10 - (scriptCtx->unk12 & 0xF));
         }
         if((scriptCtx->unk12 & 0xF0) == 0x10) {
             // applying this on a normal sprite just makes it a double size affine sprite ????
             gOamObjects[87].attr0 |= ST_OAM_AFFINE_ERASE << 8;
-            sub_801B47C(88, 4, 0x10 - (scriptCtx->unk12 & 0xF));
+            RotateObjectUsingMatrixByUnits(88, 4, 0x10 - (scriptCtx->unk12 & 0xF));
         }
         if((scriptCtx->unk12 & 0xF0) == 0x20) {
             gOamObjects[88].attr2 &= 0xFB00;
             gOamObjects[88].attr2 |= 0x400;
             gOamObjects[87].attr0 &= ~(ST_OAM_AFFINE_ERASE << 8);
-            sub_801B47C(88, 4, 0x10 - (scriptCtx->unk12 & 0xF));
+            RotateObjectUsingMatrixByUnits(88, 4, 0x10 - (scriptCtx->unk12 & 0xF));
             gIORegisters.lcd_bldalpha = BLDALPHA_BLEND(12, 4);
         }
         if((scriptCtx->unk12 & 0xF0) == 0x30) {
@@ -605,7 +605,7 @@ bool32 Command3F(struct ScriptContext *_unused)
             else
                 ChangeScriptSection(spotselect->defaultSection);
             scriptCtx->flags &= ~(SCRIPT_SPOTSELECT_INPUT | SCRIPT_LOOP);
-            sub_8017154(0);
+            ControlDahliaCharacterButterflyAnimation(DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_00_RESTORE_TESTIMONY_ELEMENTS);
             return 0;
         }
         return 1;
@@ -947,7 +947,7 @@ bool32 Command52(struct ScriptContext *_unused)
     gMain.psycheLockStopPresentButtonsActive |= *scriptCtx->scriptPtr;
     SetPsycheLockStopPresentButtonsState(1);
     gScriptContext.scriptPtr++;
-    sub_8017154(4);
+    ControlDahliaCharacterButterflyAnimation(DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_04);
     return 0;
 }
 
@@ -1031,8 +1031,8 @@ bool32 Command5D(struct ScriptContext *_unused) {
     }
     scriptCtx->scriptPtr++;
     if(scriptCtx->unk22 & 0xF) {
-        sub_8017BA8();
-        sub_8017BC0();
+        ClearCurrentTextboxLines();
+        CalculateTextboxCenteredFirstColumnForCurrentLine();
     }
     return 0;
 }
@@ -1130,7 +1130,7 @@ bool32 Command67(struct ScriptContext *_unused)
 bool32 Command68(struct ScriptContext *_unused)
 {
     gAnimation[1].flags |= 0x400;
-    sub_8016FEC(4);
+    ControlDahliaCharacterShawlAnimation(DAHLIA_SHAWL_ANIM_0x400_AND_UPLOAD_PAL);
     return 0;
 }
 
@@ -1144,22 +1144,22 @@ bool32 Command69(struct ScriptContext *_unused)
     sp00[2] = *scriptCtx->scriptPtr >> 8;
     sp00[3] = *scriptCtx->scriptPtr & 0xFF;
     if(sp00[2] >> 3) {
-        scriptCtx->unk2E = ((sp00[2] & 0xF0) >> 1) | (scriptCtx->unk2E & 0xF);
+        scriptCtx->openingFlags = ((sp00[2] & 0xF0) >> 1) | (scriptCtx->openingFlags & 0xF);
         scriptCtx->scriptPtr++;
         return 0;
     }
-    scriptCtx->unk2C = sp00[0];
-    scriptCtx->unk2D = sp00[1];
-    scriptCtx->unk2E &= 0xF0;
-    scriptCtx->unk2E |= sp00[2];
-    scriptCtx->unk2F = sp00[3];
-    if((scriptCtx->unk2E & 0xF) == 1) {
+    scriptCtx->openingToPlay = sp00[0];
+    scriptCtx->openingState = sp00[1];
+    scriptCtx->openingFlags &= 0xF0;
+    scriptCtx->openingFlags |= sp00[2];
+    scriptCtx->openingParameter = sp00[3];
+    if((scriptCtx->openingFlags & 0xF) == 1) {
         scriptCtx->scriptPtr--;
         scriptCtx->scriptPtr--;
         op_demo_play_iOS();
         return 1;
     }
-    if((scriptCtx->unk2E & 0xF) == 2) {
+    if((scriptCtx->openingFlags & 0xF) == 2) {
         op_demo_play_iOS();
     }
     scriptCtx->scriptPtr++;
@@ -1169,7 +1169,7 @@ bool32 Command69(struct ScriptContext *_unused)
 bool32 Command6A(struct ScriptContext *_unused)
 {
     struct ScriptContext *scriptCtx = &gScriptContext;
-    sub_8017AB4(*scriptCtx->scriptPtr);
+    PerformScriptSwitch(*scriptCtx->scriptPtr);
     return 0;
 }
 
@@ -1237,8 +1237,8 @@ bool32 Command6F(struct ScriptContext *_unused)
     return 0;
 }
 
-extern u32 sub_801C4E4(void);
-extern u32 sub_801C66C(void);
+extern u32 InitializeDirectionMinigame(void);
+extern u32 DirectionMinigameMain(void);
 
 bool32 Command73(struct ScriptContext *_unused)
 {
@@ -1246,41 +1246,42 @@ bool32 Command73(struct ScriptContext *_unused)
     struct ScriptContext *scriptCtx = &gScriptContext;
     switch(*scriptCtx->scriptPtr) {
         case 0:
-            return sub_801C4E4();
+            return InitializeDirectionMinigame();
         case 1:
-            return sub_801C66C();
+            return DirectionMinigameMain();
         case 2:
             scriptCtx->scriptPtr++;
-            gUnknown_030070B0.unk20 = 0;
+            direction_minigame_state.game_length = 0;
             for(i = 0; i < 0x10; i++) {
-                gUnknown_030070B0.unk00[i] = 0;
+                direction_minigame_state.directions[i] = 0;
             }
             break;
     }
     return 0;
 }
 
-extern u8 gUnknown_0802872E[];
-extern u16 gUnknown_0802871C[];
-
-u32 sub_801C4E4(void) {
+u32 InitializeDirectionMinigame(void) {
     u8 i;
     struct ScriptContext *scriptCtx = &gScriptContext;
     if((scriptCtx->unk12 & 0xFF) == 0) {
-        for(i = 0; i < gUnknown_0802872E[gUnknown_030070B0.unk20]; i++) {
-            if(gUnknown_030070B0.unk00[i] == 0) {
+        for(i = 0; i < gUnusedDirectionMinigameLengths[direction_minigame_state.game_length]; i++) { // what
+            if(direction_minigame_state.directions[i] == 0) {
                 switch(Random() & 0x3) {
                     case 0:
-                        gUnknown_030070B0.unk00[i] = 0x1CF;
+                        // Up
+                        direction_minigame_state.directions[i] = 0x1CF;
                         break;
                     case 1:
-                        gUnknown_030070B0.unk00[i] = 0x110A;
+                        // Down
+                        direction_minigame_state.directions[i] = 0x110A;
                         break;
+                        // Left
                     case 2:
-                        gUnknown_030070B0.unk00[i] = 0x2255;
+                        direction_minigame_state.directions[i] = 0x2255;
                         break;
+                        // Right
                     case 3:
-                        gUnknown_030070B0.unk00[i] = 0x3245;
+                        direction_minigame_state.directions[i] = 0x3245;
                         break;
                 }
             }
@@ -1288,23 +1289,23 @@ u32 sub_801C4E4(void) {
         scriptCtx->unk12++;
         return 1;
     }
-    if(gUnknown_030070B0.unk00[(scriptCtx->unk12 & 0xF0) >> 4]) {
+    if(direction_minigame_state.directions[(scriptCtx->unk12 & 0xF0) >> 4]) {
         if((scriptCtx->unk12 & 0xF) == 0x8) {
             u32 x;
             u32 c;
             u32 oldColor;
             i = (scriptCtx->unk12 & 0xF0) >> 4;
             oldColor = scriptCtx->textColor;
-            scriptCtx->textColor = (gUnknown_030070B0.unk00[i] >> 0xC);
+            scriptCtx->textColor = (direction_minigame_state.directions[i] >> 0xC);
             if(i < 6) {
-                c = gUnknown_030070B0.unk00[i] & 0xFFF;
+                c = direction_minigame_state.directions[i] & 0xFFF;
                 PutCharInTextbox(c, i * 2 + 2, 0);
                 scriptCtx->textColor = 0;
                 if(i != 0) {
                     PutCharInTextbox(0xF5, i * 2 + 1, 0);
                 }
             } else {
-                c = gUnknown_030070B0.unk00[i] & 0xFFF;
+                c = direction_minigame_state.directions[i] & 0xFFF;
                 PutCharInTextbox(c, (i - 6) * 2 + 2, 1);
                 scriptCtx->textColor = 0;
                 if(i != 6) {
@@ -1316,7 +1317,7 @@ u32 sub_801C4E4(void) {
             PlaySE(SE004_TEXT_BLIP_FEMALE);
         }
     } else {
-        gUnknown_030070B0.unk20 = 0;
+        direction_minigame_state.game_length = 0;
         scriptCtx->scriptPtr++;
         gMain.unk258 = 0;
         gMain.hpBarValue = 0x50;
@@ -1327,13 +1328,13 @@ u32 sub_801C4E4(void) {
     return 1;
 }
 
-u32 sub_801C66C(void) {
+u32 DirectionMinigameMain(void) {
     u8 i;
     u32 oldColor;
     struct ScriptContext *scriptCtx = &gScriptContext;
     if((scriptCtx->unk12 & 0xF0) == 0) {
         if(gMain.unk258 != 99) {
-            sub_8019AAC();
+            PlayDirectionMinigameStartAnimation();
             return 1;
         }
         scriptCtx->unk12++;
@@ -1344,18 +1345,18 @@ u32 sub_801C66C(void) {
         }
         if(gMain.hpBarValue < 2) {
             SetOrQueueHPBarState(2);
-            if(gUnknown_030070B0.unk00[0xB] == 0) {
+            if(direction_minigame_state.directions[0xB] == 0) {
                 return 0;
             }
             return 0;
         }
-        if(gUnknown_030070B0.unk20 == 0) {
+        if(direction_minigame_state.game_length == 0) {
             gTextBoxCharacters[0].state &= 0x3FFF;
         }
         SetAnimationFrameOffset(&gAnimation[1], gMain.idleAnimationOffset);
-        if(gUnknown_030070B0.unk00[gUnknown_030070B0.unk20] & 0xFFF) {
+        if(direction_minigame_state.directions[direction_minigame_state.game_length] & 0xFFF) {
             SetOrQueueHPBarState(2);
-            if (gUnknown_030070B0.unk00[0xB] == 0) {
+            if (direction_minigame_state.directions[0xB] == 0) {
                 ChangeScriptSection(gUnknown_0802871C[0]);
                 return 0;
             }
@@ -1363,34 +1364,34 @@ u32 sub_801C66C(void) {
         }
         
         oldColor = gScriptContext.textColor;
-        scriptCtx->textColor = gUnknown_030070B0.unk00[gUnknown_030070B0.unk20] >> 0xC;
-        if (gUnknown_030070B0.unk20 < 6) {
-            PutCharInTextbox(gUnknown_030070B0.unk00[gUnknown_030070B0.unk20] & 0xFFF, (gUnknown_030070B0.unk20 * 2) + 2, 0);
+        scriptCtx->textColor = direction_minigame_state.directions[direction_minigame_state.game_length] >> 0xC;
+        if (direction_minigame_state.game_length < 6) {
+            PutCharInTextbox(direction_minigame_state.directions[direction_minigame_state.game_length] & 0xFFF, (direction_minigame_state.game_length * 2) + 2, 0);
             scriptCtx->textColor = 0;
-            if (gUnknown_030070B0.unk20 != 0) {
-                PutCharInTextbox(0xF5, (gUnknown_030070B0.unk20 * 2) + 1, 0);
+            if (direction_minigame_state.game_length != 0) {
+                PutCharInTextbox(0xF5, (direction_minigame_state.game_length * 2) + 1, 0);
             }
         } else {
-            PutCharInTextbox(gUnknown_030070B0.unk00[gUnknown_030070B0.unk20] & 0xFFF, (gUnknown_030070B0.unk20 - 6) * 2 + 2, 1);
+            PutCharInTextbox(direction_minigame_state.directions[direction_minigame_state.game_length] & 0xFFF, (direction_minigame_state.game_length - 6) * 2 + 2, 1);
             scriptCtx->textColor = 0;
-            if (gUnknown_030070B0.unk20 != 6) {
-                PutCharInTextbox(0xF5, ((gUnknown_030070B0.unk20 - 6) * 2) + 1, 1);
+            if (direction_minigame_state.game_length != 6) {
+                PutCharInTextbox(0xF5, ((direction_minigame_state.game_length - 6) * 2) + 1, 1);
             }
         }
         scriptCtx->textColor = oldColor;
         for(i = 0; i < 8; i++) {
-            if(gUnknown_0802872E[i] != 0xFF 
-            && (gUnknown_030070B0.unk00[gUnknown_0802872E[i]] & 0xFFF) == 0
-            && (gUnknown_0802872E[i] - 1) == gUnknown_030070B0.unk20)
+            if(gUnusedDirectionMinigameLengths[i] != 0xFF 
+            && (direction_minigame_state.directions[gUnusedDirectionMinigameLengths[i]] & 0xFFF) == 0
+            && (gUnusedDirectionMinigameLengths[i] - 1) == direction_minigame_state.game_length)
             {
-                gUnknown_030070B0.unk20 = i + 1;
+                direction_minigame_state.game_length = i + 1;
                 scriptCtx->unk12 += 0x10;
                 gMain.unk258 = 0;
                 PlaySE(0x48);
                 return 1;
             }
         }
-        gUnknown_030070B0.unk20++;
+        direction_minigame_state.game_length++;
         PlaySE(0x44);
         return 1;
     }
@@ -1400,12 +1401,12 @@ u32 sub_801C66C(void) {
     }
     SetOrQueueHPBarState(2);
     if(gMain.unk258 != 99) {
-        sub_8019BEC();
+        PlayDirectionMinigameEndAnimation();
         return 1;
     }
     for(i = 0; i < 0x20; i++) {
         gTextBoxCharacters[i].state &= 0x3FFF;
     }
-    ChangeScriptSection(gUnknown_0802871C[gUnknown_030070B0.unk20]);
+    ChangeScriptSection(gUnknown_0802871C[direction_minigame_state.game_length]);
     return 0;
 }
