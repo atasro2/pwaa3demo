@@ -3,7 +3,6 @@
 #include "background.h"
 #include "sound.h"
 #include "constants/process.h"
-#include "constants/oam_allocations.h"
 
 const u8 gMapTrialGameOverDoors[152] = {
     0x01, 0x02, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03,

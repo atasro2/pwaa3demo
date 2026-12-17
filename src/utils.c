@@ -1,9 +1,6 @@
 #include "global.h"
 #include "main.h"
 #include "utils.h"
-#include "animation.h"
-#include "sound.h"
-#include "background.h"
 
 const u8 gUnknown_080253F8[8] = {
     0x00, 0x02, 0x03, 0x04, 0xfe, 0x05, 0x06, 0xff

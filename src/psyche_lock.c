@@ -7,10 +7,6 @@
 #include "sound.h"
 #include "script.h"
 #include "graphics.h"
-#include "court.h"
-#include "case_data.h"
-#include "constants/animation.h"
-#include "constants/script.h"
 
 u16 gPsycheLockChainPalettes[2][16] = {
     {

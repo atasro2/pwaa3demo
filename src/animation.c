@@ -1,6 +1,5 @@
 #include "global.h"
 #include "animation.h"
-#include "court.h"
 #include "ewram.h"
 #include "sound.h"
 #include "utils.h"
@@ -8,7 +7,6 @@
 #include "background.h"
 #include "graphics.h"
 #include "debug.h"
-#include "constants/animation.h"
 #include "constants/process.h"
 
 // #include "data/animation.h"

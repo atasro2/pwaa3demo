@@ -4,11 +4,6 @@
 #include "background.h"
 #include "main.h"
 #include "graphics.h"
-#include "ewram.h"
-#include "save.h"
-#include "sound.h"
-#include "constants/process.h"
-#include "constants/oam_allocations.h"
 
 extern char gUnknown_080281F0[];
 extern char gUnknown_08028208[];

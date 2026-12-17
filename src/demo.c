@@ -10,7 +10,6 @@
 #include "background.h"
 #include "constants/songs.h"
 #include "constants/process.h"
-#include "constants/oam_allocations.h"
 
 void CheckBGChange_iOS(u16 arg0, u32 arg1) {
     

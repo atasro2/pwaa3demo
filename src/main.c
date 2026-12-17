@@ -3,7 +3,6 @@
 #include "animation.h"
 #include "sound.h"
 #include "m4a.h"
-#include "ewram.h"
 #include "utils.h"
 #include "script.h"
 #include "background.h"
@@ -14,8 +13,6 @@
 #include "declarations.h"
 #include "graphics.h"
 #include "hp_bar.h"
-#include "constants/animation.h"
-#include "constants/oam_allocations.h"
 #include "constants/process.h"
 
 void UpdateSpecialEffects(void);
@@ -75,7 +72,7 @@ void unused_sub_80001F0(void) {
 
 void CheckClearSaveComboAndSwitchProcess(void)
 {
-    if ((gMain.process[GAME_PROCESS] == CAPCOM_LOGO_PROCESS))
+    if (gMain.process[GAME_PROCESS] == CAPCOM_LOGO_PROCESS)
     {
         u16 keys = KEY_NEW();
         if(R_BUTTON & keys && B_BUTTON & keys)

@@ -3,7 +3,6 @@
 #include "animation.h"
 #include "main.h"
 #include "graphics.h"
-#include "ewram.h"
 #include "save.h"
 #include "sound.h"
 #include "hp_bar.h"
