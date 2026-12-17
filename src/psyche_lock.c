@@ -950,7 +950,7 @@ void PsycheLockClearAllLocks(void) {
 }
 
 // ! DEBUG related code?
-void sub_8015C48(void) {
+void DebugPsycheLockMain(void) {
     if(gScriptContext.unk46[0] == 0) {
         gScriptContext.unk46[0] = 1;
         gScriptContext.unk46[1] = 1;
@@ -1058,7 +1058,7 @@ void RotateWitnessTestimonyAnimationInSlotByMatrixUnits(u8 arg0, u8 matrixNum, u
     gOamObjects[arg0].attr1 += x & 0x1FF;
 }
 
-void unused_sub_8015F60(void) {
+void DebugPsycheLockClearOamSlots(void) {
     u16 i;
     for(i = 0; i < 0x12; i++)
         gOamObjects[0x60 + i].attr0 = SPRITE_ATTR0_CLEAR;
@@ -1080,7 +1080,7 @@ void unused_sub_8015F84(u16 arg1, u16 arg2) {
     }
 }
 
-u32 unused_sub_8016008(void) {
-    sub_8015C48();
+u32 DebugSubMenuPsycheLockMain(void) {
+    DebugPsycheLockMain();
     return 0;
 }

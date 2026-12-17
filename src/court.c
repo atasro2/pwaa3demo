@@ -155,7 +155,7 @@ void CourtMain(struct Main * main) {
     }
 }
 
-void sub_800A7AC(void)
+void ClearButtonPromptOamAttrs(void)
 {
     struct OamAttrs * oam = &gOamObjects[OAM_IDX_BUTTON_PROMPTS];
     oam->attr0 = SPRITE_ATTR0_CLEAR;
@@ -440,7 +440,7 @@ void QuestioningMain(struct Main * main)
                 if(PlayerEnteredCourtRecordProcess()) {
                     gMain.hpBarDamageAmount = 0x10;
                     SetOrQueueHPBarState(6);
-                    sub_800A7AC();
+                    ClearButtonPromptOamAttrs();
                     SET_PROCESS(COURT_RECORD_PROCESS, RECORD_INIT, 0, 1);
                     return;
                 }

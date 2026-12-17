@@ -996,7 +996,7 @@ void PlayCase1Or2RandomSectionAndLoopBack(void)
     gScriptContext.nextSection = tempSection;
 }
 
-bool8 sub_800EC48(void)
+bool8 EnterEvidenceDetailView(void)
 {
     struct AnimationListEntry * anim;
     struct Joypad * joypad = &gJoypad;
@@ -1307,9 +1307,9 @@ void CourtRecordMain(struct Main * main, struct CourtRecord * courtRecord)
         UpdateRecordSprites(&gCourtRecord);
         return;
     }
-    if (sub_800EC48() == 0
+    if (EnterEvidenceDetailView() == 0
      && ((courtRecord->displayItemCount <= 1) || ((CourtRecordSwitchToNextItem() == 0) && (CourtRecordSwitchToPrevItem() == 0)))) {
-        if (gJoypad.pressedKeys & 0x100) {
+        if (gJoypad.pressedKeys & R_BUTTON) {
             PlaySE(0x34);
             SlideInBG2Window(3, 0xC);
             courtRecord->nextState = RECORD_CHANGE_RECORD;

@@ -65,7 +65,7 @@ void ClearHPBarOAM(void);
 extern struct TextBoxCharacter gUnknown_03007180[0x40]; 
 
 u16 ColorFadeGrayscale(u16 color, u16 intensity, u16 mode);
-void sub_8006EAC(struct Main*);
+void AnimateGameOverDoors(struct Main*);
 void sub_8012700(u16, u16, s32, s32, s32);
 
 #endif//GUARD_DECLARATIONS_H

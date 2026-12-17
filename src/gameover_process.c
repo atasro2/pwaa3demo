@@ -125,7 +125,7 @@ void GameOverScreenProcess(struct Main *main)
     }
 }
 
-void sub_8006EAC(struct Main* main) {
+void AnimateGameOverDoors(struct Main* main) {
     struct IORegisters *ioRegsp = &gIORegisters;
     u32 i, j;
     u32 temp;

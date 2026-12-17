@@ -11,7 +11,7 @@
 #include "constants/process.h"
 #include "constants/oam_allocations.h"
 
-void sub_8019AAC(void) {
+void PlayDirectionMinigameStartAnimation(void) {
     struct Main * main = &gMain;
     struct AnimationListEntry * anim;
     switch(main->unk258) {
@@ -61,7 +61,7 @@ void sub_8019AAC(void) {
     }
 }
 
-void sub_8019BEC(void) {
+void PlayDirectionMinigameEndAnimation(void) {
     struct Main * main = &gMain;
     struct AnimationListEntry * anim;
     switch(main->unk258) {
@@ -120,7 +120,7 @@ void sub_8019BEC(void) {
     }
 }
 
-void sub_8019E98(u16 color) {
+void CopyTextboxCharactersToVramWithColor(u16 color) {
     u8 glyphBuf[0x80];
     uintptr_t glyphGfx;
     u32 color2;
@@ -354,7 +354,7 @@ bool32 Command01(struct ScriptContext * scriptCtx)
     return 0;
 }
 
-void unused_sub_801A148(u32 arg0) { // ! Unused
+void DebugAddEvidenceToCourtRecord(u32 arg0) { // ! Unused
     u32 evidenceId = arg0 & 0x3FFF;
     u32 isProfile = arg0 & 0x8000;
     s32 evidenceSlot = FindEvidenceInCourtRecord(isProfile, evidenceId);
@@ -399,7 +399,7 @@ bool32 Command02(struct ScriptContext * unused_scriptCtx) {
     if(scriptCtx->unk12 & SCRIPT_x8000) {
         if(gJoypad.pressedKeys & A_BUTTON) {
             DmaCopy16(3, gSaveDataBuffer.textBoxCharacters, gTextBoxCharacters, sizeof(gTextBoxCharacters));
-            sub_8019E98(0);
+            CopyTextboxCharactersToVramWithColor(0);
             scriptCtx->unk12 &= ~SCRIPT_x8000;
         }
         return 1;

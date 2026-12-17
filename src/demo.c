@@ -1251,7 +1251,7 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
         op_proc_exit_iOS(arg0);
         break;
     case 47:
-        sub_8006EAC(&gMain);
+        AnimateGameOverDoors(&gMain);
         if (arg0->unk46[0] != 99) {
             return;
         }

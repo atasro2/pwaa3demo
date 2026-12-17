@@ -66,7 +66,7 @@ void LoadHPBarGraphics(void)
     DmaCopy16(3, gPalHPBarProgress, OBJ_PLTT+0x100, 0x20);
 }
 
-void sub_80160E0(int xPos, int yPos)
+void CalculateHPBarOAMAttributes(int xPos, int yPos)
 {
     u8 i;
     struct OamAttrs * next;
@@ -342,7 +342,7 @@ void AnimateHPBar(void)
         LoadHPBarPaletteIntoSlotOnIntervalByInterval(gPalHPBarLoseLifePalettes, 9);
         SetHPBarOAMAndMatrices(gMain.hpBarX - 8, gMain.hpBarY - 8, gMain.hpBarValue, tileStart, oamidx, 0, 8, 20);
     }
-    sub_80160E0(gMain.hpBarX + xOffset, gMain.hpBarY + yOffset);
+    CalculateHPBarOAMAttributes(gMain.hpBarX + xOffset, gMain.hpBarY + yOffset);
 }
 
 void ReturnToQueuedOrZeroHPBarState(void)
@@ -367,7 +367,7 @@ void ReturnToQueuedOrZeroHPBarState(void)
 }
 
 
-void sub_801688C(void)
+void SwitchToGameGameOverSectionOnEmptyHPBar(void)
 {
     if (gMain.hpBarValue <= 0)
     {
@@ -379,7 +379,7 @@ void sub_801688C(void)
     }
 }
 
-void sub_80168CC(void) {
+void AnimateHPBarMoveInFromRight(void) {
     switch(gMain.hpBarSubState)
     {
         case 0:
@@ -407,7 +407,7 @@ void sub_80168CC(void) {
     }
 }
 
-void sub_8016934(void) {
+void AnimateHPBarMoveOutToRight(void) {
     switch(gMain.hpBarSubState)
     {
         case 0:
@@ -510,7 +510,7 @@ void AnimateHPBarDamage(void)
             }
     }
 }
-void sub_8016B6C(void) {
+void HideHPBarAndAdvanceSubstateOnSubstate0(void) {
     if(gMain.hpBarSubState == 0)
     {
         gMain.hpBarSubState = 1;
@@ -518,7 +518,7 @@ void sub_8016B6C(void) {
     }
 }
 
-void AnimateHPBarMoveIn(void)
+void AnimateHPBarMoveTo80_0(void)
 {
     switch (gMain.hpBarSubState) {
     case 0:
@@ -543,7 +543,7 @@ void AnimateHPBarMoveIn(void)
     }
 }
 
-void AnimateHPBarMoveOutVertical(void)
+void AnimateHPBarMoveToX_4(void)
 {
     switch (gMain.hpBarSubState) {
     case 0:
@@ -561,7 +561,7 @@ void AnimateHPBarMoveOutVertical(void)
     }
 }
 
-void AnimateHPBarMoveIn2(void)
+void AnimateHPBarMoveTo156_20(void)
 {
     struct OamAttrs * oam;
     switch (gMain.hpBarSubState) {
@@ -598,29 +598,29 @@ void ProcessHPBar(void)
 {
     switch (gMain.hpBarState) {
     case 0:
-        sub_801688C();
+        SwitchToGameGameOverSectionOnEmptyHPBar();
         break;
     case 1:
-        sub_80168CC();
+        AnimateHPBarMoveInFromRight();
         break;
     case 2:
     case 3:
-        sub_8016934();
+        AnimateHPBarMoveOutToRight();
         break;
     case 4:
         AnimateHPBarDamage();
         break;
     case 5:
-        sub_8016B6C();
+        HideHPBarAndAdvanceSubstateOnSubstate0();
         break;
     case 6:
-        AnimateHPBarMoveIn();
+        AnimateHPBarMoveTo80_0();
         break;
     case 7:
-        AnimateHPBarMoveOutVertical();
+        AnimateHPBarMoveToX_4();
         break;
     case 8:
-        AnimateHPBarMoveIn2();
+        AnimateHPBarMoveTo156_20();
         break;
     }
     CheckAndDrawHPBar();

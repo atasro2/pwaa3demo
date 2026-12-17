@@ -504,7 +504,7 @@ void ControlDahliaCharacterButterflyAnimation(u8 action) { // dahlia butterflies
     }
 }
 
-void sub_80174F8(u8 * dest, u32 charCode, u16 color, struct OamAttrs * oam, u16 x, u16 y) {
+void DrawCharacterWithColorToPosition(u8 * dest, u32 charCode, u16 color, struct OamAttrs * oam, u16 x, u16 y) {
     uintptr_t glyphGfx;
     u8 glyphBuf[0x80];
     u32 i;
@@ -541,7 +541,7 @@ void sub_80174F8(u8 * dest, u32 charCode, u16 color, struct OamAttrs * oam, u16 
     }
 }
 
-void sub_80175D8(u8 * dest, u32 charCode, u16 color, struct OamAttrs * oam, u16 x, u16 y) {
+void DrawCharacterWithColorToPositionEx(u8 * dest, u32 charCode, u16 color, struct OamAttrs * oam, u16 x, u16 y) {
     u8 glyphBuf[0x80];
     u32 * pixel;
     uintptr_t temp;
@@ -739,7 +739,7 @@ void sub_80175D8(u8 * dest, u32 charCode, u16 color, struct OamAttrs * oam, u16 
     }
 }
 
-u32 unused_sub_8017980(u32 section, u8 * dest, u32 x, u32 y, u32 color, struct OamAttrs * oamStart, u16 * metadata) {
+u32 DebugRenderStdScriptSectionUntilHalt(u32 section, u8 * dest, u32 x, u32 y, u32 color, struct OamAttrs * oamStart, u16 * metadata) {
     u8 charCount;
     u16 metadataCount;
     u32 textSpeed;
@@ -755,7 +755,7 @@ u32 unused_sub_8017980(u32 section, u8 * dest, u32 x, u32 y, u32 color, struct O
     scriptPtr = (void*)std_scripts + ((u32*)std_scripts)[1+section];
     for(;*scriptPtr != 0x45; scriptPtr++) {
         if(*scriptPtr > 0x80) {
-            sub_80175D8(dest + charCount * 0x80, *scriptPtr - 0x80, color, oam, x, y);
+            DrawCharacterWithColorToPositionEx(dest + charCount * 0x80, *scriptPtr - 0x80, color, oam, x, y);
             x += 14;
             charCount++;
             metadata[metadataCount++] = textSpeed;
@@ -781,7 +781,7 @@ u32 unused_sub_8017980(u32 section, u8 * dest, u32 x, u32 y, u32 color, struct O
             metadata[metadataCount++] = *scriptPtr + 0x4000;
         }
     }
-    sub_80174F8(dest + charCount * 0x80, 0xFF, color, oam, x, y);
+    DrawCharacterWithColorToPosition(dest + charCount * 0x80, 0xFF, color, oam, x, y);
     metadata[metadataCount++] = 0xFFFF;
     return metadataCount;
 }
@@ -992,7 +992,7 @@ void DrawMapMarkers(void) {
     }
 }
 
-void sub_8017EF4(u32 arg0) { // unity SetScript
+void PrepareScriptContextForCommand(u32 arg0) { // unity SetScript
     if(gScriptContext.unkA == arg0)
         return;
     if(arg0 != 12) // clear if command isnt "wait"
@@ -1161,7 +1161,7 @@ void AdvanceScriptContext(void) {
         if(scriptCtx->currentToken < 0x80)
         {
             u32 retval;
-            sub_8017EF4(scriptCtx->currentToken);
+            PrepareScriptContextForCommand(scriptCtx->currentToken);
             retval = gScriptCmdFuncs[scriptCtx->unkA](NULL);
             if(retval == 0)
                 continue;
@@ -1299,7 +1299,7 @@ void MarkSectionAsRead(struct Main * main, s32 section)
     main->sectionReadFlags[word] |= 1 << bit;
 }
 
-void sub_8018638(u32 section) // init new section??
+void PrepareContextForNewSection(u32 section) // init new section??
 {
     struct ScriptContext * scriptCtx = &gScriptContext;
     u32 i;
@@ -1336,7 +1336,7 @@ void sub_8018638(u32 section) // init new section??
     }
 }
 
-void sub_801873C(u32 idx) // goto jump section
+void ChangeScriptSectionByJumptable(u32 idx) // goto jump section
 {
     struct ScriptContext * scriptCtx = &gScriptContext;
     u32 offset;
@@ -1346,7 +1346,7 @@ void sub_801873C(u32 idx) // goto jump section
     ptr = (u16 *)(heapPtr + idx + 1);
     offset = ptr[0] / 2;
     idx = ptr[1];
-    sub_8018638(idx + 0x80);
+    PrepareContextForNewSection(idx + 0x80);
     scriptCtx->scriptSectionPtr = eScriptHeap + ((u32 *)eScriptHeap)[idx + 1];
     scriptCtx->scriptPtr = scriptCtx->scriptSectionPtr + offset;
 }
@@ -1372,7 +1372,7 @@ void ChangeScriptSection(u32 section) {
             }
         }
     }
-    sub_8018638(section);
+    PrepareContextForNewSection(section);
 
     if (scriptCtx->currentSection >= 0x80)
     {

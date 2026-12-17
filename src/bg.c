@@ -806,7 +806,7 @@ u32 GetBackgroundControlBits(u16 arg0)
 }
 
 // unused
-void unused_sub_80022A0()
+void ForceUpdateTextboxTiles()
 {
     u32 i;
     u16 *dest = gBG1MapBuffer;
@@ -1208,7 +1208,7 @@ void bg256_up_scroll(struct Main * main, u32 arg0)
     main->Bg256_scroll_y %= 8;
 }
 
-void sub_8002E80(struct Main * main, u32 arg1) {
+void bg256_left_scroll_but_different(struct Main * main, u32 arg1) {
     u32 i, j;
     u32 tilesScrolledX;
     u32 bytesPerLine = arg1;
@@ -1276,7 +1276,7 @@ void sub_8002E80(struct Main * main, u32 arg1) {
     }
 }
 
-void sub_80030EC(struct Main * main, u32 arg1) {
+void bg256_right_scroll_but_different(struct Main * main, u32 arg1) {
     u32 i, j;
     u32 tilesScrolledX;
     u32 bytesPerLine = arg1;
@@ -1854,7 +1854,7 @@ void EnableDetentionCenterMask(bool16 enable)
     }
 }
 
-s32 sub_800407C(s32 bgId)
+s32 CalculateAndSepiaBustupWithSpeedlines(s32 bgId)
 {
     struct IORegisters * ioRegs = &gIORegisters;
     u16 buf[0x10];
@@ -1973,7 +1973,7 @@ void LoadCourtGraphicsForBackgroundId(s32 bgId)
     }
 }
 
-void unused_sub_8004318() {
+void UnusedCopySpeedlinesTilemap() {
     struct Main * main = &gMain;
     u16 * src;
     u16 * dst;
@@ -1989,7 +1989,7 @@ void unused_sub_8004318() {
     }
 }
 
-void sub_8004390(u8* tiles, u32 bgControlBits_a, u32 is4bpp) {
+void CopyBGDataToVramWithCustomFlagsAndBpp(u8* tiles, u32 bgControlBits_a, u32 is4bpp) {
     struct Main * main = &gMain;
     u16 * src;
     u16 * dst;
@@ -2226,7 +2226,7 @@ void CopyBGDataToVram(u32 bgId)
     if(scriptCtx->unk30[7] == 0xFFFF || gMain.process[GAME_PROCESS] != INVESTIGATION_PROCESS)
         LoadCourtGraphicsForBackgroundId(bgId);
 
-    if((main->unk3D & 4) && sub_800407C(bgId))
+    if((main->unk3D & 4) && CalculateAndSepiaBustupWithSpeedlines(bgId))
         return;
 
     if(bgId == 0xe && !(main->unk3D & 4))
@@ -2361,7 +2361,7 @@ void CopyBGDataToVram(u32 bgId)
         int a = 0x3F;
         int b = 0x3E;
         if((bgId > a) || (bgId < b)) {
-            sub_8004390(bgData, tempBgCtrl, is4bpp);
+            CopyBGDataToVramWithCustomFlagsAndBpp(bgData, tempBgCtrl, is4bpp);
         }
     }
     
@@ -2468,7 +2468,7 @@ void CopyBGDataToVramAndScrollBG(u32 bgId)
             unk0 |= 480;
         else
             unk0 |= 360;
-        sub_8002E80(main, unk0);
+        bg256_left_scroll_but_different(main, unk0);
     }
     else if(main->Bg256_scroll_x > 0)
     {
@@ -2479,7 +2479,7 @@ void CopyBGDataToVramAndScrollBG(u32 bgId)
             unk0 |= 480;
         else
             unk0 |= 360;
-        sub_80030EC(main, unk0);
+        bg256_right_scroll_but_different(main, unk0);
     }
     else if(main->Bg256_scroll_y > 0)
     {

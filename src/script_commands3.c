@@ -338,7 +338,7 @@ bool32 Command35(struct ScriptContext *scriptCtx)
     if (*scriptCtx->scriptPtr & 0x80)
     {
         scriptCtx->scriptPtr++;
-        sub_801873C(*scriptCtx->scriptPtr);
+        ChangeScriptSectionByJumptable(*scriptCtx->scriptPtr);
     }
     else
     {
@@ -351,7 +351,7 @@ bool32 Command35(struct ScriptContext *scriptCtx)
 
 bool32 Command36(struct ScriptContext *scriptCtx)
 {
-    sub_801873C(gScriptContext.scriptPtr[0]);
+    ChangeScriptSectionByJumptable(gScriptContext.scriptPtr[0]);
     return 0;
 }
 
@@ -1238,7 +1238,7 @@ bool32 Command6F(struct ScriptContext *_unused)
 }
 
 extern u32 InitializeDirectionMinigame(void);
-extern u32 sub_801C66C(void);
+extern u32 DirectionMinigameMain(void);
 
 bool32 Command73(struct ScriptContext *_unused)
 {
@@ -1248,7 +1248,7 @@ bool32 Command73(struct ScriptContext *_unused)
         case 0:
             return InitializeDirectionMinigame();
         case 1:
-            return sub_801C66C();
+            return DirectionMinigameMain();
         case 2:
             scriptCtx->scriptPtr++;
             direction_minigame_state.game_length = 0;
@@ -1328,13 +1328,13 @@ u32 InitializeDirectionMinigame(void) {
     return 1;
 }
 
-u32 sub_801C66C(void) {
+u32 DirectionMinigameMain(void) {
     u8 i;
     u32 oldColor;
     struct ScriptContext *scriptCtx = &gScriptContext;
     if((scriptCtx->unk12 & 0xF0) == 0) {
         if(gMain.unk258 != 99) {
-            sub_8019AAC();
+            PlayDirectionMinigameStartAnimation();
             return 1;
         }
         scriptCtx->unk12++;
@@ -1401,7 +1401,7 @@ u32 sub_801C66C(void) {
     }
     SetOrQueueHPBarState(2);
     if(gMain.unk258 != 99) {
-        sub_8019BEC();
+        PlayDirectionMinigameEndAnimation();
         return 1;
     }
     for(i = 0; i < 0x20; i++) {

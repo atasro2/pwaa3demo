@@ -256,7 +256,7 @@ void ControlDahliaCharacterButterflyAnimation(u8);
 void ClearCurrentTextboxLines(void);
 void CalculateTextboxCenteredFirstColumnForCurrentLine(void);
 
-void sub_801873C(u32);
+void ChangeScriptSectionByJumptable(u32);
 
 void MakeMapMarkerSprites(void);
 u32 GetMapMarkerIndexFromId(u32);
@@ -265,8 +265,8 @@ u8 * GetNextMapMarkerVramAddress(void);
 void PutTextboxNextMessageArrowInBG1(void);
 void op_demo_play_iOS(void); // needs a better name
 void PerformScriptSwitch(u32 arg0);
-void sub_8019AAC(void);
-void sub_8019BEC(void);
+void PlayDirectionMinigameStartAnimation(void);
+void PlayDirectionMinigameEndAnimation(void);
 
 /* begin commands */
 bool32 Command00(struct ScriptContext *);
