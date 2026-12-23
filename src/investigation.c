@@ -685,8 +685,6 @@ void InvestigationInspect(struct Main * main, struct InvestigationStruct * inves
     }
 }
 
-// extern const u8 * gUnknown_08026960[];
-
 void InvestigationMove(struct Main * main, struct InvestigationStruct * investigation) // tantei_move
 {
     struct OamAttrs * oam;

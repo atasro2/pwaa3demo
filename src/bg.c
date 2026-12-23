@@ -1854,7 +1854,7 @@ void EnableDetentionCenterMask(bool16 enable)
     }
 }
 
-s32 CalculateAndSepiaBustupWithSpeedlines(s32 bgId)
+s32 CopyBustupBGToVram(s32 bgId)
 {
     struct IORegisters * ioRegs = &gIORegisters;
     u16 buf[0x10];
@@ -2116,7 +2116,7 @@ void CopyBGDataToVramWithCustomFlagsAndBpp(u8* tiles, u32 bgControlBits_a, u32 i
     }
 }
 
-void CopyBGDataToVramWithTilemap(u32 bgId)
+void LoadBGPalIntoBuffer(u32 bgId)
 {
     struct Main * main = &gMain;
     struct ScriptContext * scriptCtx = &gScriptContext;
@@ -2163,7 +2163,7 @@ void CopyBGDataToVramWithTilemap(u32 bgId)
     }
 }
 
-void CopyBGDataToVramWithFlags(u32 bgId, u32 arg1) // Bg256_set_ex
+void CopyBGDataToVramEX(u32 bgId, u32 arg1) // Bg256_set_ex
 {
     s32 temp_r1;
     s32 temp_r2;
@@ -2226,7 +2226,7 @@ void CopyBGDataToVram(u32 bgId)
     if(scriptCtx->unk30[7] == 0xFFFF || gMain.process[GAME_PROCESS] != INVESTIGATION_PROCESS)
         LoadCourtGraphicsForBackgroundId(bgId);
 
-    if((main->unk3D & 4) && CalculateAndSepiaBustupWithSpeedlines(bgId))
+    if((main->unk3D & 4) && CopyBustupBGToVram(bgId))
         return;
 
     if(bgId == 0xe && !(main->unk3D & 4))

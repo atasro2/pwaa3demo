@@ -10,7 +10,7 @@
 #include "constants/process.h"
 #include "constants/oam_allocations.h"
 
-void DrawNewGameContinueButtonSelectedPointer(struct Main * main) {
+void UpdateNewGameContinueButtons(struct Main * main) {
     struct OamAttrs * oam;
     if(main->selectedButton == 0)
     {
@@ -77,7 +77,7 @@ void DrawNewGameContinueButtons(struct Main * main) {
         main->selectedButton = 1;
     main->unk260 |= 4;
     main->tilemapUpdateBits = 9;
-    DrawNewGameContinueButtonSelectedPointer(main);
+    UpdateNewGameContinueButtons(main);
 }
 
 void CapcomLogoProcess(struct Main *main)
@@ -190,7 +190,7 @@ void TitleScreenProcess(struct Main *main)
         }
         if(gInvestigation.pointerFrame > 6)
             gInvestigation.pointerFrame = 2;
-        DrawNewGameContinueButtonSelectedPointer(main);
+        UpdateNewGameContinueButtons(main);
         break;
     case 3:
         main->process[GAME_PROCESS_VAR2]++;

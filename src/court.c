@@ -45,7 +45,7 @@ void CourtProcess(struct Main * main)
     gCourtProcessStates[main->process[GAME_PROCESS_STATE]](main);
 }
 
-bool32 PlayerEnteredSaveGameProcess(void) {
+bool32 CheckSaveButton(void) {
     if((gScriptContext.unk1E & 0x2000) == 0 &&
     (gJoypad.pressedKeys & START_BUTTON) &&
     (!gMain.isBGScrolling || (gMain.unk3D & 2)))
@@ -56,7 +56,7 @@ bool32 PlayerEnteredSaveGameProcess(void) {
     return FALSE;
 }
 
-bool32 PlayerEnteredCourtRecordProcess(void) {
+bool32 CheckCourtRecordButton(void) {
     if(!(gJoypad.pressedKeys & R_BUTTON))
         return FALSE;
     if((gMain.gameStateFlags & 0x10))
@@ -150,8 +150,8 @@ void CourtMain(struct Main * main) {
         return;
     if(gScriptContext.flags & 1) 
     {
-        if(PlayerEnteredSaveGameProcess() == FALSE)
-            PlayerEnteredCourtRecordProcess();
+        if(CheckSaveButton() == FALSE)
+            CheckCourtRecordButton();
     }
 }
 
@@ -269,8 +269,8 @@ void TestimonyMain(struct Main * main)
         return;
     if(gScriptContext.flags & 1) 
     {
-        if(PlayerEnteredSaveGameProcess() != TRUE)
-            PlayerEnteredCourtRecordProcess();
+        if(CheckSaveButton() != TRUE)
+            CheckCourtRecordButton();
     }
     gTestimony.timer++;
     if(gTestimony.timer > 100)
@@ -433,11 +433,11 @@ void QuestioningMain(struct Main * main)
     }
     else if((gScriptContext.flags & SCRIPT_LOOP) || (gScriptContext.flags & 1))
     {
-        if(PlayerEnteredSaveGameProcess() == FALSE) {
+        if(CheckSaveButton() == FALSE) {
 
             if(gScriptContext.flags & SCRIPT_LOOP && (gTestimony.displayState == 0 && gTestimony.pressPromptY == 0))
             {
-                if(PlayerEnteredCourtRecordProcess()) {
+                if(CheckCourtRecordButton()) {
                     gMain.hpBarDamageAmount = 0x10;
                     SetOrQueueHPBarState(6);
                     ClearButtonPromptOamAttrs();
@@ -502,7 +502,7 @@ void QuestioningMain(struct Main * main)
                         return;
                     }
                 }
-            } else if(PlayerEnteredCourtRecordProcess()) {
+            } else if(CheckCourtRecordButton()) {
                 SET_PROCESS(COURT_RECORD_PROCESS, RECORD_INIT, 0, 0);
             }
         }

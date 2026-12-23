@@ -2450,7 +2450,7 @@ struct AnimationListEntry * FindAnimationFromAnimId(u32 animId)
             }
             animation--;
         }
-        DebugPrintString("OBJ PULL ERROR!", 0, 3);
+        DebugPrintStr("OBJ PULL ERROR!", 0, 3);
         return NULL;
     }
 }
@@ -2459,7 +2459,7 @@ void SetAnimationOriginCoords(struct AnimationListEntry *animation, u32 xOrigin,
 {
     if (animation == NULL)
     {
-        DebugPrintString("NOT FOUND OBJ WORK.", 0, 4);
+        DebugPrintStr("NOT FOUND OBJ WORK.", 0, 4);
         return;
     }
     animation->animationInfo.xOrigin = xOrigin;
@@ -2473,12 +2473,12 @@ void SetAnimationRotScaleParams(struct AnimationListEntry *animation, u32 rotsca
     oamIdx = rotscaleIdx << 2;
     if (animation == NULL)
     {
-        DebugPrintString("NOT FOUND OBJ WORK.", 0, 4);
+        DebugPrintStr("NOT FOUND OBJ WORK.", 0, 4);
         return;
     }
     if (rotscaleIdx > 0x1f)
     {
-        DebugPrintString("OBJ PARA NUM ERROR!", 0, 4);
+        DebugPrintStr("OBJ PARA NUM ERROR!", 0, 4);
         rotscaleIdx = 0x1f;
     }
     animation->flags = (animation->flags & ~ANIM_ENABLE_XFLIP) | ANIM_ENABLE_ROTATION;
@@ -2497,7 +2497,7 @@ void SetAnimationRotation(struct AnimationListEntry *animation, u32 rotscaleIdx,
 {
     if (animation == NULL)
     {
-        DebugPrintString("NOT FOUND OBJ WORK.", 0, 4);
+        DebugPrintStr("NOT FOUND OBJ WORK.", 0, 4);
         return;
     }
     animation->rotationAmount = rotation;
@@ -2508,7 +2508,7 @@ void DisableAnimationRotation(struct AnimationListEntry *animation)
 {
     if (animation == NULL)
     {
-        DebugPrintString("NOT FOUND OBJ WORK.", 0, 4);
+        DebugPrintStr("NOT FOUND OBJ WORK.", 0, 4);
         return;
     }
     animation->flags &= ~ANIM_ENABLE_ROTATION;
@@ -2521,12 +2521,12 @@ void SetAnimationScale(struct AnimationListEntry *animation, u32 rotscaleIdx, u3
     oamIdx = rotscaleIdx << 2;
     if (animation == NULL)
     {
-        DebugPrintString("NOT FOUND OBJ WORK.", 0, 4);
+        DebugPrintStr("NOT FOUND OBJ WORK.", 0, 4);
         return;
     }
     if (rotscaleIdx > 0x1f)
     {
-        DebugPrintString("OBJ PARA NUM ERROR!", 0, 4);
+        DebugPrintStr("OBJ PARA NUM ERROR!", 0, 4);
         rotscaleIdx = 0x1f;
     }
     animation->flags = (animation->flags & ~ANIM_ENABLE_XFLIP) | ANIM_ENABLE_ROTATION;
@@ -2544,7 +2544,7 @@ void DisableAnimationScale(struct AnimationListEntry *animation)
 {
     if (animation == NULL)
     {
-        DebugPrintString("NOT FOUND OBJ WORK.", 0, 4);
+        DebugPrintStr("NOT FOUND OBJ WORK.", 0, 4);
         return;
     }
     animation->flags &= ~ANIM_ENABLE_ROTATION;
@@ -2556,7 +2556,7 @@ void ChangeAnimationActivity(struct AnimationListEntry *animation, bool32 activa
 
     if (animation == NULL)
     {
-        DebugPrintString("NOT FOUND OBJ WORK.", 0, 4);
+        DebugPrintStr("NOT FOUND OBJ WORK.", 0, 4);
         return;
     }
     if(animation->flags & ANIM_ALLOCATED)
@@ -2580,7 +2580,7 @@ void SetAnimationXFlip(struct AnimationListEntry *animation, bool32 flipX)
 {
     if (animation == NULL)
     {
-        DebugPrintString("NOT FOUND OBJ WORK.", 0, 4);
+        DebugPrintStr("NOT FOUND OBJ WORK.", 0, 4);
         return;
     }
     if (flipX)
@@ -2593,12 +2593,12 @@ void SetAnimationPriority(struct AnimationListEntry *animation, u32 priority)
 {
     if (animation == NULL)
     {
-        DebugPrintString("NOT FOUND OBJ WORK.", 0, 4);
+        DebugPrintStr("NOT FOUND OBJ WORK.", 0, 4);
         return;
     }
     if (priority > 3)
     {
-        DebugPrintString("OBJ PRIORITY ERROR.", 0, 4);
+        DebugPrintStr("OBJ PRIORITY ERROR.", 0, 4);
         priority = 3;
     }
     animation->spritePriorityMatrixIndex &= 0xff;
@@ -2611,7 +2611,7 @@ void SetAnimationFrameOffset(struct AnimationListEntry *animation, u32 animOffse
     uintptr_t animFrameData;
     if (animation == NULL)
     {
-        DebugPrintString("NOT FOUND OBJ WORK.", 0, 4);
+        DebugPrintStr("NOT FOUND OBJ WORK.", 0, 4);
         return;
     }
     if (animation->animationInfo.animId == 0xFF)
@@ -2637,7 +2637,7 @@ void SetAnimationFrameOffset(struct AnimationListEntry *animation, u32 animOffse
             {
                 if (animation->animationInfo.animId > 0x89)
                 {
-                    DebugPrintString("NOT MOTION DATA.", 0, 4);
+                    DebugPrintStr("NOT MOTION DATA.", 0, 4);
                     return;
                 }
                 animation->animationInfo.animFrameDataStartPtr = (uintptr_t)gGfxSeqAnimation35 + animOffset;
@@ -3085,7 +3085,7 @@ struct AnimationListEntry * CreateAnimationFromAnimationInfo(struct AnimationInf
     uintptr_t animGfxData;
     struct AnimationListEntry *animation = AllocateAnimationWithId(animationInfo->animId);
     if (animation == NULL) {
-        DebugPrintString("OBJ PULL ERROR!", 0, 5);
+        DebugPrintStr("OBJ PULL ERROR!", 0, 5);
         return NULL;
     }
     DmaCopy16(3, animationInfo, &animation->animationInfo, sizeof(animation->animationInfo));
@@ -3606,11 +3606,11 @@ void MoveAnimationTilesToRam(bool32 arg0)
         gMain.unk3D &= flag;
     }
     // 13788
-    DebugPrintString("                     ", 0, 13);
+    DebugPrintStr("                     ", 0, 13);
     vcount = *(u8*)&REG_VCOUNT;
     if(vcount < 160) {
         if(!arg0)
-            DebugPrintString("OBJ TRANS TIMEOVER!", 0, 13);
+            DebugPrintStr("OBJ TRANS TIMEOVER!", 0, 13);
     }
 }
 
@@ -3895,7 +3895,7 @@ void UpdateAnimations_Butterflies(u32 arg0) // copy of UpdateAnimations
     }
 }
 
-void DebugSubMenuObjMain(struct DebugContext * debug) {
+void DebugAnimTest(struct DebugContext * debug) {
     if(gJoypad.pressedKeys & START_BUTTON)
         debug->currentSubMenuProcess = 3;
 }

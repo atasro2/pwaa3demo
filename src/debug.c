@@ -8,23 +8,23 @@
 extern struct DebugContext gDebugCtx;
 
 void DebugPrintHeader(void) {
-    DebugPrintString("/   ", 26, 0);
-    DebugPrintInt(*(u8*)REG_ADDR_VCOUNT, 27, 0);
+    DebugPrintStr("/   ", 26, 0);
+    DebugPrintNum(*(u8*)REG_ADDR_VCOUNT, 27, 0);
     if (gMain.frameCounter & 1) {
-        DebugPrintString("0", 6, 0);
+        DebugPrintStr("0", 6, 0);
     } else {
-        DebugPrintString("1", 6, 0);
+        DebugPrintStr("1", 6, 0);
     }
-    DebugPrintString("      ", 11, 0);
+    DebugPrintStr("      ", 11, 0);
 }
 
-void sub_debug_80015CC(void) {
+void DebugDrawPerfCounter(void) {
     gOamObjects[0].attr0 = 0;
     gOamObjects[0].attr1 = 8 + *(u8*)REG_ADDR_VCOUNT;
     gOamObjects[0].attr2 = 0xFE;
 }
 
-void sub_debug_80015E8(void) {
+void DebugHideTextBox(void) {
     struct Main * main = &gMain;
     u32 i;
 
@@ -38,11 +38,11 @@ void nullsub_debug_10() {
 
 }
 
-void DebugPrintClearRect(u16 left, u16 right, u16 top, u16 bottom) {
+void DebugClearRect(u16 left, u16 right, u16 top, u16 bottom) {
     s32 i, j;
     for(i = left; i <= right; i++) {
         for(j = top; j <= bottom; j++) {
-            DebugPrintString(" ", i, j);
+            DebugPrintStr(" ", i, j);
         }
     }
 }
@@ -81,22 +81,22 @@ void DebugProcessInit(struct DebugContext * debug) {
 
 void DebugProcessMain(struct DebugContext * debug) {
     int length = 7;
-    DebugPrintString("DEBUG MENU", 10, 3);
-    DebugPrintString(" VRAM VIEW", 9, 5);
-    DebugPrintString(" SOUND TEST", 9, 6);
-    DebugPrintString(" OBJ TEST", 9, 7);
-    DebugPrintString(" MOVIE TEST", 9, 8);
-    DebugPrintString(" FLAG EDIT", 9, 9);
-    DebugPrintString(" SCENARIO", 9, 10);
-    DebugPrintString(" EXIT", 9, 11);
-    DebugPrintString(">", 9, 5 + debug->currentSubmenu);
+    DebugPrintStr("DEBUG MENU", 10, 3);
+    DebugPrintStr(" VRAM VIEW", 9, 5);
+    DebugPrintStr(" SOUND TEST", 9, 6);
+    DebugPrintStr(" OBJ TEST", 9, 7);
+    DebugPrintStr(" MOVIE TEST", 9, 8);
+    DebugPrintStr(" FLAG EDIT", 9, 9);
+    DebugPrintStr(" SCENARIO", 9, 10);
+    DebugPrintStr(" EXIT", 9, 11);
+    DebugPrintStr(">", 9, 5 + debug->currentSubmenu);
     if((gJoypad.pressedKeys & DPAD_UP) && debug->currentSubmenu > 0) {
         debug->currentSubmenu--;
     } else if((gJoypad.pressedKeys & DPAD_DOWN) && debug->currentSubmenu < length - 1) {
         debug->currentSubmenu++;
     } else if(gJoypad.pressedKeys & A_BUTTON) {
         gMain.process[GAME_PROCESS_STATE] = 2;
-        DebugPrintClearRect(0, 29, 0, 19);
+        DebugClearRect(0, 29, 0, 19);
     }
 }
 
@@ -104,14 +104,14 @@ void DebugSubMenuVramMain(struct DebugContext * debug);
 void DebugSubMenuFlagMain(struct DebugContext * debug);
 void DebugProcessExit(struct DebugContext * debug);
 extern void DebugSubMenuScenarioMain(struct DebugContext * debug);
-extern void DebugSubMenuSoundMain(struct DebugContext * debug);
-extern void DebugSubMenuObjMain(struct DebugContext * debug);
+extern void DebugSoundTest(struct DebugContext * debug);
+extern void DebugAnimTest(struct DebugContext * debug);
 extern void DebugSubMenuMovieMain(struct DebugContext * debug);
 
 void (*gDebugSubMenuProcesses[])(struct DebugContext * debug) = {
     DebugSubMenuVramMain,
-    DebugSubMenuSoundMain,
-    DebugSubMenuObjMain,
+    DebugSoundTest,
+    DebugAnimTest,
     DebugSubMenuMovieMain,
     DebugSubMenuFlagMain,
     DebugSubMenuScenarioMain,
@@ -136,7 +136,7 @@ void DebugProcessExit(struct DebugContext * debug) {
     gAnimation[0] = debug->anim;
     ActivateAllAllocatedAnimations();
     DmaCopy16(3, debug->oam, gOamObjects, OAM_SIZE);
-    DebugPrintClearRect(0, 29, 0, 19);
+    DebugClearRect(0, 29, 0, 19);
     main->showTextboxCharacters = debug->bak_showTextboxCharacters;
     main->advanceScriptContext = debug->bak_advanceScriptContext;
     *(u32*)main->process = *(u32*)gDebugCtx.process;
@@ -163,10 +163,10 @@ void sub_debug_8001918(struct DebugContext * debug) {
     ioRegs->lcd_winout = WINOUT_WIN01_BG0;
     vramDebug->unk08 = ioRegs->lcd_bg3cnt;
     ioRegs->lcd_bg3cnt &= ~(BGCNT_256COLOR | 0xC);
-    DebugPrintString("OBJ MODE", 20, 3);
-    DebugPrintString("16  COL ", 20, 4);
-    DebugPrintString("0   PAL ", 20, 5);
-    DebugPrintString("0   BG", 20, 6);
+    DebugPrintStr("OBJ MODE", 20, 3);
+    DebugPrintStr("16  COL ", 20, 4);
+    DebugPrintStr("0   PAL ", 20, 5);
+    DebugPrintStr("0   BG", 20, 6);
     vramDebug->unk00 = 0;
     vramDebug->unk02 = 0;
     vramDebug->unk04 = 0;
@@ -229,23 +229,23 @@ void sub_debug_80019C0(struct DebugContext * debug) {
     }
     for(i = 0; i < 0x10; i++) {
         if(vramDebug->unk00 + i <= 0x10) {
-            DebugPrintString(addresses[vramDebug->unk00 + i], i + 2, 1);
+            DebugPrintStr(addresses[vramDebug->unk00 + i], i + 2, 1);
         } else {
-            DebugPrintString(addresses[vramDebug->unk00 + i-0x10], i + 2, 1);
+            DebugPrintStr(addresses[vramDebug->unk00 + i-0x10], i + 2, 1);
         }
     }
     if(vramDebug->unk00 == 0x10) {
-        DebugPrintString("1\0", 1, 1);
+        DebugPrintStr("1\0", 1, 1);
     } else {
-        DebugPrintString(" ", 1, 1);
+        DebugPrintStr(" ", 1, 1);
     }
     for(i = 0; i < 0x10; i++) {
         if(vramDebug->unk02 + i < 0x10) {
-            DebugPrintString(" ", 0, i + 2);
-            DebugPrintString(addresses[vramDebug->unk02 + i], 1, i + 2);
+            DebugPrintStr(" ", 0, i + 2);
+            DebugPrintStr(addresses[vramDebug->unk02 + i], 1, i + 2);
         } else {
-            DebugPrintString("1\0", 0, i + 2);
-            DebugPrintString(addresses[vramDebug->unk02 + i-0x10], 1, i + 2);
+            DebugPrintStr("1\0", 0, i + 2);
+            DebugPrintStr(addresses[vramDebug->unk02 + i-0x10], 1, i + 2);
         }
     }
 }
@@ -287,7 +287,7 @@ void sub_debug_8001C24(struct DebugContext * debug) {
     struct VramDebug * vramDebug = &debug->menu.vram;
     s32 i;
     for(i = 0; i < 4; i++) {
-        DebugPrintString("  ", 18, 3 + i);
+        DebugPrintStr("  ", 18, 3 + i);
     }
     if(gJoypad.pressedKeys & A_BUTTON) {
         vramDebug->unk07 = 4;
@@ -301,18 +301,18 @@ void sub_debug_8001C24(struct DebugContext * debug) {
         if(vramDebug->unk07 > 3)
             vramDebug->unk07 = 0;
     }
-    DebugPrintString(" >", 18, vramDebug->unk07 + 3);
+    DebugPrintStr(" >", 18, vramDebug->unk07 + 3);
     switch(vramDebug->unk07) {
         case 0:
             if(gJoypad.pressedKeys & DPAD_LEFT || gJoypad.pressedKeys & DPAD_RIGHT) {
                 if(debug->currentSubMenuProcess == 2) {
                     debug->currentSubMenuProcess = 1;
                     ioRegs->lcd_winin = WININ_WIN0_BG0 | WININ_WIN0_OBJ;
-                    DebugPrintString("OBJ MODE", 20, 3);
+                    DebugPrintStr("OBJ MODE", 20, 3);
                 } else {
                     debug->currentSubMenuProcess = 2;
                     ioRegs->lcd_winin = WININ_WIN0_BG0 | WININ_WIN0_BG3;
-                    DebugPrintString("SCR MODE", 20, 3);
+                    DebugPrintStr("SCR MODE", 20, 3);
                 }
             }
             break;
@@ -321,15 +321,15 @@ void sub_debug_8001C24(struct DebugContext * debug) {
                 if(vramDebug->unk05) {
                     ioRegs->lcd_bg3cnt &= ~BGCNT_256COLOR;
                     vramDebug->unk05 = 0;
-                    DebugPrintString("16  COL", 20, 4);
+                    DebugPrintStr("16  COL", 20, 4);
                 } else {
                     ioRegs->lcd_bg3cnt |= BGCNT_256COLOR;
                     ioRegs->lcd_bg3cnt &= ~0xC; // clear char base
                     vramDebug->unk06 = 0;
                     vramDebug->unk05 = 1;
-                    DebugPrintString("256 COL", 20, 4);
-                    DebugPrintString("0   PAL", 20, 5);
-                    DebugPrintString("0   BG", 20, 6);
+                    DebugPrintStr("256 COL", 20, 4);
+                    DebugPrintStr("0   PAL", 20, 5);
+                    DebugPrintStr("0   BG", 20, 6);
                 }
             } 
             break;
@@ -340,10 +340,10 @@ void sub_debug_8001C24(struct DebugContext * debug) {
                 else if(gJoypad.pressedKeys & DPAD_RIGHT) 
                     vramDebug->unk04++;
                 vramDebug->unk04 &= 0xF;
-                DebugPrintString("    PAL", 20, 5);
-                DebugPrintInt(vramDebug->unk04, 20, 5);
+                DebugPrintStr("    PAL", 20, 5);
+                DebugPrintNum(vramDebug->unk04, 20, 5);
             } else {
-                DebugPrintString("0   PAL", 20, 5);
+                DebugPrintStr("0   PAL", 20, 5);
             }
             break;
         case 3:
@@ -358,8 +358,8 @@ void sub_debug_8001C24(struct DebugContext * debug) {
                     ioRegs->lcd_bg3cnt &= ~0xC;
                     ioRegs->lcd_bg3cnt |= vramDebug->unk06 << 2;
                     ioRegs->lcd_winin = WININ_WIN0_BG0 | WININ_WIN0_BG3;
-                    DebugPrintString("    BG", 20, 6);
-                    DebugPrintInt(vramDebug->unk06, 20, 6);
+                    DebugPrintStr("    BG", 20, 6);
+                    DebugPrintNum(vramDebug->unk06, 20, 6);
                 }
             }
             break;
@@ -832,10 +832,10 @@ void sub_debug_8001FB0(struct DebugContext * debug) {
     if(gJoypad.pressedKeys & A_BUTTON) {
         ChangeFlag(flagDebugData->flagType, flagDebug->unk00, flagSet ? FALSE : TRUE);
     }
-    DebugPrintClearRect(5, 25, 2, 8);
-    DebugPrintString(flagDebugData->name, 5, 6);
-    DebugPrintString(flagDebugData->flagNames[flagDebug->unk00], 5, 7);
-    DebugPrintInt(flagDebug->unk00, 9, 6);
+    DebugClearRect(5, 25, 2, 8);
+    DebugPrintStr(flagDebugData->name, 5, 6);
+    DebugPrintStr(flagDebugData->flagNames[flagDebug->unk00], 5, 7);
+    DebugPrintNum(flagDebug->unk00, 9, 6);
     unk1 = (flagDebug->unk00 / 32) * 32;
     for(i = 0; i < 2; i++) {
         for(j = 0; j < 4; j++) {
@@ -847,7 +847,7 @@ void sub_debug_8001FB0(struct DebugContext * debug) {
                     if(i != 0)
                         r5 = 1;
                 }
-                DebugPrintInt(flagSet, j * 5 + k + 5, i + 3 + r5);
+                DebugPrintNum(flagSet, j * 5 + k + 5, i + 3 + r5);
             }
         }
     }
@@ -900,8 +900,6 @@ char * gScriptNames[] = {
     "SCE3-3 SAIBAN2   ",
 };
 
-// extern u8 gCaseStartProcess[]; // scenario process array
-
 void sub_debug_8002198(struct DebugContext * debug) {
     struct ScenarioDebug * scenarioDebug = &debug->menu.scenario;
     struct Main * main = &gMain;
@@ -922,8 +920,8 @@ void sub_debug_8002198(struct DebugContext * debug) {
         main->scenarioIdx = scenarioDebug->unk00;
         SET_PROCESS_PTR(gCaseStartProcess[main->scenarioIdx], 0, 0, 0, main);
     } else {
-        DebugPrintString("SCENARIO SELECT     ", 5, 3);
-        DebugPrintString(gScriptNames[scenarioDebug->unk00], 5, 5);
+        DebugPrintStr("SCENARIO SELECT     ", 5, 3);
+        DebugPrintStr(gScriptNames[scenarioDebug->unk00], 5, 5);
     }
 }
 

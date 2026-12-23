@@ -312,7 +312,7 @@ u8 * GetNextMapMarkerVramAddress(void) // get vram address for marker
     return vramPtr;
 }
 
-void PutTextboxNextMessageArrowInBG1(void) {
+void PutTextboxNextMessageArrow(void) {
     if((gScriptContext.unk12 & 0xFF) == 0x28) {
         gScriptContext.unk12 &= 0xFF00;
         gScriptContext.unk12 += 1;
@@ -336,8 +336,8 @@ bool32 Command00(struct ScriptContext * scriptCtx) {
 bool32 Command01(struct ScriptContext * scriptCtx)
 {
     scriptCtx = &gScriptContext;
-    scriptCtx->current_pos_in_line = 0;
-    scriptCtx->current_line++;
+    scriptCtx->currentPosInLine = 0;
+    scriptCtx->currentLine++;
 
     if(scriptCtx->unk22 & 0x20)
     {
@@ -353,7 +353,7 @@ bool32 Command01(struct ScriptContext * scriptCtx)
     return 0;
 }
 
-void DebugAddEvidenceToCourtRecord(u32 arg0) { // ! Unused
+void AddEvidenceToCourtRecord(u32 arg0) { // ! Unused
     u32 evidenceId = arg0 & 0x3FFF;
     u32 isProfile = arg0 & 0x8000;
     s32 evidenceSlot = FindEvidenceInCourtRecord(isProfile, evidenceId);
@@ -394,7 +394,7 @@ bool32 Command02(struct ScriptContext * unused_scriptCtx) {
         return 1;
     }
     scriptCtx->unk12++;
-    PutTextboxNextMessageArrowInBG1();
+    PutTextboxNextMessageArrow();
     if(scriptCtx->unk12 & SCRIPT_x8000) {
         if(gJoypad.pressedKeys & A_BUTTON) {
             DmaCopy16(3, gSaveDataBuffer.textBoxCharacters, gTextBoxCharacters, sizeof(gTextBoxCharacters));
@@ -438,8 +438,8 @@ bool32 Command02(struct ScriptContext * unused_scriptCtx) {
             gMain.showTextboxCharacters = FALSE;
             ClearHPBarOAM();
             scriptCtx->flags |= SCRIPT_FULLSCREEN;
-            scriptCtx->current_pos_in_line = 0;
-            scriptCtx->current_line++;
+            scriptCtx->currentPosInLine = 0;
+            scriptCtx->currentLine++;
             if(gMain.process[GAME_PROCESS] != INVESTIGATION_PROCESS) {
                 ControlDahliaCharacterButterflyAnimation(DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_01);
             } else {
@@ -460,8 +460,8 @@ bool32 Command02(struct ScriptContext * unused_scriptCtx) {
         for(i = 0; i < 0x40; i++) {
             gTextBoxCharacters[i].state &= 0x3FFF;
         }
-        scriptCtx->current_pos_in_line = 0;
-        scriptCtx->current_line = 0;
+        scriptCtx->currentPosInLine = 0;
+        scriptCtx->currentLine = 0;
         if(scriptCtx->unk22 & 0xF) {
             ClearCurrentTextboxLines();
             CalculateTextboxCenteredFirstColumnForCurrentLine();
@@ -567,8 +567,8 @@ bool32 Command08(struct ScriptContext * unused_scriptCtx)
             oam++;
         }
         gOamObjects[OAM_IDX_GENERAL_2].attr0 = SPRITE_ATTR0_CLEAR;
-        scriptCtx->current_pos_in_line = 0;
-        scriptCtx->current_line = 0;
+        scriptCtx->currentPosInLine = 0;
+        scriptCtx->currentLine = 0;
         if(scriptCtx->unk22 & 0xF) {
             ClearCurrentTextboxLines();
             CalculateTextboxCenteredFirstColumnForCurrentLine();
@@ -591,9 +591,9 @@ bool32 Command08(struct ScriptContext * unused_scriptCtx)
         return 1;
     }
     if(scriptCtx->currentToken == 8)
-        i = scriptCtx->current_line;
+        i = scriptCtx->currentLine;
     else
-        i = scriptCtx->current_line-1;
+        i = scriptCtx->currentLine-1;
     gOamObjects[OAM_IDX_GENERAL_2].attr0 = ((scriptCtx->unk12 & 0xFF) + i) * 18;
     gOamObjects[OAM_IDX_GENERAL_2].attr1 = 0x4009;
     gOamObjects[OAM_IDX_GENERAL_2].attr2 = 0x4FC;

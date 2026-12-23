@@ -63,7 +63,7 @@ struct DebugContext {
     } menu;
 };
 
-void DebugPrintClearRect(u16,u16,u16,u16);
+void DebugClearRect(u16,u16,u16,u16);
 
 extern char gUnknown_0802813C[];
 

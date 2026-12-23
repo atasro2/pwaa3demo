@@ -252,8 +252,8 @@ bool32 Command2E(struct ScriptContext *scriptCtx) {
     {
         gTextBoxCharacters[i].state &= ~0xC000;
     }
-    scriptCtx->current_pos_in_line = 0;
-    scriptCtx->current_line = 0;
+    scriptCtx->currentPosInLine = 0;
+    scriptCtx->currentLine = 0;
     if(scriptCtx->unk22 & 0xF) {
         ClearCurrentTextboxLines();
         CalculateTextboxCenteredFirstColumnForCurrentLine();
@@ -514,7 +514,7 @@ bool32 Command3E(struct ScriptContext *unused_scriptCtx)
     return 0;
 }
 
-void RotateObjectUsingMatrixByUnits(u8 oamIdx, u8 matrixNum, u32 arg2) {
+void SetObjectScaleMatrix(u8 oamIdx, u8 matrixNum, u32 arg2) {
     u16 matrixIdx = matrixNum * 4;
     arg2 *= 0x1000;
     arg2 += 0x10000;
@@ -566,20 +566,20 @@ bool32 Command3F(struct ScriptContext *_unused)
             gIORegisters.lcd_bldcnt = BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BG3;
         }
         if((scriptCtx->unk12 & 0xF0) == 0x00) {
-            RotateObjectUsingMatrixByUnits(88, 4, 0x10);
+            SetObjectScaleMatrix(88, 4, 0x10);
             gOamObjects[88].attr0 |= ST_OAM_OBJ_BLEND << 10;
             gIORegisters.lcd_bldalpha = BLDALPHA_BLEND((scriptCtx->unk12 & 0xF), 0x10 - (scriptCtx->unk12 & 0xF));
         }
         if((scriptCtx->unk12 & 0xF0) == 0x10) {
             // applying this on a normal sprite just makes it a double size affine sprite ????
             gOamObjects[87].attr0 |= ST_OAM_AFFINE_ERASE << 8;
-            RotateObjectUsingMatrixByUnits(88, 4, 0x10 - (scriptCtx->unk12 & 0xF));
+            SetObjectScaleMatrix(88, 4, 0x10 - (scriptCtx->unk12 & 0xF));
         }
         if((scriptCtx->unk12 & 0xF0) == 0x20) {
             gOamObjects[88].attr2 &= 0xFB00;
             gOamObjects[88].attr2 |= 0x400;
             gOamObjects[87].attr0 &= ~(ST_OAM_AFFINE_ERASE << 8);
-            RotateObjectUsingMatrixByUnits(88, 4, 0x10 - (scriptCtx->unk12 & 0xF));
+            SetObjectScaleMatrix(88, 4, 0x10 - (scriptCtx->unk12 & 0xF));
             gIORegisters.lcd_bldalpha = BLDALPHA_BLEND(12, 4);
         }
         if((scriptCtx->unk12 & 0xF0) == 0x30) {
@@ -1251,9 +1251,9 @@ bool32 Command73(struct ScriptContext *_unused)
             return DirectionMinigameMain();
         case 2:
             scriptCtx->scriptPtr++;
-            direction_minigame_state.game_length = 0;
+            gDirectionMinigame.gameLength = 0;
             for(i = 0; i < 0x10; i++) {
-                direction_minigame_state.directions[i] = 0;
+                gDirectionMinigame.directions[i] = 0;
             }
             break;
     }
@@ -1264,24 +1264,24 @@ u32 InitializeDirectionMinigame(void) {
     u8 i;
     struct ScriptContext *scriptCtx = &gScriptContext;
     if((scriptCtx->unk12 & 0xFF) == 0) {
-        for(i = 0; i < gUnusedDirectionMinigameLengths[direction_minigame_state.game_length]; i++) { // what
-            if(direction_minigame_state.directions[i] == 0) {
+        for(i = 0; i < gUnusedDirectionMinigameLengths[gDirectionMinigame.gameLength]; i++) { // what
+            if(gDirectionMinigame.directions[i] == 0) {
                 switch(Random() & 0x3) {
                     case 0:
                         // Up
-                        direction_minigame_state.directions[i] = 0x1CF;
+                        gDirectionMinigame.directions[i] = 0x1CF;
                         break;
                     case 1:
                         // Down
-                        direction_minigame_state.directions[i] = 0x110A;
+                        gDirectionMinigame.directions[i] = 0x110A;
                         break;
                         // Left
                     case 2:
-                        direction_minigame_state.directions[i] = 0x2255;
+                        gDirectionMinigame.directions[i] = 0x2255;
                         break;
                         // Right
                     case 3:
-                        direction_minigame_state.directions[i] = 0x3245;
+                        gDirectionMinigame.directions[i] = 0x3245;
                         break;
                 }
             }
@@ -1289,23 +1289,23 @@ u32 InitializeDirectionMinigame(void) {
         scriptCtx->unk12++;
         return 1;
     }
-    if(direction_minigame_state.directions[(scriptCtx->unk12 & 0xF0) >> 4]) {
+    if(gDirectionMinigame.directions[(scriptCtx->unk12 & 0xF0) >> 4]) {
         if((scriptCtx->unk12 & 0xF) == 0x8) {
             u32 x;
             u32 c;
             u32 oldColor;
             i = (scriptCtx->unk12 & 0xF0) >> 4;
             oldColor = scriptCtx->textColor;
-            scriptCtx->textColor = (direction_minigame_state.directions[i] >> 0xC);
+            scriptCtx->textColor = (gDirectionMinigame.directions[i] >> 0xC);
             if(i < 6) {
-                c = direction_minigame_state.directions[i] & 0xFFF;
+                c = gDirectionMinigame.directions[i] & 0xFFF;
                 PutCharInTextbox(c, i * 2 + 2, 0);
                 scriptCtx->textColor = 0;
                 if(i != 0) {
                     PutCharInTextbox(0xF5, i * 2 + 1, 0);
                 }
             } else {
-                c = direction_minigame_state.directions[i] & 0xFFF;
+                c = gDirectionMinigame.directions[i] & 0xFFF;
                 PutCharInTextbox(c, (i - 6) * 2 + 2, 1);
                 scriptCtx->textColor = 0;
                 if(i != 6) {
@@ -1317,7 +1317,7 @@ u32 InitializeDirectionMinigame(void) {
             PlaySE(SE004_TEXT_BLIP_FEMALE);
         }
     } else {
-        direction_minigame_state.game_length = 0;
+        gDirectionMinigame.gameLength = 0;
         scriptCtx->scriptPtr++;
         gMain.unk258 = 0;
         gMain.hpBarValue = 0x50;
@@ -1345,18 +1345,18 @@ u32 DirectionMinigameMain(void) {
         }
         if(gMain.hpBarValue < 2) {
             SetOrQueueHPBarState(2);
-            if(direction_minigame_state.directions[0xB] == 0) {
+            if(gDirectionMinigame.directions[0xB] == 0) {
                 return 0;
             }
             return 0;
         }
-        if(direction_minigame_state.game_length == 0) {
+        if(gDirectionMinigame.gameLength == 0) {
             gTextBoxCharacters[0].state &= 0x3FFF;
         }
         SetAnimationFrameOffset(&gAnimation[1], gMain.idleAnimationOffset);
-        if(direction_minigame_state.directions[direction_minigame_state.game_length] & 0xFFF) {
+        if(gDirectionMinigame.directions[gDirectionMinigame.gameLength] & 0xFFF) {
             SetOrQueueHPBarState(2);
-            if (direction_minigame_state.directions[0xB] == 0) {
+            if (gDirectionMinigame.directions[0xB] == 0) {
                 ChangeScriptSection(gUnknown_0802871C[0]);
                 return 0;
             }
@@ -1364,34 +1364,34 @@ u32 DirectionMinigameMain(void) {
         }
         
         oldColor = gScriptContext.textColor;
-        scriptCtx->textColor = direction_minigame_state.directions[direction_minigame_state.game_length] >> 0xC;
-        if (direction_minigame_state.game_length < 6) {
-            PutCharInTextbox(direction_minigame_state.directions[direction_minigame_state.game_length] & 0xFFF, (direction_minigame_state.game_length * 2) + 2, 0);
+        scriptCtx->textColor = gDirectionMinigame.directions[gDirectionMinigame.gameLength] >> 0xC;
+        if (gDirectionMinigame.gameLength < 6) {
+            PutCharInTextbox(gDirectionMinigame.directions[gDirectionMinigame.gameLength] & 0xFFF, (gDirectionMinigame.gameLength * 2) + 2, 0);
             scriptCtx->textColor = 0;
-            if (direction_minigame_state.game_length != 0) {
-                PutCharInTextbox(0xF5, (direction_minigame_state.game_length * 2) + 1, 0);
+            if (gDirectionMinigame.gameLength != 0) {
+                PutCharInTextbox(0xF5, (gDirectionMinigame.gameLength * 2) + 1, 0);
             }
         } else {
-            PutCharInTextbox(direction_minigame_state.directions[direction_minigame_state.game_length] & 0xFFF, (direction_minigame_state.game_length - 6) * 2 + 2, 1);
+            PutCharInTextbox(gDirectionMinigame.directions[gDirectionMinigame.gameLength] & 0xFFF, (gDirectionMinigame.gameLength - 6) * 2 + 2, 1);
             scriptCtx->textColor = 0;
-            if (direction_minigame_state.game_length != 6) {
-                PutCharInTextbox(0xF5, ((direction_minigame_state.game_length - 6) * 2) + 1, 1);
+            if (gDirectionMinigame.gameLength != 6) {
+                PutCharInTextbox(0xF5, ((gDirectionMinigame.gameLength - 6) * 2) + 1, 1);
             }
         }
         scriptCtx->textColor = oldColor;
         for(i = 0; i < 8; i++) {
             if(gUnusedDirectionMinigameLengths[i] != 0xFF 
-            && (direction_minigame_state.directions[gUnusedDirectionMinigameLengths[i]] & 0xFFF) == 0
-            && (gUnusedDirectionMinigameLengths[i] - 1) == direction_minigame_state.game_length)
+            && (gDirectionMinigame.directions[gUnusedDirectionMinigameLengths[i]] & 0xFFF) == 0
+            && (gUnusedDirectionMinigameLengths[i] - 1) == gDirectionMinigame.gameLength)
             {
-                direction_minigame_state.game_length = i + 1;
+                gDirectionMinigame.gameLength = i + 1;
                 scriptCtx->unk12 += 0x10;
                 gMain.unk258 = 0;
                 PlaySE(0x48);
                 return 1;
             }
         }
-        direction_minigame_state.game_length++;
+        gDirectionMinigame.gameLength++;
         PlaySE(0x44);
         return 1;
     }
@@ -1407,6 +1407,6 @@ u32 DirectionMinigameMain(void) {
     for(i = 0; i < 0x20; i++) {
         gTextBoxCharacters[i].state &= 0x3FFF;
     }
-    ChangeScriptSection(gUnknown_0802871C[direction_minigame_state.game_length]);
+    ChangeScriptSection(gUnknown_0802871C[gDirectionMinigame.gameLength]);
     return 0;
 }

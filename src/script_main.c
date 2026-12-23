@@ -249,7 +249,7 @@ struct AnimationListEntry * FindDahliaShawlAnimation(void) {
 }
 
 void ControlDahliaCharacterShawlAnimation(u16 action) { // dahlia shawl stuff / Unity CtrlChinamiObj
-    u32 dahlia_sequence_index = 0xFF;
+    u32 dahliaSequenceIndex = 0xFF;
     struct ScriptContext * scriptCtx = &gScriptContext;
     u32 array[] = { // array of animation offsets into dahlias character sequence
         0x0,
@@ -288,12 +288,12 @@ void ControlDahliaCharacterShawlAnimation(u16 action) { // dahlia shawl stuff / 
     // find out which flavor of shawl we would need according to the animation offset in dahlias sequence
     for(i = 0; i < 16; i++) {
         if(animation->animationInfo.animFrameDataStartPtr - (u32)gGfxCharacterDahliaSequence == array[i]) {
-            dahlia_sequence_index = i;
+            dahliaSequenceIndex = i;
         }
     }
 
     // we didnt find a suitable flavor, DESTROY whats on screen
-    if(action && dahlia_sequence_index == 0xFF) {
+    if(action && dahliaSequenceIndex == 0xFF) {
         ControlDahliaCharacterShawlAnimation(DAHLIA_SHAWL_DESTROY);
         return;
     }
@@ -305,11 +305,11 @@ void ControlDahliaCharacterShawlAnimation(u16 action) { // dahlia shawl stuff / 
     }
     if(action == DAHLIA_SHAWL_SELECT_AND_UPLOAD) {
         ControlDahliaCharacterShawlAnimation(DAHLIA_SHAWL_DESTROY);
-        if(dahlia_sequence_index == 14)
-            dahlia_sequence_index = 7;
-        if(dahlia_sequence_index == 15)
-            dahlia_sequence_index = 14;
-        PlayAnimation(dahlia_sequence_index + ANIM_DAHLIA_SHAWL_00);
+        if(dahliaSequenceIndex == 14)
+            dahliaSequenceIndex = 7;
+        if(dahliaSequenceIndex == 15)
+            dahliaSequenceIndex = 14;
+        PlayAnimation(dahliaSequenceIndex + ANIM_DAHLIA_SHAWL_00);
         if(gMain.process[GAME_PROCESS] == INVESTIGATION_PROCESS) {
             s16 xOrigin;
             animation = &gAnimation[1];
@@ -328,7 +328,7 @@ void ControlDahliaCharacterShawlAnimation(u16 action) { // dahlia shawl stuff / 
             animation = FindDahliaShawlAnimation();
             animation->flags |= ANIM_0x400 | ANIM_QUEUED_PAL_UPLOAD;
         }
-        if(dahlia_sequence_index == 12) {
+        if(dahliaSequenceIndex == 12) {
             scriptCtx->unk4E &= 0xFF00;
             scriptCtx->unk4E += 11;
             return;
@@ -787,7 +787,7 @@ u32 DebugRenderStdScriptSectionUntilHalt(u32 section, u8 * dest, u32 x, u32 y, u
 }
 
 void PerformScriptSwitch(u32 arg0) {
-    gScriptContext.current_switched_script = arg0;
+    gScriptContext.currentSwitchedScript = arg0;
     switch(arg0) {
         default:
         case 2:
@@ -830,7 +830,7 @@ void PerformScriptSwitch(u32 arg0) {
 void ClearCurrentTextboxLines(void) {
     u32 i;
     for(i = 0; i < 2; i++) {
-        gScriptContext.current_textbox_lines[i] = 0;
+        gScriptContext.unk18[i] = 0;
     }
 }
 
@@ -839,7 +839,7 @@ void CalculateTextboxCenteredFirstColumnForCurrentLine(void) {
     u16 * scriptPtr = gScriptContext.scriptPtr;
     u32 i;
 
-    if(gScriptContext.current_line > 2)
+    if(gScriptContext.currentLine > 2)
         return;
     while(TRUE) {
         if(*scriptPtr < 0x80) {
@@ -870,12 +870,12 @@ void CalculateTextboxCenteredFirstColumnForCurrentLine(void) {
         }
         scriptPtr++;
     }
-    if(gScriptContext.current_line == 0) {
+    if(gScriptContext.currentLine == 0) {
         if(*scriptPtr == 0x01 || *scriptPtr == 0x2E) { // newline or nextpage_nobutton
-            gScriptContext.current_textbox_lines[1] = 1;
+            gScriptContext.unk18[1] = 1;
         }
     }
-    gScriptContext.current_textbox_lines[gScriptContext.current_line] = r4;
+    gScriptContext.unk18[gScriptContext.currentLine] = r4;
 }
 
 bool32 CommandUnimplemented(struct ScriptContext *arg0) {
@@ -1196,12 +1196,12 @@ void AdvanceScriptContext(void) {
         }
         scriptCtx->flags |= SCRIPT_x8000;
         scriptCtx->currentToken -= 0x80;
-        PutCharInTextbox(scriptCtx->currentToken, scriptCtx->current_pos_in_line, scriptCtx->current_line);
-        scriptCtx->current_pos_in_line++;
+        PutCharInTextbox(scriptCtx->currentToken, scriptCtx->currentPosInLine, scriptCtx->currentLine);
+        scriptCtx->currentPosInLine++;
         if (scriptCtx->currentToken != 0xFF && 
             scriptCtx->textSpeed > 0 &&
             !(scriptCtx->flags & SCRIPT_FULLSCREEN) &&
-            scriptCtx->current_line < 2 &&
+            scriptCtx->currentLine < 2 &&
             (r7 == 0 || scriptCtx->soundCueSkip == 1))
         {
             if (scriptCtx->soundCueSkip != 0 && scriptCtx->textSpeed > 5)
@@ -1241,8 +1241,8 @@ void LoadCurrentScriptIntoRam(void)
 {
     u32 i;
 
-    gScriptContext.current_pos_in_line = 0;
-    gScriptContext.current_line = 0;
+    gScriptContext.currentPosInLine = 0;
+    gScriptContext.currentLine = 0;
     gScriptContext.unk4C = 0;
     gScriptContext.unk4D = 0;
     gScriptContext.soundCueSkip = 0;
@@ -1252,9 +1252,9 @@ void LoadCurrentScriptIntoRam(void)
     gScriptContext.textboxNameId = 0;
     gScriptContext.unk22 = 0;
     gScriptContext.unk40 = 0x80;
-    gScriptContext.current_switched_script = 0;
+    gScriptContext.currentSwitchedScript = 0;
     gScriptContext.unk1E = 0;
-    direction_minigame_state.game_length = 0;
+    gDirectionMinigame.gameLength = 0;
     gScriptContext.unk4E = 0;
     for(i = 0; i < 3; i++) {
         gScriptContext.unk54[i].unk0 = 0;
@@ -1262,7 +1262,7 @@ void LoadCurrentScriptIntoRam(void)
         gScriptContext.unk54[i].unk4 = 0;
     }
     for(i = 0; i < 16; i++) {
-        direction_minigame_state.directions[i] = 0;
+        gDirectionMinigame.directions[i] = 0;
     }
     DmaCopy16(3, gTextPal, OBJ_PLTT, 0x20);
 
@@ -1317,8 +1317,8 @@ void PrepareContextForNewSection(u32 section) // init new section??
     }
     scriptCtx->currentSection = section;
     scriptCtx->nextSection = section+1;
-    scriptCtx->current_pos_in_line = 0;
-    scriptCtx->current_line = 0;
+    scriptCtx->currentPosInLine = 0;
+    scriptCtx->currentLine = 0;
     scriptCtx->flags &= ~SCRIPT_LOOP;
     scriptCtx->flags &= ~SCRIPT_FULLSCREEN;
     scriptCtx->flags &= ~SCRIPT_x1;
@@ -1435,9 +1435,9 @@ void DrawText(void) {
                 } else if((gScriptContext.flags & SCRIPT_FULLSCREEN) == 0 &&
                           (gScriptContext.unk22 & 0xF))
                 {
-                    oam->attr1 += gScriptContext.current_textbox_lines[(u8)(gTextBoxCharacters[i].y / 18)] * 7 - 2;
+                    oam->attr1 += gScriptContext.unk18[(u8)(gTextBoxCharacters[i].y / 18)] * 7 - 2;
                     if((gScriptContext.unk22 & 0xF) == 2) {
-                        if(gScriptContext.current_textbox_lines[1]) {
+                        if(gScriptContext.unk18[1]) {
                             oam->attr0 -= 54;
                         } else {
                             oam->attr0 = SPRITE_ATTR0(71, ST_OAM_AFFINE_OFF, ST_OAM_OBJ_NORMAL, FALSE, ST_OAM_4BPP, ST_OAM_SQUARE);

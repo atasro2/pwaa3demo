@@ -5,12 +5,12 @@
 
 void DoGameProcess(void);
 void UpdateHardwareBlend(void);
-void CopyBGDataToVramWithTilemap(u32);
+void LoadBGPalIntoBuffer(u32);
 void CheckBGChange_iOS(u16, u32);
 void Butterfly_Unity(void);
 void DebugPrintHeader(void);
-void sub_debug_80015CC(void);
-void sub_debug_80015E8(void);
+void DebugDrawPerfCounter(void);
+void DebugHideTextBox(void);
 
 void CapcomLogoProcess(struct Main *);
 void TitleScreenProcess(struct Main *);
@@ -40,7 +40,7 @@ extern void LoadAndAdjustCurrentAnimation01PaletteByMode(u16,u16);
 extern void LoadAndAdjustCounselWitnessBenchPaletteByMode(u16,u16,u16);
 extern void LoadAndAdjustAnimation10PaletteByMode(u16,u16);
 
-extern void CopyBGDataToVramWithFlags(u32,u32);
+extern void CopyBGDataToVramEX(u32,u32);
 extern void LoadAndAdjustBGPaletteSepia(u16,u16,u16);
 extern void LoadAndAdjustCurrentAnimation01PaletteSepia(u16,u16);
 extern void LoadAndAdjustCounselWitnessBenchPaletteSepia(u16,u16,u16);
@@ -49,15 +49,15 @@ extern void nullsub_3(u16,u16);
 extern void SetTextboxNametag(u32, u32);
 
 //Debug related code
-void DebugPrintString(char *s, u32 x, u32 y);
-void DebugPrintInt(u32 i, u32 x, u32 y);
+void DebugPrintStr(char *s, u32 x, u32 y);
+void DebugPrintNum(u32 i, u32 x, u32 y);
 
 void SetAnimationFrameOffset(struct AnimationListEntry *, u32);
 
 void RunScriptContext(void);
 void Demo_Proc_iOS(struct ScriptContext *);
 void nullsub_debug_10(void);
-void nullsub_6(u32, u32, u32, u32);
+void DebugPrintNumN(u32, u32, u32, u32);
 struct AnimationListEntry * FindDahliaShawlAnimation(void);
 bool32 IsHPBarAnimating(void);
 void ClearHPBarOAM(void);

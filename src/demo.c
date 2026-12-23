@@ -230,10 +230,10 @@ void sub_801DB60(void) {
         LoadSpeedlinesTilemap();
         break;
     case 3:
-        CopyBGDataToVramWithFlags(gSaveDataBuffer.main.currentBG, 0x20);
+        CopyBGDataToVramEX(gSaveDataBuffer.main.currentBG, 0x20);
         break;
     case 4:
-        CopyBGDataToVramWithFlags(gSaveDataBuffer.main.currentBG, 0x10);
+        CopyBGDataToVramEX(gSaveDataBuffer.main.currentBG, 0x10);
         break;
     case 0:
     default:
@@ -1420,11 +1420,6 @@ void Demo_Proc_iOS(struct ScriptContext * arg0) {
     }
 }
 
-struct Unk8028764 {
-    s16 x;
-    s16 y;
-};
-
 const s8 gUnknown_08028741[] = {
 	0, 1, 3, 5, 8, 12, 16, 14, 13, 11, 7, 4, 2, 0, 6, 4
 };
@@ -1432,7 +1427,7 @@ const s8 gUnknown_08028751[] = {
 	0, -1, -3, -4, -2, 0, 3, 5, 0, 2, 4, 2, -2, -4, -2, -1
 };
 
-const struct Unk8028764 Butterfly_Offset_Unity[] = {
+const struct PointS16 Butterfly_Offset_Unity[] = {
 	{-80, -40},
     {-96, -8}, 
     {-64, 6},

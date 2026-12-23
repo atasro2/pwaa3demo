@@ -395,15 +395,15 @@ s32 HighResolutionSine(u16 arg0) {
     return 0x100;
 }
 
-void DebugPrintInt(u32 i, u32 x, u32 y) {
+void DebugPrintNum(u32 i, u32 x, u32 y) {
 
 }
 
-void DebugPrintString(char *s, u32 x, u32 y) {
+void DebugPrintStr(char *s, u32 x, u32 y) {
 
 }
 
-void nullsub_6(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
+void DebugPrintNumN(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 
 }
 
@@ -499,14 +499,10 @@ u8 Random()
     return val0.w;
 }
 
-u32 gFlags0[8];
-u32 gFlags1[1];
-u32 gFlags2[125];
-
 u32 * gFlagPtrs[] = {
-    gFlags0,
-    gFlags1,
-    gFlags2,
+    gMain.scriptFlags,
+    &gMain.gameStateFlags,
+    gMain.talkEndFlags
 };
 
 void ChangeFlag(u32 flagType, u32 id, bool32 set)

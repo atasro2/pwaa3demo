@@ -968,7 +968,7 @@ void CourtRecordInit(struct Main * main, struct CourtRecord * courtRecord) // st
     main->process[GAME_PROCESS_STATE] = RECORD_CHANGE_STATE;
 }
 
-void PlayCase1Or2RandomSectionAndLoopBack(void)
+void PlayIncorrectEvidencePresentedSection(void)
 {
     u16 tempSection;
 
@@ -1270,9 +1270,9 @@ bool8 CourtRecordPresentCurrentItemQuestioning(void)
                 SetOrQueueHPBarState(8);
             }
             if (gScriptContext.flags & 0x10) {
-                PlayCase1Or2RandomSectionAndLoopBack();
+                PlayIncorrectEvidencePresentedSection();
             } else {
-                PlayCase1Or2RandomSectionAndLoopBack();
+                PlayIncorrectEvidencePresentedSection();
             }
             gScriptContext.flags &= ~0x10;
             SET_PROCESS_BACKUP(QUESTIONING_PROCESS, QUESTIONING_MAIN, 0, 0);
@@ -1883,7 +1883,7 @@ void CourtRecordTakeThatSpecial(struct Main * main, struct CourtRecord * courtRe
                     }
                     else
                     {
-                        PlayCase1Or2RandomSectionAndLoopBack();
+                        PlayIncorrectEvidencePresentedSection();
                     }
                     gScriptContext.flags &= ~0x10;
                 }
@@ -1947,7 +1947,7 @@ void EvidenceAddedMain(struct Main * main, struct CourtRecord * courtRecord) // 
             main->process[GAME_PROCESS_VAR1] = 1;
         }
         gScriptContext.unk12++;
-        PutTextboxNextMessageArrowInBG1();
+        PutTextboxNextMessageArrow();
         if((gJoypad.pressedKeys & A_BUTTON) || (gJoypad.heldKeys & B_BUTTON))
         {
             PlaySE(SE001_MENU_CONFIRM);
@@ -2315,7 +2315,7 @@ u32 GetQuestioningPresentedSection(u32 section, u32 evidenceId)
             if(!GetFlag(0, presentData->flagId))
                 continue;
         }
-        if(gScriptContext.current_switched_script) {
+        if(gScriptContext.currentSwitchedScript) {
             // ! this is needed for matching
             if ((presentData->presentingSection & 0xF000) == 0)
             if ((presentData->presentingSection & 0xF000) == 0)

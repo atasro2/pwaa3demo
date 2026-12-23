@@ -191,7 +191,7 @@ void AgbMain(void)
         waitForVblank:
         if(gMain.vblankWaitCounter != gMain.vblankWaitAmount) goto waitForVblank;
 
-        if(main->unused_unk2C7 == 0) {
+        if(main->unk2C7 == 0) {
             if (gMain.currentBgStripe == 0)
             {
                 gMain.frameCounter++;
@@ -219,13 +219,13 @@ void AgbMain(void)
                         switch(gMain.unk258)
                         {
                         case 5:
-                            CopyBGDataToVramWithTilemap(gMain.currentBG);
+                            LoadBGPalIntoBuffer(gMain.currentBG);
                             gMain.currentBG = gMain.previousBG;
                             CopyBGDataToVram(gMain.currentBG);
                             break;
                         case 6:
                         case 7:    
-                            CopyBGDataToVramWithTilemap(gMain.currentBG);
+                            LoadBGPalIntoBuffer(gMain.currentBG);
                             gMain.currentBG = gMain.previousBG;
                             break;
                         }
@@ -261,14 +261,14 @@ void AgbMain(void)
         UpdateBGMFade();
         m4aSoundMain();
         DebugPrintHeader();
-        nullsub_6(gMain.process[GAME_PROCESS], 10, 0, 2);
-        nullsub_6(gMain.process[GAME_PROCESS_STATE], 12, 0, 2);
-        nullsub_6(gMain.process[GAME_PROCESS_VAR1], 14, 0, 2);
-        nullsub_6(gMain.process[GAME_PROCESS_VAR2], 16, 0, 2);
+        DebugPrintNumN(gMain.process[GAME_PROCESS], 10, 0, 2);
+        DebugPrintNumN(gMain.process[GAME_PROCESS_STATE], 12, 0, 2);
+        DebugPrintNumN(gMain.process[GAME_PROCESS_VAR1], 14, 0, 2);
+        DebugPrintNumN(gMain.process[GAME_PROCESS_VAR2], 16, 0, 2);
         if(gMain.unk2D0 & 2)
-            sub_debug_80015CC();
+            DebugDrawPerfCounter();
         if(gMain.unk2D0 & 1)
-            sub_debug_80015E8();
+            DebugHideTextBox();
     }
 }
 
@@ -291,7 +291,7 @@ void DoGameProcess(void)
     }
     ProcessHPBar();
     gGameProcesses[gMain.process[GAME_PROCESS]](&gMain);
-    DebugPrintInt(gMain.unk4 / 3600, 0, 2);
+    DebugPrintNum(gMain.unk4 / 3600, 0, 2);
     gMain.unk4++;
 
     if (courtScroll->state != 0)

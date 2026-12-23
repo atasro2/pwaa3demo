@@ -36,7 +36,7 @@ void DebugMovieMain(struct DebugContext * debugCtx) {
     FindAnimationFromAnimId(0xFF); // !??
     if(courtScroll->state)
         return;
-    DebugPrintString("                       ", 0, 2);
+    DebugPrintStr("                       ", 0, 2);
     if(gJoypad.pressedKeys & DPAD_UP) {
         courtScrollDebug->selectedOption--;
         r8 = 1;
@@ -102,11 +102,11 @@ void DebugMovieMain(struct DebugContext * debugCtx) {
                 break;
         }
     }
-    DebugPrintString("MOVIE TEST", 10, 5);
-    DebugPrintString(" MOVIE00", 10, 6);
-    DebugPrintString(" MOVIE01", 10, 7);
-    DebugPrintString(" MOVIE02", 10, 8);
-    DebugPrintString(">", 10, 6 + courtScrollDebug->selectedOption);
+    DebugPrintStr("MOVIE TEST", 10, 5);
+    DebugPrintStr(" MOVIE00", 10, 6);
+    DebugPrintStr(" MOVIE01", 10, 7);
+    DebugPrintStr(" MOVIE02", 10, 8);
+    DebugPrintStr(">", 10, 6 + courtScrollDebug->selectedOption);
 }
 
 void DebugMovieStartPlayback(struct DebugContext * debugCtx) {
@@ -125,6 +125,6 @@ void (*gDebugMovieTestStates[])(struct DebugContext *ctx) = {
 void DebugSubMenuMovieMain(struct DebugContext * debugCtx) {
     if(gJoypad.pressedKeys & START_BUTTON)
         debugCtx->currentSubMenuProcess = 2;
-    DebugPrintClearRect(10, 20, 5, 10);
+    DebugClearRect(10, 20, 5, 10);
     gDebugMovieTestStates[debugCtx->currentSubMenuProcess](debugCtx);
 }

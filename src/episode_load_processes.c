@@ -71,9 +71,7 @@ void EpisodeLoadGfx(struct Main * main)
     main->process[GAME_PROCESS_STATE]++;
 }
 
-// extern u8 gOamObjSizesTiles[12][2];
-
-void copyAnimationSpritesToBuffer(struct AnimationListEntry * anim, u8 * dst_a) {
+void CopyAnimationSpritesToBuffer(struct AnimationListEntry * anim, u8 * dst_a) {
     u16 i;
     u8 * src = (u8*)anim->animationInfo.vramPtr;
     u8 * dst = dst_a;
@@ -103,7 +101,7 @@ void copyAnimationSpritesToBuffer(struct AnimationListEntry * anim, u8 * dst_a) 
     }
 }
 
-void copyBufferToBufferStripes(u8 * src_a, u8 * dst_a) {
+void CopyBufferToBufferStripes(u8 * src_a, u8 * dst_a) {
     u32 r5 = 8;
     u8 * src = src_a;
     u8 * dst = dst_a;
@@ -113,8 +111,6 @@ void copyBufferToBufferStripes(u8 * src_a, u8 * dst_a) {
         DmaCopy16(3, src + ((i * 2 + 1) * r5) * 32, dst + i * r5 * 32 + 0x800, 0x100);
     }
 }
-
-// extern u8 * gUnknown_080267E4_VRAM_Offsets[];
 
 void EpisodeClearedProcess(struct Main * main)
 {
@@ -212,7 +208,7 @@ void EpisodeClearedProcess(struct Main * main)
                     if (main->unk25A > 4) {
                         main->unk25A -= 5;
                     }
-                    copyAnimationSpritesToBuffer(anims[1], gUnknown_080267E4_VRAM_Offsets[main->unk258]);
+                    CopyAnimationSpritesToBuffer(anims[1], gUnknown_080267E4_VRAM_Offsets[main->unk258]);
                     main->process[GAME_PROCESS_STATE]++;
                 } else {
                     main->selectedButton++;
@@ -232,7 +228,7 @@ void EpisodeClearedProcess(struct Main * main)
             }
             break;
         case 3: // _080089FC
-            copyBufferToBufferStripes(gUnknown_080267E4_VRAM_Offsets[main->unk258], gUnknown_080267E4_VRAM_Offsets[main->unk259]);
+            CopyBufferToBufferStripes(gUnknown_080267E4_VRAM_Offsets[main->unk258], gUnknown_080267E4_VRAM_Offsets[main->unk259]);
             main->process[GAME_PROCESS_STATE]++;
             break;
         case 4: // _08008A28
@@ -241,11 +237,11 @@ void EpisodeClearedProcess(struct Main * main)
             break;
         case 5: // _08008A38
             anims[0] = FindAnimationFromAnimId(main->selectedButton + 10);
-            copyAnimationSpritesToBuffer(anims[0], gUnknown_080267E4_VRAM_Offsets[main->unk258]);
+            CopyAnimationSpritesToBuffer(anims[0], gUnknown_080267E4_VRAM_Offsets[main->unk258]);
             main->process[GAME_PROCESS_STATE]++;
             break;
         case 6: // _08008A5C
-            copyBufferToBufferStripes(gUnknown_080267E4_VRAM_Offsets[main->unk258], gUnknown_080267E4_VRAM_Offsets[main->unk25A]);
+            CopyBufferToBufferStripes(gUnknown_080267E4_VRAM_Offsets[main->unk258], gUnknown_080267E4_VRAM_Offsets[main->unk25A]);
             main->process[GAME_PROCESS_STATE]++;
             break;
         case 7: // _08008A88
@@ -860,12 +856,12 @@ void ContinueSaveProcess(struct Main * main) {
                 }
             }
             DmaCopy16(3, &gSaveDataBuffer.scriptCtx, &gScriptContext, sizeof(gScriptContext));
-            PerformScriptSwitch(gScriptContext.current_switched_script);
+            PerformScriptSwitch(gScriptContext.currentSwitchedScript);
             DmaCopy16(3, &gSaveDataBuffer.scriptCtx, &gScriptContext, sizeof(gScriptContext));
 
             
             DmaCopy16(3, &gSaveDataBuffer.textBoxCharacters, &gTextBoxCharacters, sizeof(gTextBoxCharacters));
-            DmaCopy16(3, &gSaveDataBuffer.struct30070B0, &direction_minigame_state, sizeof(direction_minigame_state));
+            DmaCopy16(3, &gSaveDataBuffer.struct30070B0, &gDirectionMinigame, sizeof(gDirectionMinigame));
             RedrawTextboxCharacters();
             DmaCopy16(3, &gSaveDataBuffer.ioRegs, &gIORegisters, sizeof(gIORegisters));
             DmaCopy16(3, &gSaveDataBuffer.courtRecord, &gCourtRecord, sizeof(gCourtRecord));
@@ -909,11 +905,11 @@ void ContinueSaveProcess(struct Main * main) {
                 gMain.currentBG = gScriptContext.unk40;
                 DecompressBackgroundIntoBuffer(gScriptContext.unk40);
                 if(gMain.unk258 == 5) {
-                    CopyBGDataToVramWithTilemap(gMain.currentBG);
+                    LoadBGPalIntoBuffer(gMain.currentBG);
                 }
                 gMain.unk258 = 0;
                 gMain.currentBG = gMain.previousBG;
-                CopyBGDataToVramWithFlags(gMain.currentBG, temp);
+                CopyBGDataToVramEX(gMain.currentBG, temp);
                 gMain.Bg256_dir = gSaveDataBuffer.main.Bg256_dir;
                 gMain.currentBgStripe = 0;
             }

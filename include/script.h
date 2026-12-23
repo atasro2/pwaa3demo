@@ -51,7 +51,7 @@ struct ScriptContext {
     u16 unk12; // unity: work
     u16 unk14;
     /* +0x16 */ u16 soundCueSkip;
-    u16 current_textbox_lines[2];
+    u16 unk18[2];
     /* +0x1C */ u16 flags; // message status, flags
     u16 unk1E; // unity: status2
     u16 unk20; // unity: choustateBK
@@ -61,8 +61,8 @@ struct ScriptContext {
     u8 textColor;
     u8 textSpeed;
     u8 unk27;
-    u8 current_pos_in_line;
-    u8 current_line; // unity: message_line
+    u8 currentPosInLine;
+    u8 currentLine; // unity: message_line
     u8 slamDesk; // unity: tukkomi_flag
     u8 textboxYPos;
     u8 openingToPlay;
@@ -72,7 +72,7 @@ struct ScriptContext {
     u16 unk30[8]; // unity: op_work?
     u16 unk40;
     u16 unk42;
-    u16 current_switched_script;
+    u16 currentSwitchedScript;
     u16 unk46[3]; // unity: all_work
     u8 unk4C;
     u8 unk4D;
@@ -170,12 +170,12 @@ struct MapMarkerSprite
 
 extern const struct MapMarkerSprite sMapMarkerSprites[];
 
-struct UnusedDirectionMinigameState {
+struct DirectionMinigame {
     u16 directions[16]; // text characters? top 4 bits is color
-    u8 game_length;
+    u8 gameLength;
 };
 
-extern struct UnusedDirectionMinigameState direction_minigame_state; 
+extern struct DirectionMinigame gDirectionMinigame; 
 extern struct ScriptContext gScriptContext;
 extern struct TextBoxCharacter gTextBoxCharacters[0x40];
 extern struct MapMarker gMapMarker[8];
@@ -262,7 +262,7 @@ void MakeMapMarkerSprites(void);
 u32 GetMapMarkerIndexFromId(u32);
 u8 * GetNextMapMarkerVramAddress(void);
 
-void PutTextboxNextMessageArrowInBG1(void);
+void PutTextboxNextMessageArrow(void);
 void op_demo_play_iOS(void); // needs a better name
 void PerformScriptSwitch(u32 arg0);
 void PlayDirectionMinigameStartAnimation(void);

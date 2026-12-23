@@ -330,8 +330,8 @@ void DebugSoundInit(struct DebugContext * debug) {
     PauseBGM();
     ResetSoundControl();
     debug->currentSubMenuProcess++;
-    DebugPrintString("SOUND TEST", 10, 3);
-    DebugPrintString("START TO EXIT", 9, 17);
+    DebugPrintStr("SOUND TEST", 10, 3);
+    DebugPrintStr("START TO EXIT", 9, 17);
 }
 
 #define SCROLL_FAST_WITH_B(lval, changeSign) \
@@ -371,10 +371,10 @@ void DebugSoundMain(struct DebugContext *ctx) {
 			} else if (gJoypad.pressedKeys & A_BUTTON) {
 				PlaySE(sound->selectedSfx + 42);
 			}
-			DebugPrintString("<-  SELECT", 11, 12);
-			DebugPrintString("->  SELECT", 11, 13);
-			DebugPrintString("A   PLAY  ", 11, 14);
-			DebugPrintString("B   +10   ", 11, 15);
+			DebugPrintStr("<-  SELECT", 11, 12);
+			DebugPrintStr("->  SELECT", 11, 13);
+			DebugPrintStr("A   PLAY  ", 11, 14);
+			DebugPrintStr("B   +10   ", 11, 15);
 			break;
 		case 1:
 			if (gJoypad.pressedKeys & DPAD_LEFT) {
@@ -418,13 +418,13 @@ void DebugSoundMain(struct DebugContext *ctx) {
 					FadeInBGM(120, sound->selectedBgm);
 				}
 			}
-			DebugPrintString("<-  SELECT", 11, 12);
-			DebugPrintString("->  SELECT", 11, 13);
-			DebugPrintString("B   +10   ", 11, 15);
+			DebugPrintStr("<-  SELECT", 11, 12);
+			DebugPrintStr("->  SELECT", 11, 13);
+			DebugPrintStr("B   +10   ", 11, 15);
 			if (!(gMPlayInfo_BGM.status & MUSICPLAYER_STATUS_PAUSE) && sound->playingBgm == sound->selectedBgm) {
-				DebugPrintString("A   PAUSE ", 11, 14);
+				DebugPrintStr("A   PAUSE ", 11, 14);
 			} else {
-				DebugPrintString("A   PLAY  ", 11, 14);
+				DebugPrintStr("A   PLAY  ", 11, 14);
 			}
 			break;
 		case 2:
@@ -447,10 +447,10 @@ void DebugSoundMain(struct DebugContext *ctx) {
 				ChangeTrackVolume(1, sound->selectedVolume);
 			}
 
-			DebugPrintString("<-  DOWN  ", 11, 12);
-			DebugPrintString("->  UP    ", 11, 13);
-			DebugPrintString("A DEFAULT ", 11, 14);
-			DebugPrintString("B   +10   ", 11, 15);
+			DebugPrintStr("<-  DOWN  ", 11, 12);
+			DebugPrintStr("->  UP    ", 11, 13);
+			DebugPrintStr("A DEFAULT ", 11, 14);
+			DebugPrintStr("B   +10   ", 11, 15);
 			break;
 		case 3:
 			if (gJoypad.heldKeys & DPAD_LEFT) {
@@ -469,34 +469,34 @@ void DebugSoundMain(struct DebugContext *ctx) {
                 sound->selectedPanning = 0;
                 ChangeTrackPanning(1, sound->selectedPanning);
             }
-			DebugPrintString("<-  LEFT  ", 11, 12);
-			DebugPrintString("->  RIGHT ", 11, 13);
-			DebugPrintString("A  CENTER ", 11, 14);
-			DebugPrintString("B   +10   ", 11, 15);
+			DebugPrintStr("<-  LEFT  ", 11, 12);
+			DebugPrintStr("->  RIGHT ", 11, 13);
+			DebugPrintStr("A  CENTER ", 11, 14);
+			DebugPrintStr("B   +10   ", 11, 15);
 			break;
 	}
 
-	DebugPrintString(" SE        ", 5, 5);
-	nullsub_6(sound->selectedSfx, 10, 5, 2);
+	DebugPrintStr(" SE        ", 5, 5);
+	DebugPrintNumN(sound->selectedSfx, 10, 5, 2);
 
-	DebugPrintString(" BGM       ", 5, 6);
-	DebugPrintInt(sound->selectedBgm, 10, 6);
+	DebugPrintStr(" BGM       ", 5, 6);
+	DebugPrintNum(sound->selectedBgm, 10, 6);
 
-	DebugPrintString(" VOL       ", 5, 7);
-    DebugPrintInt(sound->selectedVolume / 50 ?: sound->selectedVolume != 4 || sound->selectedVolume < 0, 10, 7);
+	DebugPrintStr(" VOL       ", 5, 7);
+    DebugPrintNum(sound->selectedVolume / 50 ?: sound->selectedVolume != 4 || sound->selectedVolume < 0, 10, 7);
     
-    DebugPrintString(" PAN L             R", 5, 8);
-	DebugPrintString("*", sound->selectedPanning / 20 + 17, 8);
+    DebugPrintStr(" PAN L             R", 5, 8);
+	DebugPrintStr("*", sound->selectedPanning / 20 + 17, 8);
 	if (gMPlayInfo_BGM.status & MUSICPLAYER_STATUS_PAUSE) {
 		if(gMPlayInfo_BGM.status & MUSICPLAYER_STATUS_TRACK) {
-            DebugPrintString("PAUSE ", 15, 6);
+            DebugPrintStr("PAUSE ", 15, 6);
         } else {
-            DebugPrintString("STOP  ", 15, 6);    
+            DebugPrintStr("STOP  ", 15, 6);    
         }
 	} else {
-		DebugPrintString("PLAY ", 15, 6);
+		DebugPrintStr("PLAY ", 15, 6);
 	}
-	DebugPrintString(">", 5, 5 + sound->selectedOption);
+	DebugPrintStr(">", 5, 5 + sound->selectedOption);
 }
 
 void DebugSoundStartBgmPlayback(struct DebugContext *ctx) {
@@ -519,7 +519,7 @@ void (*gDebugSoundProcessStates[])(struct DebugContext *ctx) = {
 
 };
 
-void DebugSubMenuSoundMain(struct DebugContext *ctx) {
+void DebugSoundTest(struct DebugContext *ctx) {
     if (gJoypad.pressedKeys & START_BUTTON)
         gMain.process[GAME_PROCESS_STATE] = 3;
     gDebugSoundProcessStates[ctx->currentSubMenuProcess](ctx);

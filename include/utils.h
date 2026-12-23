@@ -9,6 +9,11 @@ struct Point
     /* +0x02 */ u16 y;
 };
 
+struct PointS16 {
+    s16 x;
+    s16 y;
+};
+
 struct Point4 // shamelessly stolen from unity
 {
     /* +0x00 */ struct Point points[4];
