@@ -1989,7 +1989,7 @@ void UnusedCopySpeedlinesTilemap() {
     }
 }
 
-void CopyBGDataToVramWithCustomFlagsAndBpp(u8* tiles, u32 bgControlBits_a, u32 is4bpp) {
+void CopyTilesAndMapToVram(u8* tiles, u32 bgControlBits_a, u32 is4bpp) {
     struct Main * main = &gMain;
     u16 * src;
     u16 * dst;
@@ -2361,7 +2361,7 @@ void CopyBGDataToVram(u32 bgId)
         int a = 0x3F;
         int b = 0x3E;
         if((bgId > a) || (bgId < b)) {
-            CopyBGDataToVramWithCustomFlagsAndBpp(bgData, tempBgCtrl, is4bpp);
+            CopyTilesAndMapToVram(bgData, tempBgCtrl, is4bpp);
         }
     }
     
