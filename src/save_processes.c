@@ -8,7 +8,9 @@
 #include "constants/songs.h"
 #include "constants/oam_allocations.h"
 
-extern void (*gSaveGameProcessStates[])(struct Main *);/* = {
+const char gSaveVersion[0x32] = "2002 CAPCOM GBA GYAKUTEN-SAIBAN2 07/15 Ver 1.000-";
+
+void (*gSaveGameProcessStates[])(struct Main *) = {
 	SaveGameInit1,
 	SaveGameInit2,
 	SaveGameInitButtons,
@@ -19,7 +21,7 @@ extern void (*gSaveGameProcessStates[])(struct Main *);/* = {
 	SaveGame7,
 	SaveGame8
 };
-*/
+
 u32 SaveGameData()
 {
     u32 mult;
@@ -107,7 +109,7 @@ bool32 CheckSaveChecksum()
     return FALSE;
 }
 
-void sub_8007238(struct Main *main) {
+void CalculateCaseEnabledFlags(struct Main *main) {
     u8 scriptsInCaseCleared = 1;
     u8 casesCleared;
     u8 newFlags;
@@ -270,7 +272,7 @@ void ClearSaveProcess(struct Main *main)
     }
 }
 
-void sub_8007610(u8 scenario) {
+void SetClearedCasesAndReadFlagsByScenario(u8 scenario) {
     struct Main * main = &gMain;
     u8 casesCleared = 1;
     u8 scriptsInCaseCleared = 1;
@@ -324,7 +326,7 @@ void SaveGameInit1(struct Main *main)
     DmaCopy16(3, gBG1MapBuffer, gSaveDataBuffer.bg1Map, sizeof(gBG1MapBuffer));
     DmaCopy16(3, gBG2MapBuffer, gSaveDataBuffer.bg2Map, sizeof(gBG2MapBuffer));
     DmaCopy16(3, gTextBoxCharacters, gSaveDataBuffer.textBoxCharacters, sizeof(gTextBoxCharacters));
-    DmaCopy16(3, &gUnknown_030070B0, &gSaveDataBuffer.struct30070B0, sizeof(gUnknown_030070B0));
+    DmaCopy16(3, &gDirectionMinigame, &gSaveDataBuffer.struct30070B0, sizeof(gDirectionMinigame));
     DmaCopy16(3, &gScriptContext, &gSaveDataBuffer.scriptCtx, sizeof(gScriptContext));
     DmaCopy16(3, &gIORegisters, &gSaveDataBuffer.ioRegs, sizeof(gIORegisters));
     DmaCopy16(3, gMapMarker, gSaveDataBuffer.mapMarker, sizeof(gMapMarker));
@@ -341,11 +343,11 @@ void SaveGameInit1(struct Main *main)
     if(anim->animationInfo.personId == 11 || anim->animationInfo.personId == 33) {
         u32 * src;
         u32 * dst;
-        dst = gUnknown_0826FE38;
-        src = ((u32*)dst)[1] + gUnknown_08252498;
+        dst = gAnimGeneralGfx_DahliaButterflies;
+        src = ((u32*)dst)[1] + (gAnimGeneralTileset01+4);
         dst = (u32*)(OBJ_PLTT+0x1A0);
         DmaCopy16(3, src, dst, 0x20);
-        anim = sub_8016FB4();
+        anim = FindDahliaShawlAnimation();
         anim->flags &= ~ANIM_QUEUED_PAL_UPLOAD;
         anim->flags &= ~ANIM_0x40;
         anim->flags &= ~ANIM_0x80;
@@ -611,7 +613,7 @@ void SaveGameExitSaveScreen(struct Main * main) {
     DmaCopy16(3, gSaveDataBuffer.bg2Map, gBG2MapBuffer, sizeof(gBG2MapBuffer));
     DmaCopy16(3, gSaveDataBuffer.textBoxCharacters, gTextBoxCharacters, sizeof(gTextBoxCharacters));
     RedrawTextboxCharacters();
-    DmaCopy16(3, &gSaveDataBuffer.struct30070B0, &gUnknown_030070B0, sizeof(gUnknown_030070B0));
+    DmaCopy16(3, &gSaveDataBuffer.struct30070B0, &gDirectionMinigame, sizeof(gDirectionMinigame));
     DmaCopy16(3, &gSaveDataBuffer.scriptCtx, &gScriptContext, sizeof(gScriptContext));
     DmaCopy16(3, &gSaveDataBuffer.ioRegs, &gIORegisters, sizeof(gIORegisters));
     DmaCopy16(3, gSaveDataBuffer.mapMarker, gMapMarker, sizeof(gMapMarker));
@@ -625,7 +627,7 @@ void SaveGameExitSaveScreen(struct Main * main) {
     loadSectionReadFlagsFromSaveDataBuffer(main);
     RestoreAnimationsFromBuffer(gSaveDataBuffer.backupAnimations);
     if (main->process[GAME_PROCESS_STATE] != 8 || main->process[GAME_PROCESS_VAR1] != 6) {
-        sub_8017154(3);
+        ControlDahliaCharacterButterflyAnimation(DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_03_RESTORE_INVESTIGATION_ELEMENTS);
     }
     gMain.animationFlags |= 3;
     DmaCopy16(3, gSaveDataBuffer.oam, gOamObjects, sizeof(gOamObjects));
@@ -643,11 +645,11 @@ void SaveGameExitSaveScreen(struct Main * main) {
         gMain.currentBG = gScriptContext.unk40;
         DecompressBackgroundIntoBuffer(gScriptContext.unk40);
         if (gMain.unk258 == 5) {
-            sub_800482C(gMain.currentBG);
+            LoadBGPalIntoBuffer(gMain.currentBG);
         }
         gMain.unk258 = 0;
         gMain.currentBG = gMain.previousBG;
-        sub_8004940(gMain.currentBG, i);
+        CopyBGDataToVramEX(gMain.currentBG, i);
         gMain.Bg256_dir = gSaveDataBuffer.main.Bg256_dir;
         gMain.currentBgStripe = 0;
     }
@@ -681,11 +683,11 @@ void SaveGameExitSaveScreen(struct Main * main) {
     if(anim->animationInfo.personId == 11 || anim->animationInfo.personId == 33) {
         u32 * src;
         u32 * dst;
-        dst = gUnknown_0826FE38;
-        src = ((u32*)dst)[1] + gUnknown_08252498;
+        dst = gAnimGeneralGfx_DahliaButterflies;
+        src = ((u32*)dst)[1] + (gAnimGeneralTileset01+4);
         dst = (u32*)(OBJ_PLTT+0x1A0);
         DmaCopy16(3, src, dst, 0x20);
-        anim = sub_8016FB4();
+        anim = FindDahliaShawlAnimation();
         anim->flags &= ~ANIM_QUEUED_PAL_UPLOAD;
         anim->flags &= ~ANIM_0x40;
         anim->flags &= ~ANIM_0x80;
@@ -768,7 +770,7 @@ void SaveGame7(struct Main* main) {
     u16 i;
     u32 temp;
     if (main->blendMode == 0) {
-        if (--main->process[2]) {
+        if (--main->process[GAME_PROCESS_VAR1]) {
             for(i = 0; i < 8; i++) {
                 struct OamAttrs * oam = &gOamObjects[OAM_IDX_SAVE_PROMPT + i];
                 oam->attr0 = SPRITE_ATTR0_CLEAR;
