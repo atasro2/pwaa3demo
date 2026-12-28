@@ -169,9 +169,9 @@ void SetCurrentPersonAnimationOffset(u32 animId, u32 animOffset);
 void UpdateAnimationBlend(struct AnimationListEntry *animation);
 u32 AdvanceAnimationFrame(struct AnimationListEntry * animation);
 void UpdateAllAnimationSprites();
-void sub_80139F4();
+void MoveAnimationTilesToRam_Butterflies();
 void nullsub_7(void);
-void sub_8013B84(u32);
+void UpdateAnimations_Butterflies(u32);
 
 void UpdatePersonAnimationForCourtScroll(struct AnimationListEntry * animation);
 

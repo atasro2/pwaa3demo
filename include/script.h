@@ -61,18 +61,18 @@ struct ScriptContext {
     u8 textColor;
     u8 textSpeed;
     u8 unk27;
-    u8 unk28;
-    u8 unk29; // unity: message_line
+    u8 currentPosInLine;
+    u8 currentLine; // unity: message_line
     u8 slamDesk; // unity: tukkomi_flag
     u8 textboxYPos;
-    u8 unk2C;
-    u8 unk2D;
-    u8 unk2E; // unity: op_flg
-    u8 unk2F; // unity: op_para
+    u8 openingToPlay;
+    u8 openingState;
+    u8 openingFlags; // unity: op_flg
+    u8 openingParameter; // unity: op_para
     u16 unk30[8]; // unity: op_work?
     u16 unk40;
     u16 unk42;
-    u16 unk44;
+    u16 currentSwitchedScript;
     u16 unk46[3]; // unity: all_work
     u8 unk4C;
     u8 unk4D;
@@ -116,7 +116,7 @@ struct ScriptContext
     /* +0x2A */ u16 fullscreenTextYOffset;
     /* +0x2C */ u16 holdItSection;
     /* +0x2E */ u8 holdItFlag;
-    /* +0x2F */ u8 unk2F;
+    /* +0x2F */ u8 openingParameter;
     /* +0x30 */ u16 unk30;
     /* +0x32 */ u8 personAnimPauseCounter; // unity: rt_wait_timer
     /* +0x33 */ bool8 slamDesk; // unity: desk_attack
@@ -170,12 +170,12 @@ struct MapMarkerSprite
 
 extern const struct MapMarkerSprite sMapMarkerSprites[];
 
-struct Struct30070B0 {
-    u16 unk00[16];
-    u8 unk20;
+struct DirectionMinigame {
+    u16 directions[16]; // text characters? top 4 bits is color
+    u8 gameLength;
 };
 
-extern struct Struct30070B0 gUnknown_030070B0; 
+extern struct DirectionMinigame gDirectionMinigame; 
 extern struct ScriptContext gScriptContext;
 extern struct TextBoxCharacter gTextBoxCharacters[0x40];
 extern struct MapMarker gMapMarker[8];
@@ -209,9 +209,34 @@ extern const u8 scenario_3_6_script[];
 extern const u8 scenario_3_7_script[];
 
 
-/* end script data */ 
+/* end script data */
 
-void sub_8016FEC(u16 arg0);
+enum DAHLIA_SHAWL_ACTIONS {
+    DAHLIA_SHAWL_DESTROY,
+    DAHLIA_SHAWL_SELECT_AND_UPLOAD,
+    DAHLIA_SHAWL_DISABLE,
+    DAHLIA_SHAWL_ENABLE,
+    DAHLIA_SHAWL_ANIM_0x400_AND_UPLOAD_PAL,
+};
+
+enum DAHLIA_BUTTERFLY_ACTIONS {
+    DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_00_RESTORE_TESTIMONY_ELEMENTS,
+    DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_01,
+    DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_02,
+    DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_03_RESTORE_INVESTIGATION_ELEMENTS,
+    DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_04,
+    DAHLIA_BUTTERFLY_DUMMY_05,
+    DAHLIA_BUTTERFLY_DUMMY_06,
+    DAHLIA_BUTTERFLY_DUMMY_07,
+    DAHLIA_BUTTERFLY_DUMMY_08,
+    DAHLIA_BUTTERFLY_DUMMY_09,
+    DAHLIA_BUTTERFLY_DUMMY_10,
+    DAHLIA_BUTTERFLY_DUMMY_11,
+    DAHLIA_BUTTERFLY_DISABLE,
+    DAHLIA_BUTTERFLY_ENABLE,
+};
+
+void ControlDahliaCharacterShawlAnimation(u16 action);
 void op_proc_exit_iOS(struct ScriptContext * scriptCtx);
 
 void ChangeScriptSection(u32);
@@ -225,23 +250,23 @@ void MarkSectionAsRead(struct Main *, s32);
 bool32 HasSectionBeenRead(struct Main *, s32);
 void ClearSectionReadFlags(struct Main *);
 void loadSectionReadFlagsFromSaveDataBuffer(struct Main *);
-void sub_8018CA8(struct Main * main, u32 arg1);
+void ClearSingleSectionReadFlag(struct Main * main, u32 arg1);
 
-void sub_8017154(u8);
-void sub_8017BA8(void);
-void sub_8017BC0(void);
+void ControlDahliaCharacterButterflyAnimation(u8);
+void ClearCurrentTextboxLines(void);
+void CalculateTextboxCenteredFirstColumnForCurrentLine(void);
 
-void sub_801873C(u32);
+void ChangeScriptSectionByJumptable(u32);
 
 void MakeMapMarkerSprites(void);
 u32 GetMapMarkerIndexFromId(u32);
-u8 * sub_801A018(void);
+u8 * GetNextMapMarkerVramAddress(void);
 
-void sub_801A054(void);
+void PutTextboxNextMessageArrow(void);
 void op_demo_play_iOS(void); // needs a better name
-void sub_8017AB4(u32 arg0);
-void sub_8019AAC(void);
-void sub_8019BEC(void);
+void PerformScriptSwitch(u32 arg0);
+void PlayDirectionMinigameStartAnimation(void);
+void PlayDirectionMinigameEndAnimation(void);
 
 /* begin commands */
 bool32 Command00(struct ScriptContext *);
@@ -329,7 +354,7 @@ bool32 Command51(struct ScriptContext *);
 bool32 Command52(struct ScriptContext *);
 bool32 Command53(struct ScriptContext *);
 bool32 Command54(struct ScriptContext *);
-bool32 Command54(struct ScriptContext *);
+bool32 Command55(struct ScriptContext *);
 bool32 Command56(struct ScriptContext *);
 bool32 Command57(struct ScriptContext *);
 bool32 Command58(struct ScriptContext *);
@@ -358,6 +383,14 @@ bool32 Command6E(struct ScriptContext *);
 bool32 Command6F(struct ScriptContext *);
 bool32 Command70(struct ScriptContext *);
 bool32 Command71(struct ScriptContext *);
+bool32 Command72(struct ScriptContext *);
+bool32 Command73(struct ScriptContext *);
+
+bool32 CommandUnimplemented(struct ScriptContext *);
 /* end commands */
+
+extern const u16 gUnknown_0802871C[9];
+extern const u8 gUnusedDirectionMinigameLengths[8];
+extern const u8 gTextboxNextMessageArrowTileIndices[6];
 
 #endif//GUARD_SCRIPT_H

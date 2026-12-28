@@ -3,7 +3,6 @@
 #include "background.h"
 #include "sound.h"
 #include "constants/process.h"
-#include "constants/oam_allocations.h"
 
 const u8 gMapTrialGameOverDoors[152] = {
     0x01, 0x02, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03,
@@ -125,7 +124,7 @@ void GameOverScreenProcess(struct Main *main)
     }
 }
 
-void sub_8006EAC(struct Main* main) {
+void AnimateGameOverDoors(struct Main* main) {
     struct IORegisters *ioRegsp = &gIORegisters;
     u32 i, j;
     u32 temp;

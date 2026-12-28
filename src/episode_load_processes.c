@@ -12,6 +12,29 @@
 #include "constants/process.h"
 #include "constants/oam_allocations.h"
 
+u8 * const gUnknown_080267E4_VRAM_Offsets[5] = {
+    OBJ_VRAM0+0x3300,
+    OBJ_VRAM1+0x300,
+    OBJ_VRAM1+0x1300,
+    OBJ_VRAM1+0x2300,
+    OBJ_VRAM1+0x3300,
+};
+
+const u8 gOamObjSizesTiles[12][2] = {
+    { 0x01, 0x01 },
+    { 0x02, 0x02 },
+    { 0x04, 0x04 },
+    { 0x08, 0x08 },
+    { 0x02, 0x01 },
+    { 0x04, 0x01 },
+    { 0x04, 0x02 },
+    { 0x08, 0x04 },
+    { 0x01, 0x02 },
+    { 0x01, 0x04 },
+    { 0x02, 0x04 },
+    { 0x04, 0x08 },
+};
+
 void EpisodeInit(struct Main * main)
 {
     main->advanceScriptContext = FALSE;
@@ -48,50 +71,46 @@ void EpisodeLoadGfx(struct Main * main)
     main->process[GAME_PROCESS_STATE]++;
 }
 
-extern u8 gUnknown_080267F8[12][2];
-
-void sub_80085D8(struct AnimationListEntry * anim, u8 * arg1) {
+void CopyAnimationSpritesToBuffer(struct AnimationListEntry * anim, u8 * dst_a) {
     u16 i;
     u8 * src = (u8*)anim->animationInfo.vramPtr;
-    u8 * dst = arg1;
+    u8 * dst = dst_a;
     struct SpriteTemplate * sprite = anim->spriteData;
     u32 spriteCount = *(u16*)anim->spriteData;
     for(i = 0; i < spriteCount; i++) {
         u16 j;
         u16 shape;
         u16 size;
-        u8 r5;
-        u8 r2;
-        u32 r6;
-        u32 r0;
+        u8 widthTiles;
+        u8 heightTiles;
+        u32 startXTiles;
+        u32 startYTiles;
         sprite++;
         shape = sprite->data & 0x3000;
         size = sprite->data & 0xC000;
         size >>= 14;
         shape >>= 12;
-        r5 = gUnknown_080267F8[shape * 4 + size][0];
-        r2 = gUnknown_080267F8[shape * 4 + size][1];
-        r6 = (sprite->x + 64) / 8;
-        r0 = (sprite->y + 32) / 8;
-        for(j = 0; j < r2; j++) {
-            DmaCopy16(3, src + (j * r5) * 32, dst + ((r0 * 16 + r6) + j * 16) * 32, r5 * 32);
+        widthTiles = gOamObjSizesTiles[shape * 4 + size][0];
+        heightTiles = gOamObjSizesTiles[shape * 4 + size][1];
+        startXTiles = (sprite->x + 64) / 8;
+        startYTiles = (sprite->y + 32) / 8;
+        for(j = 0; j < heightTiles; j++) {
+            DmaCopy16(3, src + (j * widthTiles) * 32, dst + ((startYTiles * 16 + startXTiles) + j * 16) * 32, widthTiles * 32);
         }
-        src += r5 * r2 * 32;
+        src += widthTiles * heightTiles * 32;
     }
 }
 
-void sub_80086B0(u8 * arg0, u8 * arg1) {
+void CopyBufferToBufferStripes(u8 * src_a, u8 * dst_a) {
     u32 r5 = 8;
-    u8 * src = arg0;
-    u8 * dst = arg1;
+    u8 * src = src_a;
+    u8 * dst = dst_a;
     u16 i;
     for(i = 0; i < 8; i++) {
         DmaCopy16(3, src + ((i * 2) * r5) * 32, dst + i * r5 * 32, 0x100);
         DmaCopy16(3, src + ((i * 2 + 1) * r5) * 32, dst + i * r5 * 32 + 0x800, 0x100);
     }
 }
-
-extern u8 * gUnknown_080267E4[];
 
 void EpisodeClearedProcess(struct Main * main)
 {
@@ -189,7 +208,7 @@ void EpisodeClearedProcess(struct Main * main)
                     if (main->unk25A > 4) {
                         main->unk25A -= 5;
                     }
-                    sub_80085D8(anims[1], gUnknown_080267E4[main->unk258]);
+                    CopyAnimationSpritesToBuffer(anims[1], gUnknown_080267E4_VRAM_Offsets[main->unk258]);
                     main->process[GAME_PROCESS_STATE]++;
                 } else {
                     main->selectedButton++;
@@ -209,7 +228,7 @@ void EpisodeClearedProcess(struct Main * main)
             }
             break;
         case 3: // _080089FC
-            sub_80086B0(gUnknown_080267E4[main->unk258], gUnknown_080267E4[main->unk259]);
+            CopyBufferToBufferStripes(gUnknown_080267E4_VRAM_Offsets[main->unk258], gUnknown_080267E4_VRAM_Offsets[main->unk259]);
             main->process[GAME_PROCESS_STATE]++;
             break;
         case 4: // _08008A28
@@ -218,11 +237,11 @@ void EpisodeClearedProcess(struct Main * main)
             break;
         case 5: // _08008A38
             anims[0] = FindAnimationFromAnimId(main->selectedButton + 10);
-            sub_80085D8(anims[0], gUnknown_080267E4[main->unk258]);
+            CopyAnimationSpritesToBuffer(anims[0], gUnknown_080267E4_VRAM_Offsets[main->unk258]);
             main->process[GAME_PROCESS_STATE]++;
             break;
         case 6: // _08008A5C
-            sub_80086B0(gUnknown_080267E4[main->unk258], gUnknown_080267E4[main->unk25A]);
+            CopyBufferToBufferStripes(gUnknown_080267E4_VRAM_Offsets[main->unk258], gUnknown_080267E4_VRAM_Offsets[main->unk25A]);
             main->process[GAME_PROCESS_STATE]++;
             break;
         case 7: // _08008A88
@@ -232,11 +251,11 @@ void EpisodeClearedProcess(struct Main * main)
             oam = &gOamObjects[0x3A]; 
             oam->attr0 = anims[0]->animationInfo.yOrigin + 0xE0;
             oam->attr1 = anims[0]->animationInfo.xOrigin - (0x40 + 0x4000);
-            oam->attr2 = (((uintptr_t)gUnknown_080267E4[main->unk259] - (uintptr_t)OBJ_VRAM0) / 0x20) | 0xB000;
+            oam->attr2 = (((uintptr_t)gUnknown_080267E4_VRAM_Offsets[main->unk259] - (uintptr_t)OBJ_VRAM0) / 0x20) | 0xB000;
             oam++;
             oam->attr0 = anims[0]->animationInfo.yOrigin + 0xE0;
             oam->attr1 = anims[0]->animationInfo.xOrigin - (0 + 0x4000);
-            oam->attr2 = ((((uintptr_t)gUnknown_080267E4[main->unk259] - (uintptr_t)OBJ_VRAM0) / 0x20) | 0xB000) + 0x40;
+            oam->attr2 = ((((uintptr_t)gUnknown_080267E4_VRAM_Offsets[main->unk259] - (uintptr_t)OBJ_VRAM0) / 0x20) | 0xB000) + 0x40;
             DestroyAnimation(anims[0]);
             main->process[GAME_PROCESS_STATE]++;
             main->process[GAME_PROCESS_VAR1] = 0;
@@ -261,9 +280,9 @@ void EpisodeClearedProcess(struct Main * main)
                 gOamObjects[3].attr3 = fix_mul(_Cos(0), fix_inverse(main->affineScale));
             } else {
                 oam = &gOamObjects[0x3A]; 
-                oam->attr2 = (((uintptr_t)gUnknown_080267E4[main->unk25A] - (uintptr_t)OBJ_VRAM0) / 0x20) | 0xA000;
+                oam->attr2 = (((uintptr_t)gUnknown_080267E4_VRAM_Offsets[main->unk25A] - (uintptr_t)OBJ_VRAM0) / 0x20) | 0xA000;
                 oam++;
-                oam->attr2 = ((((uintptr_t)gUnknown_080267E4[main->unk25A] - (uintptr_t)OBJ_VRAM0) / 0x20) | 0xA000) + 0x40;
+                oam->attr2 = ((((uintptr_t)gUnknown_080267E4_VRAM_Offsets[main->unk25A] - (uintptr_t)OBJ_VRAM0) / 0x20) | 0xA000) + 0x40;
                 main->process[GAME_PROCESS_STATE]++;
             }
             break;
@@ -583,7 +602,7 @@ void SelectEpisodeProcess(struct Main * main)
                 main->scenarioIdx = 0;
                 break;
             }
-            sub_8007610(main->scenarioIdx);
+            SetClearedCasesAndReadFlagsByScenario(main->scenarioIdx);
             gMain.unk4 = 0;
             SET_PROCESS_PTR(gCaseStartProcess[main->scenarioIdx], 0, 0, 0, main);
             DestroyAnimation(FindAnimationFromAnimId(9));
@@ -730,7 +749,7 @@ void ContinueSaveProcess(struct Main * main) {
             break;
         case 3:
             if (gScriptContext.flags & 8) {
-                if (main->saveContinueFlags & 1 && gJoypad.pressedKeys & 0xC0) {
+                if (main->saveContinueFlags & 1 && gJoypad.pressedKeys & (DPAD_UP | DPAD_DOWN)) {
                     PlaySE(SE000_MENU_CHANGE);
                     main->selectedButton ^= 1;
                 } else if (gJoypad.pressedKeys & 1) {
@@ -808,7 +827,7 @@ void ContinueSaveProcess(struct Main * main) {
 
             if (main->process[GAME_PROCESS] == INVESTIGATION_PROCESS) {
                 if(!(main->process[GAME_PROCESS_STATE] == INVESTIGATION_TALK && main->process[GAME_PROCESS_VAR1] == 6)) {
-                    sub_8017154(3);
+                    ControlDahliaCharacterButterflyAnimation(DAHLIA_BUTTERFLY_UPLOAD_VRAM_CONFIG_03_RESTORE_INVESTIGATION_ELEMENTS);
                 }
                 DmaCopy16(3, gGfx4bppInvestigationActions, OBJ_VRAM0 + 0x2000, 0x1000);
                 DmaCopy16(3, gPalActionButtons, OBJ_PLTT + 0xA0, 0x40);
@@ -837,12 +856,12 @@ void ContinueSaveProcess(struct Main * main) {
                 }
             }
             DmaCopy16(3, &gSaveDataBuffer.scriptCtx, &gScriptContext, sizeof(gScriptContext));
-            sub_8017AB4(gScriptContext.unk44);
+            PerformScriptSwitch(gScriptContext.currentSwitchedScript);
             DmaCopy16(3, &gSaveDataBuffer.scriptCtx, &gScriptContext, sizeof(gScriptContext));
 
             
             DmaCopy16(3, &gSaveDataBuffer.textBoxCharacters, &gTextBoxCharacters, sizeof(gTextBoxCharacters));
-            DmaCopy16(3, &gSaveDataBuffer.struct30070B0, &gUnknown_030070B0, sizeof(gUnknown_030070B0));
+            DmaCopy16(3, &gSaveDataBuffer.struct30070B0, &gDirectionMinigame, sizeof(gDirectionMinigame));
             RedrawTextboxCharacters();
             DmaCopy16(3, &gSaveDataBuffer.ioRegs, &gIORegisters, sizeof(gIORegisters));
             DmaCopy16(3, &gSaveDataBuffer.courtRecord, &gCourtRecord, sizeof(gCourtRecord));
@@ -851,7 +870,7 @@ void ContinueSaveProcess(struct Main * main) {
             DmaCopy16(3, &gSaveDataBuffer.courtScroll, &gCourtScroll, sizeof(gCourtScroll));
             DmaCopy16(3, gSaveDataBuffer.examinationData, gExaminationData, sizeof(gExaminationData));
             loadSectionReadFlagsFromSaveDataBuffer(main);
-            sub_8007610(main->scenarioIdx);
+            SetClearedCasesAndReadFlagsByScenario(main->scenarioIdx);
             if(gMain.unk3D & 8) {
                 gMain.unk3D |= 0x10;
             }
@@ -886,11 +905,11 @@ void ContinueSaveProcess(struct Main * main) {
                 gMain.currentBG = gScriptContext.unk40;
                 DecompressBackgroundIntoBuffer(gScriptContext.unk40);
                 if(gMain.unk258 == 5) {
-                    sub_800482C(gMain.currentBG);
+                    LoadBGPalIntoBuffer(gMain.currentBG);
                 }
                 gMain.unk258 = 0;
                 gMain.currentBG = gMain.previousBG;
-                sub_8004940(gMain.currentBG, temp);
+                CopyBGDataToVramEX(gMain.currentBG, temp);
                 gMain.Bg256_dir = gSaveDataBuffer.main.Bg256_dir;
                 gMain.currentBgStripe = 0;
             }

@@ -12,7 +12,7 @@ struct TestimonyStruct
 };
 
 extern struct TestimonyStruct gTestimony;
-void sub_800A3A0(u8);
+void EnterSaveGameProcess(u8);
 void SetCurrentEpisodeBit();
 void UpdateQuestioningMenuSprites(struct Main *, struct TestimonyStruct *, u32);
 void UpdateHealthSprites(struct Main *, struct TestimonyStruct *);
